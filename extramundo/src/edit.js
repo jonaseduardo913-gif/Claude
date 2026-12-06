@@ -64,6 +64,7 @@ async function drawPlate(ctx, shot, t, opt = {}) {
   if ((shot.src.type === 'still' || shot.src.type === 'clip') && shot.fit === 'blurfill') { await drawBlurFill(ctx, shot, t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'lifecycle') { const r = shot.src.range || [0, 1]; drawLifecycle(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'nemato') { const r = shot.src.range || [0, 1]; drawNemato(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
+  if (shot.src.type === 'anim' && shot.src.name === 'dino') { const r = shot.src.range || [0, 1]; drawDino(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t, (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0])); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cycle') { drawCycle(ctx, prog(t, shot.t0, shot.t1), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cavitation') { drawCavitation(ctx, t - shot.t0, shot.t1 - shot.t0, shot.src.marks || {}); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'calcify') { drawCalcify(ctx, t - shot.t0, shot.t1 - shot.t0); return null; }
@@ -621,6 +622,62 @@ function capsule(ctx, x, y, a, glow, rot = 0) {
   for (let k = 0; k <= 16; k++) { const yy = -9 + k * 1.1, xx = Math.sin(k * 1.4) * 3.2; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke();
   ctx.restore();
 }
+// dinoflagellates: water movement triggers blue flashes (scientific animation)
+function drawDino(ctx, p, t, D) {
+  const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020a18'); bg.addColorStop(0.6, '#01060f'); bg.addColorStop(1, '#000307');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  const zs = 1 + 0.12 * p; ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(zs, zs); ctx.translate(-W / 2, -H / 2);
+  // marine snow
+  for (let i = 0; i < 260; i++) { const x = (hash(i * 3) * W * 1.2 - 0.1 * W + t * 8 * (hash(i) - 0.5)) , y = (hash(i * 7) * H + t * (6 + 10 * hash(i * 5))) % H;
+    ctx.globalAlpha = 0.08 + 0.18 * hash(i * 11); ctx.fillStyle = '#9fc4e8'; ctx.fillRect(x, y, 1.5 + 2 * hash(i), 1.5 + 2 * hash(i)); }
+  ctx.globalAlpha = 1;
+  const fp = prog(p, 0.12, 0.78), yF = lerp(-0.25 * H, 1.25 * H, E.inOutSine(fp));
+  const front = (x) => yF + 110 * Math.sin(x / 190 + t * 0.9) + 50 * Math.sin(x / 77 - t * 1.7);
+  // water streaks along the moving front
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 46; k++) {
+    const off = (hash(k * 13) - 0.7) * 420, a = Math.max(0, 1 - Math.abs(off) / 420) * 0.22 * (fp > 0 && fp < 1 ? 1 : 0);
+    if (a <= 0.01) continue; ctx.strokeStyle = `rgba(150,200,255,${a})`; ctx.lineWidth = 1 + 2.5 * hash(k * 17);
+    ctx.beginPath(); for (let x = -40; x <= W + 40; x += 30) { const y = front(x) + off + 18 * Math.sin(x / 40 + k + t * 3); x === -40 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke();
+  }
+  ctx.restore();
+  const N = 120;
+  for (let pass = 0; pass < 2; pass++) for (let i = 0; i < N; i++) {
+    const depth = hash(i * 19); if ((depth < 0.45) !== (pass === 0)) continue;   // far layer first
+    const r = lerp(7, 40, depth) * (0.8 + 0.4 * hash(i * 23));
+    let x = hash(i * 29) * W, y = hash(i * 31) * H;
+    x += 24 * Math.sin(t * 0.5 + i) + t * 6 * (hash(i * 37) - 0.5); y += 18 * Math.cos(t * 0.4 + i * 1.3) - t * 4 * depth;
+    const dy = y - front(x), near = Math.exp(-(dy * dy) / (2 * 140 * 140));
+    x += near * 40 * Math.sin(t * 6 + i); y += near * 24 * Math.cos(t * 5 + i);
+    // flash when the disturbed water passes, then fades; some cells re-flash
+    const hit = dy < 0 && fp > 0;
+    let hp = 0; if (hit) { const yN = (y + 0.25 * H) / (1.5 * H); const hitP = 0.12 + 0.66 * clamp(yN); const dt = Math.max(0, (p - hitP) * D);
+      hp = Math.exp(-dt * 1.8) + 0.35 * Math.max(0, Math.sin(t * (2 + 3 * hash(i * 41)) + i)) ** 6 + 0.12; }
+    hp = clamp(hp) * (0.45 + 0.55 * depth);
+    const base = 0.25 + 0.5 * depth;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(hash(i * 43) * 6 + t * 0.2 * (hash(i) - 0.5));
+    if (hp > 0.02) { ctx.globalCompositeOperation = 'lighter'; const R = r * (3 + 4 * hp);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, `rgba(190,245,255,${0.9 * hp})`); g.addColorStop(0.25, `rgba(40,170,255,${0.55 * hp})`); g.addColorStop(1, 'rgba(0,60,255,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill(); ctx.globalCompositeOperation = 'source-over'; }
+    const tint = hp > 0.05 ? `rgba(120,220,255,${0.25 + 0.5 * hp})` : `rgba(170,205,235,${0.35 * base})`;
+    if (hash(i * 47) < 0.55) {   // Noctiluca-like translucent sphere
+      const g = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r); g.addColorStop(0, `rgba(210,235,255,${0.10 * base + 0.3 * hp})`); g.addColorStop(0.85, `rgba(120,170,220,${0.08 * base + 0.2 * hp})`); g.addColorStop(1, `rgba(200,230,255,${0.30 * base + 0.4 * hp})`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = tint; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = tint; ctx.beginPath(); ctx.ellipse(r * 0.15, -r * 0.1, r * 0.22, r * 0.16, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = tint; ctx.lineWidth = 0.8; for (let k = 0; k < 6; k++) { const a = k * 1.05 + 0.3; ctx.beginPath(); ctx.moveTo(r * 0.15, -r * 0.1); ctx.lineTo(Math.cos(a) * r * 0.9, Math.sin(a) * r * 0.9); ctx.stroke(); }
+      ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(r * 0.9, r * 0.3); ctx.quadraticCurveTo(r * 1.4, r * 0.6 + 4 * Math.sin(t * 4 + i), r * 1.6, r * 1.2); ctx.stroke();
+    } else {                     // armored dinoflagellate with girdle groove and flagellum
+      const rr = r * 0.7; ctx.beginPath(); for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2; const rk = rr * (k === 0 ? 1.35 : 1) * (0.9 + 0.1 * hash(i + k)); k ? ctx.lineTo(Math.cos(a) * rk, Math.sin(a) * rk * 1.15) : ctx.moveTo(Math.cos(a) * rk, Math.sin(a) * rk * 1.15); } ctx.closePath();
+      ctx.fillStyle = `rgba(150,190,220,${0.10 * base + 0.3 * hp})`; ctx.fill(); ctx.strokeStyle = tint; ctx.lineWidth = 1.3; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-rr, 0); ctx.quadraticCurveTo(0, rr * 0.35, rr, 0); ctx.stroke();
+      ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(0, rr * 1.1); for (let k = 1; k <= 8; k++) ctx.lineTo(4 * Math.sin(t * 9 + k + i), rr * 1.1 + k * rr * 0.18); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+  // soft vignette
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.65)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
 function drawNemato(ctx, p, t) {
   deepSea(ctx, t);
   const cx = W / 2, top = H * 0.27, base = H * 0.79, wb = 300, wt = 170, sacY = top + 95, tentY = H * 0.865;
@@ -953,7 +1010,7 @@ async function renderFrame(f) {
   if (f === 0 && COVER) { b.drawImage(COVER, 0, 0, W, H); }   // first frame = thumbnail cover
   else if (t < TL.shots[0].t0) { b.fillStyle = '#000'; b.fillRect(0, 0, W, H); }
   else if (t >= TL.end.t0) {
-    drawEnd(b, t);
+    if (TL.end.trans === 'black') { b.fillStyle = '#000'; b.fillRect(0, 0, W, H); } else drawEnd(b, t);
     const fl = 1 - prog(t, TL.end.t0, TL.end.t0 + (TL.end.trans === 'flash' ? 6 / FPS : 1.0));
     if (fl > 0) { b.fillStyle = TL.end.trans === 'flash' ? `rgba(255,255,255,${fl})` : `rgba(0,0,0,${fl})`; b.fillRect(0, 0, W, H); }
   } else {
@@ -987,7 +1044,7 @@ async function renderFrame(f) {
       b.save(); b.globalAlpha = 1 - fIn / XF; b.drawImage(prevBuf, 0, 0); b.restore();
     }
     if (TL.end.trans === 'flash' && !next) { const fl = prog(t, TL.end.t0 - 4 / FPS, TL.end.t0); if (fl > 0) { b.fillStyle = `rgba(255,255,255,${fl})`; b.fillRect(0, 0, W, H); } }
-    if (TL.end.trans === 'fade' && !next) { const fl = prog(t, TL.end.t0 - 0.8, TL.end.t0); if (fl > 0) { b.fillStyle = `rgba(0,0,0,${fl})`; b.fillRect(0, 0, W, H); } }
+    if ((TL.end.trans === 'fade' || TL.end.trans === 'black') && !next) { const fl = prog(t, TL.end.t0 - 0.8, TL.end.t0); if (fl > 0) { b.fillStyle = `rgba(0,0,0,${fl})`; b.fillRect(0, 0, W, H); } }
     // brand + hook + captions on top
     drawHeadline(b, t);
     drawStamp(b, t);

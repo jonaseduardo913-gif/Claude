@@ -1,0 +1,457 @@
+{
+ "lead": 0.0,
+ "headline": null,
+ "stamp": null,
+ "captions": false,
+ "epic_word": 113,
+ "music": [
+  {
+   "t": 0,
+   "level": 0.5
+  },
+  {
+   "word": 17,
+   "level": 0.4
+  },
+  {
+   "word": 38,
+   "level": 0.45
+  },
+  {
+   "word": 48,
+   "level": 0.55
+  },
+  {
+   "word": 65,
+   "level": 0.5
+  },
+  {
+   "word": 88,
+   "level": 0.35
+  },
+  {
+   "word": 113,
+   "level": 0.55
+  },
+  {
+   "word": 124,
+   "level": 0.45
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "kind": "surf",
+   "dur": 17
+  },
+  {
+   "t": 0.05,
+   "kind": "sub"
+  },
+  {
+   "word": 48,
+   "kind": "underwater",
+   "dur": 7.5
+  },
+  {
+   "word": 65,
+   "kind": "surf",
+   "dur": 23
+  },
+  {
+   "word": 113,
+   "kind": "swell"
+  },
+  {
+   "word": 124,
+   "kind": "surf",
+   "dur": 5
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "src": "img:inat/nc01",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.5
+    },
+    "ease": "outCubic"
+   }
+  },
+  {
+   "at": 9,
+   "src": "img:inat/nc18",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.3,
+     "cy": 0.55,
+     "z": 1.3
+    },
+    "to": {
+     "cx": 0.38,
+     "cy": 0.55,
+     "z": 1.5
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 17,
+   "src": "img:ov/ov25",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.42,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.55,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 22,
+   "src": "img:inat/nc12",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.3,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.1
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 27,
+   "src": "img:nasa/iss039e010433",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.55,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.4,
+     "cy": 0.6,
+     "z": 1.9
+    },
+    "ease": "inOutCubic"
+   }
+  },
+  {
+   "at": 31,
+   "src": "img:ov/ov03",
+   "trans": "dissolve",
+   "fit": "blurfill",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 36,
+   "src": "img:ov/ov17",
+   "trans": "xfade",
+   "fit": "blurfill",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.05
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.18
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 38,
+   "src": "img:inat/nc04",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.35
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 43,
+   "src": "img:inat/nc10",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.1
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.4
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 46,
+   "src": "img:inat/py02",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 48,
+   "src": "anim:dino",
+   "trans": "dip",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "at": 65,
+   "src": "img:ov/ov01",
+   "trans": "dip",
+   "fit": "blurfill",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 71,
+   "src": "img:inat/nc06",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.55,
+     "z": 1.05
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 77,
+   "src": "img:inat/nc00",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.35,
+     "cy": 0.55,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.35,
+     "cy": 0.62,
+     "z": 1.4
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 84,
+   "src": "img:ov/ov14",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 88,
+   "src": "img:ov/ov21",
+   "trans": "dissolve",
+   "fit": "blurfill",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.1
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 95,
+   "src": "img:ov/ov11",
+   "trans": "dissolve",
+   "fit": "blurfill",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.05
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 102,
+   "src": "img:ov/ov00",
+   "trans": "xfade",
+   "fit": "blurfill",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 108,
+   "src": "img:inat/nc15",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 113,
+   "src": "img:ov/ov23",
+   "trans": "dissolve",
+   "fit": "blurfill",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 124,
+   "src": "img:ov/ov25",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.6,
+     "z": 1.5
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "ease": "inOutCubic"
+   }
+  }
+ ],
+ "end": {
+  "hold": 1.0,
+  "trans": "black",
+  "fade": 0.0
+ },
+ "keywords": {}
+}

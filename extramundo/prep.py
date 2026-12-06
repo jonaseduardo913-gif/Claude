@@ -158,6 +158,7 @@ for k, c in enumerate(cards):
     timeline['cards'].append({'t0': t0, 't1': min(t1, END_T0), 'words': c['words'], 'pop': colored})
     if colored: timeline['sfx'].append({'t': t0, 'kind': 'pop'})
 
+if SB.get('captions') is False: timeline['cards'] = []; timeline['sfx'] = [x for x in timeline['sfx'] if x['kind'] != 'pop']
 json.dump(timeline, open('build/timeline.json', 'w'), indent=1)
 print(f"shots {len(timeline['shots'])}  cards {len(timeline['cards'])}  sfx {len(timeline['sfx'])}  duration {TOTAL:.2f}s ({int(TOTAL*FPS)} frames)")
 lens = [s['t1'] - s['t0'] for s in timeline['shots']]
