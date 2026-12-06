@@ -141,7 +141,7 @@ function drawChapter(ctx, o, t, shot) {
   ctx.translate(sl, 0); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   ctx.font = font(330, 900); const gg = ctx.createLinearGradient(0, cy - 170, 0, cy + 170); gg.addColorStop(0, '#FFF1B8'); gg.addColorStop(0.5, '#FFC21A'); gg.addColorStop(1, '#C77700');
   ctx.shadowColor = 'rgba(255,190,40,0.55)'; ctx.shadowBlur = 50; ctx.fillStyle = gg; ctx.fillText(o.num, x0, cy + 10); const nw = ctx.measureText(o.num).width; ctx.shadowBlur = 0;
-  ctx.font = font(30, 800); ctx.letterSpacing = '8px'; ctx.fillStyle = 'rgba(255,226,138,0.9)'; ctx.fillText('NÚMERO', x0 + 8, cy - 175);
+  ctx.font = font(30, 800); ctx.letterSpacing = '8px'; ctx.fillStyle = 'rgba(255,226,138,0.9)'; ctx.fillText(o.label || 'NÚMERO', x0 + 8, cy - 175);
   const tx = x0 + nw + 50; ctx.fillStyle = '#FFC21A'; ctx.fillRect(tx - 24, cy - 95, 8, 190);
   ctx.letterSpacing = '0px'; let ts = 104; ctx.font = font(ts, 900); const tw = ctx.measureText(o.text).width; if (tw > W * 0.82 - tx) { ts = Math.floor(ts * (W * 0.82 - tx) / tw); ctx.font = font(ts, 900); }
   outlinedText(ctx, o.text, tx, cy - 30, { size: ts, color: '#FFFFFF', stroke: 8, align: 'left' });

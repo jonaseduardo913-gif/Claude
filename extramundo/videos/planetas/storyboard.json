@@ -3,136 +3,136 @@
  "lead": 0.1,
  "headline": null,
  "stamp": null,
- "epic_word": 1050,
+ "epic_word": 990,
  "music": [
   {
    "t": 0,
    "level": 0.32
   },
   {
-   "word": 74,
+   "word": 67,
    "level": 0.45
   },
   {
-   "word": 89,
+   "word": 88,
    "level": 0.5
   },
   {
-   "word": 95,
+   "word": 94,
    "level": 0.36
   },
   {
-   "word": 221,
+   "word": 210,
    "level": 0.5
   },
   {
-   "word": 227,
+   "word": 216,
    "level": 0.36
   },
   {
-   "word": 343,
+   "word": 316,
    "level": 0.5
   },
   {
-   "word": 349,
+   "word": 322,
    "level": 0.36
   },
   {
-   "word": 482,
+   "word": 448,
    "level": 0.5
   },
   {
-   "word": 488,
+   "word": 454,
    "level": 0.36
   },
   {
-   "word": 592,
+   "word": 560,
    "level": 0.5
   },
   {
-   "word": 598,
+   "word": 566,
    "level": 0.36
   },
   {
-   "word": 701,
+   "word": 664,
    "level": 0.5
   },
   {
-   "word": 707,
+   "word": 670,
    "level": 0.36
   },
   {
-   "word": 832,
+   "word": 778,
    "level": 0.5
   },
   {
-   "word": 838,
+   "word": 784,
    "level": 0.36
   },
   {
-   "word": 962,
+   "word": 905,
    "level": 0.45
   },
   {
-   "word": 1050,
+   "word": 990,
    "level": 0.55
   }
  ],
  "sfx": [
   {
+   "word": 88,
+   "kind": "swell"
+  },
+  {
+   "word": 210,
+   "kind": "swell"
+  },
+  {
+   "word": 316,
+   "kind": "swell"
+  },
+  {
+   "word": 448,
+   "kind": "swell"
+  },
+  {
+   "word": 560,
+   "kind": "swell"
+  },
+  {
+   "word": 664,
+   "kind": "swell"
+  },
+  {
+   "word": 778,
+   "kind": "swell"
+  },
+  {
    "word": 89,
-   "kind": "swell"
-  },
-  {
-   "word": 221,
-   "kind": "swell"
-  },
-  {
-   "word": 343,
-   "kind": "swell"
-  },
-  {
-   "word": 482,
-   "kind": "swell"
-  },
-  {
-   "word": 592,
-   "kind": "swell"
-  },
-  {
-   "word": 701,
-   "kind": "swell"
-  },
-  {
-   "word": 832,
-   "kind": "swell"
-  },
-  {
-   "word": 90,
    "kind": "sub"
   },
   {
-   "word": 222,
+   "word": 211,
    "kind": "sub"
   },
   {
-   "word": 344,
+   "word": 317,
    "kind": "sub"
   },
   {
-   "word": 483,
+   "word": 449,
    "kind": "sub"
   },
   {
-   "word": 593,
+   "word": 561,
    "kind": "sub"
   },
   {
-   "word": 702,
+   "word": 665,
    "kind": "sub"
   },
   {
-   "word": 833,
+   "word": 779,
    "kind": "sub"
   }
  ],
@@ -175,6 +175,24 @@
   },
   {
    "at": 18,
+   "src": "img:zhangye/zhangye15",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.58,
+     "cy": 0.5,
+     "z": 1.18
+    },
+    "to": {
+     "cx": 0.42,
+     "cy": 0.5,
+     "z": 1.18
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 26,
    "src": "img:ov/ov_tinto03",
    "trans": "dissolve",
    "cam": {
@@ -193,25 +211,7 @@
    "fit": "blurfill"
   },
   {
-   "at": 25,
-   "src": "img:zhangye/zhangye15",
-   "trans": "dissolve",
-   "cam": {
-    "from": {
-     "cx": 0.58,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "to": {
-     "cx": 0.42,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 32,
+   "at": 31,
    "src": "img:darvaza/night",
    "trans": "dissolve",
    "cam": {
@@ -233,7 +233,7 @@
    ]
   },
   {
-   "at": 41,
+   "at": 39,
    "src": "img:dallol/dallol19",
    "trans": "dissolve",
    "cam": {
@@ -251,7 +251,7 @@
    }
   },
   {
-   "at": 49,
+   "at": 47,
    "src": "earth4k:300",
    "trans": "dissolve",
    "cam": {
@@ -269,7 +269,7 @@
    }
   },
   {
-   "at": 58,
+   "at": 56,
    "src": "img:uyuni/uyuni06",
    "trans": "dissolve",
    "cam": {
@@ -287,25 +287,7 @@
    }
   },
   {
-   "at": 66,
-   "src": "img:inat/gw09",
-   "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.42,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "to": {
-     "cx": 0.58,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 74,
+   "at": 67,
    "src": "earth4k:1300",
    "trans": "dissolve",
    "cam": {
@@ -329,13 +311,13 @@
      "size": 120,
      "y": 0.45,
      "color": "gold",
-     "word": 74,
-     "until": 89
+     "word": 67,
+     "until": 88
     }
    ]
   },
   {
-   "at": 89,
+   "at": 88,
    "src": "img:socotra/socotra00",
    "trans": "dissolve",
    "cam": {
@@ -354,16 +336,17 @@
    "overlays": [
     {
      "type": "chapter",
-     "num": "7",
+     "label": "LUGAR",
+     "num": "1",
      "text": "ILHA DE SOCOTRA",
      "sub": "IÊMEN",
-     "word": 89,
-     "until": 94
+     "word": 88,
+     "until": 102
     }
    ]
   },
   {
-   "at": 94,
+   "at": 102,
    "src": "img:socotra/socotra15",
    "trans": "dissolve",
    "cam": {
@@ -383,14 +366,14 @@
     {
      "type": "lower",
      "text": "SOCOTRA|A ILHA ALIENÍGENA",
-     "word": 94,
+     "word": 102,
      "dur": 5.5
     }
    ]
   },
   {
-   "at": 110,
-   "src": "img:socotra/socotra13",
+   "at": 116,
+   "src": "img:inat/dr02",
    "trans": "cut",
    "cam": {
     "from": {
@@ -407,8 +390,8 @@
    }
   },
   {
-   "at": 119,
-   "src": "img:nasa/socotra_iss",
+   "at": 124,
+   "src": "img:inat/dr03",
    "trans": "cut",
    "cam": {
     "from": {
@@ -426,15 +409,15 @@
    "overlays": [
     {
      "type": "tag",
-     "text": "FOTO: NASA / ISS",
-     "word": 119
+     "text": "DRACAENA CINNABARI",
+     "word": 124
     }
    ]
   },
   {
-   "at": 138,
-   "src": "img:inat/dr02",
-   "trans": "dissolve",
+   "at": 136,
+   "src": "img:socotra/socotra21",
+   "trans": "cut",
    "cam": {
     "from": {
      "cx": 0.58,
@@ -450,8 +433,8 @@
    }
   },
   {
-   "at": 146,
-   "src": "img:inat/dr03",
+   "at": 147,
+   "src": "img:socotra/socotra03",
    "trans": "cut",
    "cam": {
     "from": {
@@ -465,17 +448,10 @@
      "z": 1.2
     },
     "ease": "inOutSine"
-   },
-   "overlays": [
-    {
-     "type": "tag",
-     "text": "DRACAENA CINNABARI",
-     "word": 146
-    }
-   ]
+   }
   },
   {
-   "at": 161,
+   "at": 154,
    "src": "img:socotra/socotra06",
    "trans": "cut",
    "cam": {
@@ -493,7 +469,7 @@
    }
   },
   {
-   "at": 173,
+   "at": 167,
    "src": "img:socotra/socotra11",
    "trans": "dissolve",
    "cam": {
@@ -511,7 +487,7 @@
    }
   },
   {
-   "at": 185,
+   "at": 173,
    "src": "img:socotra/socotra17",
    "trans": "cut",
    "cam": {
@@ -529,7 +505,7 @@
    }
   },
   {
-   "at": 198,
+   "at": 183,
    "src": "img:socotra/socotra18",
    "trans": "cut",
    "cam": {
@@ -547,7 +523,7 @@
    }
   },
   {
-   "at": 215,
+   "at": 193,
    "src": "img:socotra/socotra05",
    "trans": "dissolve",
    "cam": {
@@ -565,7 +541,7 @@
    }
   },
   {
-   "at": 221,
+   "at": 210,
    "src": "img:dallol/dallol04",
    "trans": "dissolve",
    "cam": {
@@ -584,17 +560,18 @@
    "overlays": [
     {
      "type": "chapter",
-     "num": "6",
+     "label": "LUGAR",
+     "num": "2",
      "text": "DALLOL",
      "sub": "ETIÓPIA",
-     "word": 221,
-     "until": 226
+     "word": 210,
+     "until": 222
     }
    ]
   },
   {
-   "at": 226,
-   "src": "img:dallol/dallol01",
+   "at": 222,
+   "src": "img:nasa/danakil_afrera",
    "trans": "dissolve",
    "cam": {
     "from": {
@@ -613,14 +590,19 @@
     {
      "type": "lower",
      "text": "DALLOL|A PAISAGEM MAIS ALIENÍGENA DA TERRA",
-     "word": 226,
+     "word": 222,
      "dur": 5.5
+    },
+    {
+     "type": "tag",
+     "text": "DEPRESSÃO DE DANAKIL · NASA",
+     "word": 222
     }
    ]
   },
   {
-   "at": 241,
-   "src": "img:nasa/danakil_afrera",
+   "at": 235,
+   "src": "img:dallol/dallol07",
    "trans": "cut",
    "cam": {
     "from": {
@@ -634,17 +616,10 @@
      "z": 1.2
     },
     "ease": "inOutSine"
-   },
-   "overlays": [
-    {
-     "type": "tag",
-     "text": "DEPRESSÃO DE DANAKIL · NASA",
-     "word": 241
-    }
-   ]
+   }
   },
   {
-   "at": 250,
+   "at": 247,
    "src": "img:dallol/dallol03",
    "trans": "cut",
    "cam": {
@@ -662,7 +637,7 @@
    }
   },
   {
-   "at": 262,
+   "at": 255,
    "src": "img:ov/ov_dallol07",
    "trans": "dissolve",
    "cam": {
@@ -680,7 +655,7 @@
    }
   },
   {
-   "at": 270,
+   "at": 268,
    "src": "img:dallol/dallol19",
    "trans": "cut",
    "cam": {
@@ -699,7 +674,7 @@
   },
   {
    "at": 287,
-   "src": "img:dallol/dallol05",
+   "src": "img:ov/ov_dallol03",
    "trans": "cut",
    "cam": {
     "from": {
@@ -716,8 +691,8 @@
    }
   },
   {
-   "at": 306,
-   "src": "img:ov/ov_dallol03",
+   "at": 302,
+   "src": "img:dallol/dallol14",
    "trans": "dissolve",
    "cam": {
     "from": {
@@ -734,43 +709,7 @@
    }
   },
   {
-   "at": 320,
-   "src": "img:dallol/dallol15",
-   "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.5,
-     "cy": 0.48,
-     "z": 1.24
-    },
-    "to": {
-     "cx": 0.5,
-     "cy": 0.52,
-     "z": 1.06
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 325,
-   "src": "img:dallol/dallol17",
-   "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.58,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "to": {
-     "cx": 0.42,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 343,
+   "at": 316,
    "src": "img:uyuni/uyuni12",
    "trans": "dissolve",
    "cam": {
@@ -789,26 +728,27 @@
    "overlays": [
     {
      "type": "chapter",
-     "num": "5",
+     "label": "LUGAR",
+     "num": "3",
      "text": "SALAR DE UYUNI",
      "sub": "BOLÍVIA",
-     "word": 343,
-     "until": 348
+     "word": 316,
+     "until": 328
     }
    ]
   },
   {
-   "at": 348,
+   "at": 328,
    "src": "img:uyuni/uyuni13",
    "trans": "dissolve",
    "cam": {
     "from": {
-     "cx": 0.42,
+     "cx": 0.58,
      "cy": 0.5,
      "z": 1.18
     },
     "to": {
-     "cx": 0.58,
+     "cx": 0.42,
      "cy": 0.5,
      "z": 1.18
     },
@@ -818,51 +758,15 @@
     {
      "type": "lower",
      "text": "SALAR DE UYUNI|O ESPELHO DO CÉU",
-     "word": 348,
+     "word": 328,
      "dur": 5.5
     }
    ]
   },
   {
-   "at": 349,
-   "src": "img:uyuni/uyuni03",
+   "at": 336,
+   "src": "img:nasa/uyuni_iss",
    "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.5,
-     "cy": 0.48,
-     "z": 1.24
-    },
-    "to": {
-     "cx": 0.5,
-     "cy": 0.52,
-     "z": 1.06
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 361,
-   "src": "img:uyuni/uyuni01",
-   "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.58,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "to": {
-     "cx": 0.42,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 378,
-   "src": "img:uyuni/uyuni08",
-   "trans": "dissolve",
    "cam": {
     "from": {
      "cx": 0.5,
@@ -873,24 +777,6 @@
      "cx": 0.5,
      "cy": 0.5,
      "z": 1.2
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 386,
-   "src": "img:nasa/uyuni_iss",
-   "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.42,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "to": {
-     "cx": 0.58,
-     "cy": 0.5,
-     "z": 1.18
     },
     "ease": "inOutSine"
    },
@@ -898,14 +784,32 @@
     {
      "type": "tag",
      "text": "VISTO DO ESPAÇO · NASA",
-     "word": 386
+     "word": 336
     }
    ]
   },
   {
-   "at": 403,
-   "src": "img:uyuni/uyuni09",
+   "at": 352,
+   "src": "img:uyuni/uyuni01",
    "trans": "cut",
+   "cam": {
+    "from": {
+     "cx": 0.42,
+     "cy": 0.5,
+     "z": 1.18
+    },
+    "to": {
+     "cx": 0.58,
+     "cy": 0.5,
+     "z": 1.18
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 367,
+   "src": "img:uyuni/uyuni08",
+   "trans": "dissolve",
    "cam": {
     "from": {
      "cx": 0.5,
@@ -921,9 +825,9 @@
    }
   },
   {
-   "at": 415,
-   "src": "img:uyuni/uyuni11",
-   "trans": "dissolve",
+   "at": 377,
+   "src": "img:uyuni/uyuni04",
+   "trans": "cut",
    "cam": {
     "from": {
      "cx": 0.58,
@@ -939,8 +843,8 @@
    }
   },
   {
-   "at": 427,
-   "src": "img:uyuni/uyuni05",
+   "at": 393,
+   "src": "img:uyuni/uyuni09",
    "trans": "cut",
    "cam": {
     "from": {
@@ -957,8 +861,8 @@
    }
   },
   {
-   "at": 439,
-   "src": "img:uyuni/uyuni07",
+   "at": 405,
+   "src": "img:uyuni/uyuni11",
    "trans": "cut",
    "cam": {
     "from": {
@@ -975,9 +879,9 @@
    }
   },
   {
-   "at": 449,
-   "src": "img:nasa/uyuni_lithium",
-   "trans": "dissolve",
+   "at": 417,
+   "src": "img:uyuni/uyuni05",
+   "trans": "cut",
    "cam": {
     "from": {
      "cx": 0.5,
@@ -988,6 +892,24 @@
      "cx": 0.5,
      "cy": 0.52,
      "z": 1.06
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 428,
+   "src": "img:nasa/uyuni_lithium",
+   "trans": "cut",
+   "cam": {
+    "from": {
+     "cx": 0.58,
+     "cy": 0.5,
+     "z": 1.18
+    },
+    "to": {
+     "cx": 0.42,
+     "cy": 0.5,
+     "z": 1.18
     },
     "ease": "inOutSine"
    },
@@ -995,31 +917,13 @@
     {
      "type": "tag",
      "text": "PISCINAS DE LÍTIO · NASA",
-     "word": 449
+     "word": 428
     }
    ]
   },
   {
-   "at": 456,
-   "src": "img:uyuni/uyuni00",
-   "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.58,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "to": {
-     "cx": 0.42,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 469,
-   "src": "img:uyuni/uyuni02",
+   "at": 438,
+   "src": "img:uyuni/uyuni10",
    "trans": "cut",
    "cam": {
     "from": {
@@ -1036,7 +940,7 @@
    }
   },
   {
-   "at": 482,
+   "at": 448,
    "src": "img:zhangye/zhangye15",
    "trans": "dissolve",
    "cam": {
@@ -1055,16 +959,17 @@
    "overlays": [
     {
      "type": "chapter",
+     "label": "LUGAR",
      "num": "4",
      "text": "ZHANGYE",
      "sub": "CHINA",
-     "word": 482,
-     "until": 487
+     "word": 448,
+     "until": 460
     }
    ]
   },
   {
-   "at": 487,
+   "at": 460,
    "src": "img:zhangye/zhangye01",
    "trans": "dissolve",
    "cam": {
@@ -1084,13 +989,13 @@
     {
      "type": "lower",
      "text": "ZHANGYE|AS MONTANHAS DE ARCO-ÍRIS",
-     "word": 487,
+     "word": 460,
      "dur": 5.5
     }
    ]
   },
   {
-   "at": 489,
+   "at": 473,
    "src": "img:ov/ov_zhangyefl00",
    "trans": "cut",
    "cam": {
@@ -1108,7 +1013,7 @@
    }
   },
   {
-   "at": 501,
+   "at": 481,
    "src": "img:zhangye/zhangye14",
    "trans": "cut",
    "cam": {
@@ -1126,9 +1031,9 @@
    }
   },
   {
-   "at": 511,
+   "at": 491,
    "src": "img:ov/ov_zhangyefl06",
-   "trans": "cut",
+   "trans": "dissolve",
    "cam": {
     "from": {
      "cx": 0.42,
@@ -1144,7 +1049,7 @@
    }
   },
   {
-   "at": 522,
+   "at": 510,
    "src": "img:zhangye/zhangye03",
    "trans": "cut",
    "cam": {
@@ -1162,7 +1067,7 @@
    }
   },
   {
-   "at": 529,
+   "at": 527,
    "src": "img:ov/ov_zhangyefl07",
    "trans": "cut",
    "cam": {
@@ -1180,7 +1085,7 @@
    }
   },
   {
-   "at": 548,
+   "at": 536,
    "src": "img:zhangye/zhangye17",
    "trans": "dissolve",
    "cam": {
@@ -1198,7 +1103,7 @@
    }
   },
   {
-   "at": 562,
+   "at": 554,
    "src": "img:ov/ov_zhangyefl15",
    "trans": "cut",
    "cam": {
@@ -1216,43 +1121,7 @@
    }
   },
   {
-   "at": 571,
-   "src": "img:zhangye/zhangye00",
-   "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.5,
-     "cy": 0.48,
-     "z": 1.24
-    },
-    "to": {
-     "cx": 0.5,
-     "cy": 0.52,
-     "z": 1.06
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 587,
-   "src": "img:ov/ov_zhangyefl02",
-   "trans": "dissolve",
-   "cam": {
-    "from": {
-     "cx": 0.58,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "to": {
-     "cx": 0.42,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 592,
+   "at": 560,
    "src": "img:waitomo/waitomo06",
    "trans": "dissolve",
    "cam": {
@@ -1271,26 +1140,27 @@
    "overlays": [
     {
      "type": "chapter",
-     "num": "3",
+     "label": "LUGAR",
+     "num": "5",
      "text": "WAITOMO",
      "sub": "NOVA ZELÂNDIA",
-     "word": 592,
-     "until": 597
+     "word": 560,
+     "until": 574
     }
    ]
   },
   {
-   "at": 597,
+   "at": 575,
    "src": "img:waitomo/waitomo07",
    "trans": "dissolve",
    "cam": {
     "from": {
-     "cx": 0.42,
+     "cx": 0.58,
      "cy": 0.5,
      "z": 1.18
     },
     "to": {
-     "cx": 0.58,
+     "cx": 0.42,
      "cy": 0.5,
      "z": 1.18
     },
@@ -1300,33 +1170,15 @@
     {
      "type": "lower",
      "text": "WAITOMO|O CÉU ESTRELADO SUBTERRÂNEO",
-     "word": 597,
+     "word": 575,
      "dur": 5.5
     }
    ]
   },
   {
-   "at": 599,
+   "at": 590,
    "src": "img:waitomo/waitomo20",
    "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.5,
-     "cy": 0.48,
-     "z": 1.24
-    },
-    "to": {
-     "cx": 0.5,
-     "cy": 0.52,
-     "z": 1.06
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 620,
-   "src": "img:inat/gw18",
-   "trans": "dissolve",
    "cam": {
     "from": {
      "cx": 0.5,
@@ -1339,37 +1191,12 @@
      "z": 1.2
     },
     "ease": "inOutSine"
-   },
-   "overlays": [
-    {
-     "type": "tag",
-     "text": "LARVAS DE ARACHNOCAMPA",
-     "word": 620
-    }
-   ]
-  },
-  {
-   "at": 623,
-   "src": "img:waitomo/waitomo12",
-   "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.42,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "to": {
-     "cx": 0.58,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "ease": "inOutSine"
    }
   },
   {
-   "at": 633,
-   "src": "img:waitomo/waitomo14",
-   "trans": "cut",
+   "at": 602,
+   "src": "img:inat/gw18",
+   "trans": "dissolve",
    "cam": {
     "from": {
      "cx": 0.5,
@@ -1382,12 +1209,19 @@
      "z": 1.06
     },
     "ease": "inOutSine"
-   }
+   },
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "LARVAS DE ARACHNOCAMPA",
+     "word": 602
+    }
+   ]
   },
   {
-   "at": 644,
+   "at": 609,
    "src": "img:inat/gw27",
-   "trans": "dissolve",
+   "trans": "cut",
    "cam": {
     "from": {
      "cx": 0.58,
@@ -1405,13 +1239,13 @@
     {
      "type": "tag",
      "text": "FIOS DE SEDA DAS LARVAS",
-     "word": 644
+     "word": 609
     }
    ]
   },
   {
-   "at": 658,
-   "src": "img:inat/gw09",
+   "at": 627,
+   "src": "img:waitomo/waitomo14",
    "trans": "cut",
    "cam": {
     "from": {
@@ -1428,9 +1262,9 @@
    }
   },
   {
-   "at": 671,
-   "src": "img:inat/gw30",
-   "trans": "cut",
+   "at": 640,
+   "src": "img:waitomo/waitomo00",
+   "trans": "dissolve",
    "cam": {
     "from": {
      "cx": 0.42,
@@ -1446,9 +1280,9 @@
    }
   },
   {
-   "at": 686,
-   "src": "img:inat/gw35",
-   "trans": "dissolve",
+   "at": 654,
+   "src": "img:inat/gw09",
+   "trans": "cut",
    "cam": {
     "from": {
      "cx": 0.5,
@@ -1464,7 +1298,7 @@
    }
   },
   {
-   "at": 701,
+   "at": 664,
    "src": "img:darvaza/night",
    "trans": "dissolve",
    "cam": {
@@ -1483,11 +1317,12 @@
    "overlays": [
     {
      "type": "chapter",
-     "num": "2",
+     "label": "LUGAR",
+     "num": "6",
      "text": "DARVAZA",
      "sub": "TURCOMENISTÃO",
-     "word": 701,
-     "until": 706
+     "word": 664,
+     "until": 674
     }
    ],
    "fx": [
@@ -1496,7 +1331,7 @@
    ]
   },
   {
-   "at": 706,
+   "at": 674,
    "src": "img:darvaza/glow",
    "trans": "dissolve",
    "cam": {
@@ -1516,7 +1351,7 @@
     {
      "type": "lower",
      "text": "DARVAZA|A PORTA DO INFERNO",
-     "word": 706,
+     "word": 674,
      "dur": 5.5
     }
    ],
@@ -1526,7 +1361,7 @@
    ]
   },
   {
-   "at": 708,
+   "at": 684,
    "src": "img:darvaza/goetz_dawn",
    "trans": "cut",
    "cam": {
@@ -1548,7 +1383,7 @@
    ]
   },
   {
-   "at": 720,
+   "at": 694,
    "src": "img:darvaza/pav1",
    "trans": "cut",
    "cam": {
@@ -1570,7 +1405,7 @@
    ]
   },
   {
-   "at": 728,
+   "at": 703,
    "src": "img:darvaza/inside",
    "trans": "dissolve",
    "cam": {
@@ -1592,7 +1427,7 @@
    ]
   },
   {
-   "at": 738,
+   "at": 716,
    "src": "img:darvaza/pav2",
    "trans": "cut",
    "cam": {
@@ -1614,7 +1449,7 @@
    ]
   },
   {
-   "at": 748,
+   "at": 730,
    "src": "img:darvaza/goetz_day",
    "trans": "cut",
    "cam": {
@@ -1632,7 +1467,7 @@
    }
   },
   {
-   "at": 763,
+   "at": 743,
    "src": "img:darvaza/pav3",
    "trans": "dissolve",
    "cam": {
@@ -1654,92 +1489,8 @@
    ]
   },
   {
-   "at": 777,
-   "src": "img:darvaza/pav_day",
-   "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.58,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "to": {
-     "cx": 0.42,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 790,
-   "src": "img:darvaza/pav4",
-   "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.5,
-     "cy": 0.5,
-     "z": 1.04
-    },
-    "to": {
-     "cx": 0.5,
-     "cy": 0.5,
-     "z": 1.2
-    },
-    "ease": "inOutSine"
-   },
-   "fx": [
-    "heat",
-    "embers"
-   ]
-  },
-  {
-   "at": 797,
+   "at": 760,
    "src": "img:darvaza/night",
-   "trans": "dissolve",
-   "cam": {
-    "from": {
-     "cx": 0.42,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "to": {
-     "cx": 0.58,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "ease": "inOutSine"
-   },
-   "fx": [
-    "heat",
-    "embers"
-   ]
-  },
-  {
-   "at": 805,
-   "src": "img:darvaza/glow",
-   "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.5,
-     "cy": 0.48,
-     "z": 1.24
-    },
-    "to": {
-     "cx": 0.5,
-     "cy": 0.52,
-     "z": 1.06
-    },
-    "ease": "inOutSine"
-   },
-   "fx": [
-    "heat",
-    "embers"
-   ]
-  },
-  {
-   "at": 815,
-   "src": "img:darvaza/panorama",
    "trans": "cut",
    "cam": {
     "from": {
@@ -1760,29 +1511,7 @@
    ]
   },
   {
-   "at": 826,
-   "src": "img:darvaza/pav5",
-   "trans": "dissolve",
-   "cam": {
-    "from": {
-     "cx": 0.5,
-     "cy": 0.5,
-     "z": 1.04
-    },
-    "to": {
-     "cx": 0.5,
-     "cy": 0.5,
-     "z": 1.2
-    },
-    "ease": "inOutSine"
-   },
-   "fx": [
-    "heat",
-    "embers"
-   ]
-  },
-  {
-   "at": 832,
+   "at": 778,
    "src": "img:ov/ov_tinto01",
    "trans": "dissolve",
    "cam": {
@@ -1801,28 +1530,29 @@
    "overlays": [
     {
      "type": "chapter",
-     "num": "1",
+     "label": "LUGAR",
+     "num": "7",
      "text": "RIO TINTO",
      "sub": "ESPANHA",
-     "word": 832,
-     "until": 837
+     "word": 778,
+     "until": 792
     }
    ]
   },
   {
-   "at": 837,
+   "at": 793,
    "src": "img:ov/ov_tinto03",
    "trans": "dissolve",
    "cam": {
     "from": {
-     "cx": 0.5,
-     "cy": 0.48,
-     "z": 1.24
+     "cx": 0.42,
+     "cy": 0.5,
+     "z": 1.18
     },
     "to": {
-     "cx": 0.5,
-     "cy": 0.52,
-     "z": 1.06
+     "cx": 0.58,
+     "cy": 0.5,
+     "z": 1.18
     },
     "ease": "inOutSine"
    },
@@ -1830,14 +1560,32 @@
     {
      "type": "lower",
      "text": "RIO TINTO|O RIO VERMELHO",
-     "word": 837,
+     "word": 793,
      "dur": 5.5
     }
    ]
   },
   {
-   "at": 856,
-   "src": "img:nasa/tinto_aster",
+   "at": 803,
+   "src": "img:ov/ov_tinto14",
+   "trans": "cut",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.48,
+     "z": 1.24
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.52,
+     "z": 1.06
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 808,
+   "src": "img:ov/ov_tinto02",
    "trans": "cut",
    "cam": {
     "from": {
@@ -1849,6 +1597,24 @@
      "cx": 0.42,
      "cy": 0.5,
      "z": 1.18
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 813,
+   "src": "img:nasa/tinto_aster",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.04
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.2
     },
     "ease": "inOutSine"
    },
@@ -1856,124 +1622,106 @@
     {
      "type": "tag",
      "text": "RIO TINTO VISTO DO ESPAÇO · NASA",
-     "word": 856
+     "word": 813
     }
    ]
   },
   {
-   "at": 865,
-   "src": "img:ov/ov_tinto02",
-   "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.5,
-     "cy": 0.5,
-     "z": 1.04
-    },
-    "to": {
-     "cx": 0.5,
-     "cy": 0.5,
-     "z": 1.2
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 877,
-   "src": "img:ov/ov_tinto15",
-   "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.42,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "to": {
-     "cx": 0.58,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 889,
+   "at": 826,
    "src": "img:ov/ov_tinto13",
    "trans": "cut",
    "cam": {
     "from": {
-     "cx": 0.5,
-     "cy": 0.48,
-     "z": 1.24
+     "cx": 0.42,
+     "cy": 0.5,
+     "z": 1.18
     },
     "to": {
-     "cx": 0.5,
-     "cy": 0.52,
-     "z": 1.06
+     "cx": 0.58,
+     "cy": 0.5,
+     "z": 1.18
     },
     "ease": "inOutSine"
    }
   },
   {
-   "at": 904,
+   "at": 839,
    "src": "img:ov/ov_tinto04",
    "trans": "cut",
    "cam": {
     "from": {
-     "cx": 0.58,
-     "cy": 0.5,
-     "z": 1.18
+     "cx": 0.5,
+     "cy": 0.48,
+     "z": 1.24
     },
     "to": {
-     "cx": 0.42,
-     "cy": 0.5,
-     "z": 1.18
+     "cx": 0.5,
+     "cy": 0.52,
+     "z": 1.06
     },
     "ease": "inOutSine"
    }
   },
   {
-   "at": 918,
+   "at": 853,
    "src": "img:ov/ov_tinto09",
    "trans": "dissolve",
    "cam": {
     "from": {
-     "cx": 0.5,
+     "cx": 0.58,
      "cy": 0.5,
-     "z": 1.04
+     "z": 1.18
     },
     "to": {
-     "cx": 0.5,
+     "cx": 0.42,
      "cy": 0.5,
-     "z": 1.2
+     "z": 1.18
     },
     "ease": "inOutSine"
    }
   },
   {
-   "at": 930,
+   "at": 867,
    "src": "img:ov/ov_tinto16",
    "trans": "cut",
    "cam": {
     "from": {
-     "cx": 0.42,
+     "cx": 0.5,
      "cy": 0.5,
-     "z": 1.18
+     "z": 1.04
     },
     "to": {
-     "cx": 0.58,
+     "cx": 0.5,
      "cy": 0.5,
-     "z": 1.18
+     "z": 1.2
     },
     "ease": "inOutSine"
    }
   },
   {
-   "at": 942,
+   "at": 879,
    "src": "img:ov/ov_tinto05",
    "trans": "cut",
    "cam": {
     "from": {
+     "cx": 0.42,
+     "cy": 0.5,
+     "z": 1.18
+    },
+    "to": {
+     "cx": 0.58,
+     "cy": 0.5,
+     "z": 1.18
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 891,
+   "src": "img:ov/ov_tinto03",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
      "cx": 0.5,
      "cy": 0.48,
      "z": 1.24
@@ -1987,119 +1735,119 @@
    }
   },
   {
-   "at": 952,
-   "src": "img:ov/ov_tinto03",
-   "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.58,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "to": {
-     "cx": 0.42,
-     "cy": 0.5,
-     "z": 1.18
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 962,
+   "at": 905,
    "src": "img:socotra/socotra10",
    "trans": "dissolve",
    "cam": {
     "from": {
-     "cx": 0.5,
+     "cx": 0.58,
      "cy": 0.5,
-     "z": 1.04
+     "z": 1.18
     },
     "to": {
-     "cx": 0.5,
+     "cx": 0.42,
      "cy": 0.5,
-     "z": 1.2
+     "z": 1.18
     },
     "ease": "inOutSine"
    }
   },
   {
-   "at": 971,
+   "at": 914,
    "src": "img:ov/ov_tinto03",
    "trans": "dissolve",
    "cam": {
     "from": {
-     "cx": 0.42,
+     "cx": 0.5,
      "cy": 0.5,
-     "z": 1.18
+     "z": 1.04
     },
     "to": {
-     "cx": 0.58,
+     "cx": 0.5,
      "cy": 0.5,
-     "z": 1.18
+     "z": 1.2
     },
     "ease": "inOutSine"
    }
   },
   {
-   "at": 981,
+   "at": 925,
    "src": "earth4k:800",
    "trans": "dissolve",
    "cam": {
     "from": {
-     "cx": 0.5,
-     "cy": 0.48,
-     "z": 1.24
+     "cx": 0.42,
+     "cy": 0.5,
+     "z": 1.18
     },
     "to": {
-     "cx": 0.5,
-     "cy": 0.52,
-     "z": 1.06
+     "cx": 0.58,
+     "cy": 0.5,
+     "z": 1.18
     },
     "ease": "inOutSine"
    }
   },
   {
-   "at": 990,
+   "at": 932,
    "src": "img:dallol/dallol19",
    "trans": "dissolve",
    "cam": {
     "from": {
-     "cx": 0.58,
-     "cy": 0.5,
-     "z": 1.18
+     "cx": 0.5,
+     "cy": 0.48,
+     "z": 1.24
     },
     "to": {
-     "cx": 0.42,
-     "cy": 0.5,
-     "z": 1.18
+     "cx": 0.5,
+     "cy": 0.52,
+     "z": 1.06
     },
     "ease": "inOutSine"
    }
   },
   {
-   "at": 996,
+   "at": 938,
    "src": "earth4k:1100",
    "trans": "dissolve",
    "cam": {
     "from": {
-     "cx": 0.5,
+     "cx": 0.58,
      "cy": 0.5,
-     "z": 1.04
+     "z": 1.18
     },
     "to": {
-     "cx": 0.5,
+     "cx": 0.42,
      "cy": 0.5,
-     "z": 1.2
+     "z": 1.18
     },
     "ease": "inOutSine"
    }
   },
   {
-   "at": 1011,
+   "at": 953,
    "src": "img:socotra/socotra03",
    "trans": "dissolve",
    "cam": {
     "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.04
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 956,
+   "src": "img:dallol/dallol07",
+   "trans": "cut",
+   "cam": {
+    "from": {
      "cx": 0.42,
      "cy": 0.5,
      "z": 1.18
@@ -2113,8 +1861,8 @@
    }
   },
   {
-   "at": 1014,
-   "src": "img:dallol/dallol07",
+   "at": 959,
+   "src": "img:uyuni/uyuni06",
    "trans": "cut",
    "cam": {
     "from": {
@@ -2131,8 +1879,8 @@
    }
   },
   {
-   "at": 1016,
-   "src": "img:uyuni/uyuni06",
+   "at": 961,
+   "src": "img:zhangye/zhangye01",
    "trans": "cut",
    "cam": {
     "from": {
@@ -2149,8 +1897,8 @@
    }
   },
   {
-   "at": 1019,
-   "src": "img:zhangye/zhangye01",
+   "at": 966,
+   "src": "img:waitomo/waitomo06",
    "trans": "cut",
    "cam": {
     "from": {
@@ -2167,8 +1915,8 @@
    }
   },
   {
-   "at": 1021,
-   "src": "img:waitomo/waitomo06",
+   "at": 968,
+   "src": "img:darvaza/night",
    "trans": "cut",
    "cam": {
     "from": {
@@ -2180,24 +1928,6 @@
      "cx": 0.58,
      "cy": 0.5,
      "z": 1.18
-    },
-    "ease": "inOutSine"
-   }
-  },
-  {
-   "at": 1024,
-   "src": "img:darvaza/night",
-   "trans": "cut",
-   "cam": {
-    "from": {
-     "cx": 0.5,
-     "cy": 0.48,
-     "z": 1.24
-    },
-    "to": {
-     "cx": 0.5,
-     "cy": 0.52,
-     "z": 1.06
     },
     "ease": "inOutSine"
    },
@@ -2206,25 +1936,25 @@
    ]
   },
   {
-   "at": 1026,
+   "at": 971,
    "src": "img:ov/ov_tinto14",
    "trans": "cut",
    "cam": {
     "from": {
-     "cx": 0.58,
-     "cy": 0.5,
-     "z": 1.18
+     "cx": 0.5,
+     "cy": 0.48,
+     "z": 1.24
     },
     "to": {
-     "cx": 0.42,
-     "cy": 0.5,
-     "z": 1.18
+     "cx": 0.5,
+     "cy": 0.52,
+     "z": 1.06
     },
     "ease": "inOutSine"
    }
   },
   {
-   "at": 1032,
+   "at": 974,
    "src": "earth4k:900",
    "trans": "dissolve",
    "cam": {
@@ -2242,7 +1972,7 @@
    }
   },
   {
-   "at": 1050,
+   "at": 990,
    "src": "earth4k:1400",
    "trans": "dissolve",
    "cam": {
@@ -2266,7 +1996,7 @@
      "size": 104,
      "y": 0.42,
      "color": "white",
-     "word": 1050
+     "word": 990
     }
    ]
   }

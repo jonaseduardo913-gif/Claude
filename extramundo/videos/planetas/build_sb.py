@@ -64,25 +64,31 @@ def have(sub, prefix):
     return sorted(os.path.splitext(f)[0] for f in os.listdir(d) if f.startswith(prefix) and not f.endswith('.json')) if os.path.isdir(d) else []
 
 E4K = 'earth4k'
-NUM = [i for i, x in enumerate(txt) if x == 'Número']
+NUM = [find(p) for p in ['O primeiro lugar', 'O segundo lugar', 'O terceiro lugar', 'O quarto lugar', 'O quinto lugar', 'O sexto lugar', 'E agora chegamos ao último']]
 assert len(NUM) == 7, NUM
 CH = [  # num, title, country, lower text, pool
-    ('7', 'ILHA DE SOCOTRA', 'IÊMEN', 'SOCOTRA|A ILHA ALIENÍGENA'),
-    ('6', 'DALLOL', 'ETIÓPIA', 'DALLOL|A PAISAGEM MAIS ALIENÍGENA DA TERRA'),
-    ('5', 'SALAR DE UYUNI', 'BOLÍVIA', 'SALAR DE UYUNI|O ESPELHO DO CÉU'),
+    ('1', 'ILHA DE SOCOTRA', 'IÊMEN', 'SOCOTRA|A ILHA ALIENÍGENA'),
+    ('2', 'DALLOL', 'ETIÓPIA', 'DALLOL|A PAISAGEM MAIS ALIENÍGENA DA TERRA'),
+    ('3', 'SALAR DE UYUNI', 'BOLÍVIA', 'SALAR DE UYUNI|O ESPELHO DO CÉU'),
     ('4', 'ZHANGYE', 'CHINA', 'ZHANGYE|AS MONTANHAS DE ARCO-ÍRIS'),
-    ('3', 'WAITOMO', 'NOVA ZELÂNDIA', 'WAITOMO|O CÉU ESTRELADO SUBTERRÂNEO'),
-    ('2', 'DARVAZA', 'TURCOMENISTÃO', 'DARVAZA|A PORTA DO INFERNO'),
-    ('1', 'RIO TINTO', 'ESPANHA', 'RIO TINTO|O RIO VERMELHO'),
+    ('5', 'WAITOMO', 'NOVA ZELÂNDIA', 'WAITOMO|O CÉU ESTRELADO SUBTERRÂNEO'),
+    ('6', 'DARVAZA', 'TURCOMENISTÃO', 'DARVAZA|A PORTA DO INFERNO'),
+    ('7', 'RIO TINTO', 'ESPANHA', 'RIO TINTO|O RIO VERMELHO'),
 ]
 CLOSE = find('De uma ilha repleta')
 
 def chapter(k, img, lower_at, pool, tags=None, special=None):
     a = NUM[k]; b = NUM[k + 1] if k < 6 else CLOSE
     num, title, country, lower = CH[k]
-    shot(a, img, 'dissolve', [{'type': 'chapter', 'num': num, 'text': title, 'sub': country, 'word': a, 'until': a + 5}],
+    body = a
+    while body not in ends: body += 1
+    body += 1
+    if body - a < 9:   # very short first sentence: keep going to the next one
+        while body not in ends: body += 1
+        body += 1
+    body = min(body, a + 15)
+    shot(a, img, 'dissolve', [{'type': 'chapter', 'label': 'LUGAR', 'num': num, 'text': title, 'sub': country, 'word': a, 'until': min(body, a + 14)}],
          cam=cam(0, tz=1.12))
-    body = a + 5
     special = special or {}
     # body shots
     for kk, at in enumerate(anchors(body, b)):
@@ -95,8 +101,8 @@ def chapter(k, img, lower_at, pool, tags=None, special=None):
         else: shot(at, src, tr, ov or None)
 
 # ---------------- intro ----------------
-i_rio = find('Ou observar um rio'); i_mont = find('montanhas com todas'); i_crat = find('e uma cratera')
-i_pode = find('Pode parecer'); i_mas = find('Mas todos esses'); i_nosso = find('Nosso planeta esconde')
+i_rio = find('e os vermelhos como sangue'); i_mont = find('ou observar montanhas'); i_crat = find('e crateras gigantescas')
+i_pode = find('Pode parecer'); i_mas = find('mas todos esses'); i_nosso = find('Nosso planeta esconde')
 i_hoje = find('E hoje você'); i_prep = find('Prepare-se')
 Z = ['zhangye' + k for k in ['15', '01', '14', '03', '17', '00', '21', '04', '16', '20', '09', '05', '08', '13', '18', '12', '19', '02']]
 WT = ['waitomo' + k for k in ['06', '07', '20', '10', '21', '12', '14', '00']]; TT = have('tinto', 'tinto')
@@ -120,20 +126,20 @@ SO = media('socotra', ['socotra15', 'socotra13', 'socotra21', 'socotra03', 'soco
 SO = SO[:2] + ['img:nasa/socotra_iss'] + SO[2:] + media('inat', ['dr00', 'dr02', 'dr03', 'dr04'])
 chapter(0, 'img:socotra/socotra00', None, SO,
         tags={'img:inat/dr03': [{'type': 'tag', 'text': 'DRACAENA CINNABARI'}], 'img:nasa/socotra_iss': [{'type': 'tag', 'text': 'FOTO: NASA / ISS'}]},
-        special={find('Entre suas espécies'): 'img:inat/dr02', find('Ela possui um tronco'): 'img:inat/dr03', find('Quando sua casca'): 'img:socotra/socotra06'})
+        special={find('Entre suas espécies'): 'img:inat/dr02', find('Com um tronco grosso'): 'img:inat/dr03', find('Quando sua casca'): 'img:socotra/socotra06'})
 
 # ---------------- 6 Dallol ----------------
 DA = media('dallol', ['dallol01', 'dallol07', 'dallol03', 'dallol19', 'dallol05', 'dallol14', 'dallol15', 'dallol17', 'dallol18', 'dallol00', 'dallol06', 'dallol20', 'dallol21', 'dallol09'])
 DA = DA[:3] + ['img:ov/ov_dallol07'] + DA[3:] + ['img:ov/ov_dallol05', 'img:ov/ov_dallol13', 'img:ov/ov_dallol03']
 chapter(1, 'img:dallol/dallol04', None, DA,
-        special={find('Esse lugar existe no deserto'): 'img:nasa/danakil_afrera', find('As temperaturas'): 'img:ov/ov_dallol03'},
+        special={find('Estamos falando de Dallol'): 'img:nasa/danakil_afrera', find('As temperaturas'): 'img:ov/ov_dallol03'},
         tags={'img:nasa/danakil_afrera': [{'type': 'tag', 'text': 'DEPRESSÃO DE DANAKIL · NASA'}]})
 
 # ---------------- 5 Uyuni ----------------
 UY = media('uyuni', ['uyuni13', 'uyuni03', 'uyuni01', 'uyuni08', 'uyuni04', 'uyuni09', 'uyuni11', 'uyuni05', 'uyuni07', 'uyuni10', 'uyuni00', 'uyuni02'] + [k for k in have('uyuni', 'uyuni') if int(k[5:]) > 13])
 UY += ['img:ov/ov_uyuni07', 'img:ov/ov_uyuni10', 'img:ov/ov_uyuni08']
 chapter(2, 'img:uyuni/uyuni12', None, UY,
-        special={find('Com mais de dez mil'): 'img:nasa/uyuni_iss', find('Mas o lugar também guarda'): 'img:nasa/uyuni_lithium'},
+        special={find('Com mais de 10 mil'): 'img:nasa/uyuni_iss', find('E esse lugar também possui'): 'img:nasa/uyuni_lithium'},
         tags={'img:nasa/uyuni_iss': [{'type': 'tag', 'text': 'VISTO DO ESPAÇO · NASA'}], 'img:nasa/uyuni_lithium': [{'type': 'tag', 'text': 'PISCINAS DE LÍTIO · NASA'}]})
 
 # ---------------- 4 Zhangye ----------------
@@ -142,33 +148,32 @@ chapter(3, zh[0], None, [x for p in zip(zh[1:18], zh[18:] + zh[1:18]) for x in p
 # ---------------- 3 Waitomo ----------------
 GW = media('inat', ['gw09', 'gw30', 'gw35', 'gw11', 'gw31', 'gw15'])
 chapter(4, (wt or GW)[0], None, (wt[1:] + GW) if wt else GW[1:],
-        special={find('Essas criaturas ficam penduradas'): 'img:inat/gw27', find('São organismos vivos'): 'img:inat/gw18'},
+        special={find('Essas criaturas produzem luz'): 'img:inat/gw27', find('São pequenos organismos luminosos'): 'img:inat/gw18'},
         tags={'img:inat/gw27': [{'type': 'tag', 'text': 'FIOS DE SEDA DAS LARVAS'}], 'img:inat/gw18': [{'type': 'tag', 'text': 'LARVAS DE ARACHNOCAMPA'}]})
 
 # ---------------- 2 Darvaza ----------------
 DV = media('darvaza', ['glow', 'goetz_dawn', 'pav1', 'inside', 'pav2', 'goetz_day', 'pav3', 'pav_day', 'pav4', 'doortohell', 'pav_dawn', 'panorama', 'pav5'])
 chapter(5, 'img:darvaza/night', None, DV,
-        special={find('À noite'): 'img:darvaza/night', find('Uma enorme cratera brilhante'): 'img:darvaza/glow'})
+        special={find('Durante a noite, as chamas'): 'img:darvaza/night', find('No meio do deserto de Karakum'): 'img:darvaza/glow'})
 for s in shots:
     if 'darvaza/' in s['src'] and s['src'] not in ('img:darvaza/goetz_day', 'img:darvaza/pav_day'): s['fx'] = ['heat', 'embers']
 
 # ---------------- 1 Rio Tinto ----------------
 TO = ti + media('ov', ['ov_tinto01', 'ov_tinto03', 'ov_tinto14', 'ov_tinto02', 'ov_tinto15', 'ov_tinto13', 'ov_tinto04', 'ov_tinto09', 'ov_tinto16', 'ov_tinto05'])
-chapter(6, TO[0], None, TO[1:], special={find('Esse lugar existe na região'): 'img:nasa/tinto_aster'},
+chapter(6, TO[0], None, TO[1:], special={find('Localizado na região da Andaluzia'): 'img:nasa/tinto_aster'},
         tags={'img:nasa/tinto_aster': [{'type': 'tag', 'text': 'RIO TINTO VISTO DO ESPAÇO · NASA'}]})
 
 # ---------------- closing ----------------
-i_e7 = find('E esses são apenas sete'); i_terra = find('A Terra ainda esconde'); i_agora = find('Agora queremos'); i_se = find('E se pudesse')
+i_e7 = find('E esses são apenas sete'); i_terra = find('Nosso planeta ainda esconde'); i_agora = find('Agora queremos'); i_se = find('E se pudesse')
 i_conte = find('Conte nos'); i_insc = find('E inscreva-se'); i_porque = find('Porque a realidade')
 shot(CLOSE, 'img:socotra/socotra10', 'dissolve')
 shot(find('até um rio vermelho', CLOSE), TO[1], 'dissolve')
-shot(find('nosso planeta está cheio', CLOSE), f'{E4K}:800', 'dissolve')
+shot(find('a Terra está cheia', CLOSE), f'{E4K}:800', 'dissolve')
 shot(i_e7, 'img:dallol/dallol19', 'dissolve')
 shot(i_terra, f'{E4K}:1100', 'dissolve')
 mont = ['img:socotra/socotra03', 'img:dallol/dallol07', 'img:uyuni/uyuni06', zh[1 % len(zh)], (wt or GW)[0], 'img:darvaza/night', TO[2]]
 for k, src in enumerate(mont):
-    shot(i_agora + round(k * (i_conte - i_agora) / len(mont)), src, 'cut' if k else 'dissolve', **({'fx': ['heat']} if 'darvaza' in src else {}))
-shot(i_conte, 'img:uyuni/uyuni11', 'dissolve')
+    shot(min(range(i_agora, i_insc), key=lambda j: abs(W[j]['s'] - (W[i_agora]['s'] + k * (W[i_insc]['s'] - W[i_agora]['s']) / len(mont)))), src, 'cut' if k else 'dissolve', **({'fx': ['heat']} if 'darvaza' in src else {}))
 shot(i_insc, f'{E4K}:900', 'dissolve', cam=cam(0, tz=1.1))
 shot(i_porque, f'{E4K}:1400', 'dissolve', cam=cam(0, tz=1.1),
      overlays=[{'type': 'bigtext', 'text': 'A TERRA É MAIS SURPREENDENTE|DO QUE VOCÊ IMAGINA.', 'style': 'fade', 'size': 104, 'y': 0.42, 'color': 'white', 'word': i_porque}])
@@ -181,7 +186,7 @@ shots = sorted(ded.values(), key=lambda s: s['at'])
 keep = []
 for k, s in enumerate(shots):
     nxt = shots[k + 1]['at'] if k + 1 < len(shots) else N
-    if nxt - s['at'] < 5 and not s.get('overlays') and not (i_agora <= s['at'] < i_conte) and k > 0: continue
+    if nxt - s['at'] < 5 and not s.get('overlays') and not (i_agora <= s['at'] < i_insc) and k > 0: continue
     keep.append(s)
 shots = keep
 

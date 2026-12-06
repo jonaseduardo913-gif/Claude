@@ -1,0 +1,12 @@
+{
+ "bg": "input/media/dallol/dallol19.jpg",
+ "bgH": "input/media/dallol/dallol19.jpg",
+ "top": "7 LUGARES DA TERRA",
+ "big": "DE OUTRO PLANETA!",
+ "q": "E ELES EXISTEM!",
+ "cropV": {"cx": 0.5, "cy": 0.5, "z": 1.0},
+ "cropH": {"cx": 0.5, "cy": 0.55, "z": 1.0},
+ "circle": null,
+ "filter": "saturate(1.6) contrast(1.15) brightness(1.05)",
+ "textY": 1160
+}
