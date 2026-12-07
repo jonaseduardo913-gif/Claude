@@ -1,0 +1,398 @@
+{
+ "lead": 0.1,
+ "headline": {
+  "lines": [
+   "ELE REGENERA",
+   "O PRÓPRIO CORPO!"
+  ],
+  "until_word": 18
+ },
+ "stamp": null,
+ "epic_word": 123,
+ "music": [
+  {
+   "t": 0,
+   "level": 0.35
+  },
+  {
+   "word": 19,
+   "level": 0.45
+  },
+  {
+   "word": 40,
+   "level": 0.6
+  },
+  {
+   "word": 56,
+   "level": 0.7
+  },
+  {
+   "word": 75,
+   "level": 0.45
+  },
+  {
+   "word": 100,
+   "level": 0.5
+  },
+  {
+   "word": 123,
+   "level": 0.7
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "kind": "underwater",
+   "dur": 57
+  },
+  {
+   "t": 0.1,
+   "kind": "sub"
+  },
+  {
+   "word": 40,
+   "kind": "swell"
+  },
+  {
+   "word": 56,
+   "kind": "swell"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "src": "img:inat/ax135",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.38,
+     "cy": 0.42,
+     "z": 1.35
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 9,
+   "src": "img:inat/ax24",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.45,
+     "z": 1.05
+    },
+    "to": {
+     "cx": 0.35,
+     "cy": 0.45,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 14,
+   "src": "img:inat/ax136",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.55,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.4,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 19,
+   "src": "img:inat/ax43",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.45,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 23,
+   "src": "img:inat/ax46",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.55,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 26,
+   "src": "img:inat/ax105",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.35,
+     "cy": 0.5,
+     "z": 1.05
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.1
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 30,
+   "src": "img:inat/ax110",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.35,
+     "cy": 0.5,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 40,
+   "src": "anim:regen",
+   "range": [
+    0,
+    0.5
+   ],
+   "trans": "dip",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 56,
+   "src": "anim:regen",
+   "range": [
+    0.5,
+    1
+   ],
+   "trans": "dip",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 75,
+   "src": "img:inat/ax25",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.35,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.3,
+     "cy": 0.4,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 80,
+   "src": "img:inat/ax40",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.5,
+     "z": 1.05
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 86,
+   "src": "img:inat/ax29",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 90,
+   "src": "img:inat/ax16",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 100,
+   "src": "img:inat/ax06",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.55,
+     "cy": 0.5,
+     "z": 1.1
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 106,
+   "src": "img:inat/ax51",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.05
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 113,
+   "src": "img:inat/ax09",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 123,
+   "src": "img:inat/ax43",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.46,
+     "cy": 0.42,
+     "z": 1.6
+    },
+    "to": {
+     "cx": 0.46,
+     "cy": 0.48,
+     "z": 1.05
+    },
+    "ease": "inOutCubic"
+   }
+  }
+ ],
+ "end": {
+  "hold": 3.4,
+  "trans": "flash",
+  "fade": 0.8
+ },
+ "keywords": {
+  "cyan": [
+   "AXOLOTE",
+   "AQUÁTICA",
+   "MEXICANO",
+   "SALAMANDRA",
+   "EXTRATERRESTRE"
+  ],
+  "pink": [
+   "CORAÇÃO",
+   "CÉREBRO",
+   "MEDULA",
+   "PERNA"
+  ],
+  "gold": [
+   "REGENERAR",
+   "REGENERAÇÃO",
+   "MEMBROS",
+   "INTEIROS",
+   "JUVENIS",
+   "INFÂNCIA",
+   "MEDICINA",
+   "EXTRAORDINÁRIO",
+   "NOVAMENTE",
+   "CIENTISTAS"
+  ]
+ }
+}

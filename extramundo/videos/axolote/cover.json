@@ -1,0 +1,20 @@
+{
+ "bg": "input/media/inat/ax43.jpg",
+ "bgH": "input/media/inat/ax135.jpg",
+ "top": "ELE FAZ O CORPO",
+ "big": "RENASCER!",
+ "q": "PATAS, CAUDA E CORAÇÃO!",
+ "cropV": {
+  "cx": 0.47,
+  "cy": 0.45,
+  "z": 1.0
+ },
+ "cropH": {
+  "cx": 0.5,
+  "cy": 0.5,
+  "z": 1.0
+ },
+ "circle": null,
+ "filter": "saturate(1.4) contrast(1.12) brightness(1.08)",
+ "textY": 1300
+}

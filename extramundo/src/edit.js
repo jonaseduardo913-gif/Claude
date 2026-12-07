@@ -65,8 +65,8 @@ async function drawPlate(ctx, shot, t, opt = {}) {
   if (shot.src.type === 'anim' && shot.src.name === 'lifecycle') { const r = shot.src.range || [0, 1]; drawLifecycle(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'nemato') { const r = shot.src.range || [0, 1]; drawNemato(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'dino') { const r = shot.src.range || [0, 1]; drawDino(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t, (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0])); return null; }
-  if (shot.src.type === 'anim' && (shot.src.name === 'eyesci' || shot.src.name === 'strike')) { const r = shot.src.range || [0, 1]; const pp = lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), DD = (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0]);
-    shot.src.name === 'eyesci' ? drawEyeSci(ctx, pp, t) : drawStrike(ctx, pp, t, DD); return null; }
+  if (shot.src.type === 'anim' && (shot.src.name === 'eyesci' || shot.src.name === 'strike' || shot.src.name === 'regen')) { const r = shot.src.range || [0, 1]; const pp = lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), DD = (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0]);
+    shot.src.name === 'eyesci' ? drawEyeSci(ctx, pp, t) : shot.src.name === 'regen' ? drawRegen(ctx, pp, t) : drawStrike(ctx, pp, t, DD); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cycle') { drawCycle(ctx, prog(t, shot.t0, shot.t1), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cavitation') { drawCavitation(ctx, t - shot.t0, shot.t1 - shot.t0, shot.src.marks || {}); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'calcify') { drawCalcify(ctx, t - shot.t0, shot.t1 - shot.t0); return null; }
@@ -843,6 +843,135 @@ function drawStrike(ctx, p, t, D) {
   if (fl > 0.01) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const fg = ctx.createRadialGradient(sx - 90, sy, 0, sx - 90, sy, 500); fg.addColorStop(0, `rgba(255,255,240,${fl})`); fg.addColorStop(0.3, `rgba(150,220,255,${0.6 * fl})`); fg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = fg; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   ctx.restore();
   label(ctx, 'CÂMERA LENTA', W / 2, H * 0.115, 30, 'rgba(255,255,255,0.8)', 0.9);
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+// axolotl limb regeneration (scientific, stylised, non-graphic)
+function axoBg(ctx, t) {
+  const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0b3140'); bg.addColorStop(0.6, '#06212d'); bg.addColorStop(1, '#03121a');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 140; i++) { ctx.globalAlpha = 0.07 + 0.12 * hash(i * 3); ctx.fillStyle = '#cfefff'; ctx.beginPath(); ctx.arc(hash(i) * W + 10 * Math.sin(t * 0.4 + i), (hash(i * 7) * H - t * 8 * hash(i * 5) + H) % H, 1 + 2 * hash(i * 9), 0, Math.PI * 2); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+function axoLeg(ctx, g, t, s = 1) {
+  // drawn in local coords: shoulder at (0,0), growing along +x
+  const skin = (a) => { const gr = ctx.createLinearGradient(0, -40, 0, 40); gr.addColorStop(0, `rgba(255,214,222,${a})`); gr.addColorStop(1, `rgba(236,150,170,${a})`); return gr; };
+  if (g <= 0.02) return;
+  if (g < 0.25) {          // blastema: small glowing dome
+    const r = 42 * E.outCubic(g / 0.25);
+    ctx.fillStyle = skin(1); ctx.beginPath(); ctx.ellipse(0, 0, r * 0.9, r, 0, -Math.PI / 2, Math.PI / 2); ctx.fill();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; const gg = ctx.createRadialGradient(r * 0.3, 0, 0, r * 0.3, 0, r * 1.6); gg.addColorStop(0, 'rgba(255,190,120,0.55)'); gg.addColorStop(1, 'rgba(255,190,120,0)'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(r * 0.3, 0, r * 1.6, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    return;
+  }
+  const L = lerp(60, 230, E.inOutSine(prog(g, 0.25, 0.75))), wBase = 34, paddle = prog(g, 0.5, 0.75), digits = prog(g, 0.62, 0.95), bend = 0.35 * prog(g, 0.75, 1);
+  ctx.fillStyle = skin(1); ctx.strokeStyle = 'rgba(190,100,120,0.6)'; ctx.lineWidth = 2;
+  // upper arm
+  const L1 = L * 0.48, L2 = L * 0.52;
+  ctx.beginPath(); ctx.moveTo(0, -wBase); ctx.lineTo(L1, -wBase * 0.75); ctx.lineTo(L1, wBase * 0.75); ctx.lineTo(0, wBase); ctx.closePath(); ctx.fill();
+  ctx.save(); ctx.translate(L1, 0); ctx.rotate(bend);
+  ctx.beginPath(); ctx.arc(0, 0, wBase * 0.78, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(0, -wBase * 0.72); ctx.lineTo(L2 * 0.75, -wBase * (0.6 + 0.35 * paddle)); ctx.lineTo(L2 * 0.75, wBase * (0.6 + 0.35 * paddle)); ctx.lineTo(0, wBase * 0.72); ctx.closePath(); ctx.fill();
+  // hand paddle / digits
+  ctx.translate(L2 * 0.75, 0);
+  if (digits < 0.05) { ctx.beginPath(); ctx.ellipse(10, 0, 26 + 10 * paddle, wBase * (0.6 + 0.4 * paddle), 0, 0, Math.PI * 2); ctx.fill(); }
+  else { ctx.beginPath(); ctx.ellipse(4, 0, 22, wBase * 1.0, 0, 0, Math.PI * 2); ctx.fill();
+    for (let k = 0; k < 4; k++) { const a = (-0.55 + k * 0.37), dl = 46 * digits * (k === 1 || k === 2 ? 1 : 0.8);
+      ctx.save(); ctx.rotate(a); ctx.beginPath(); ctx.ellipse(16 + dl / 2, 0, dl / 2 + 6, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); } }
+  ctx.restore();
+}
+function drawAxoTop(ctx, cx, cy, sc, t, g) {
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc);
+  const sk = ctx.createLinearGradient(-150, 0, 150, 0); sk.addColorStop(0, '#f0aebd'); sk.addColorStop(0.5, '#ffe1e6'); sk.addColorStop(1, '#f0aebd');
+  // tail
+  ctx.fillStyle = sk; ctx.beginPath(); ctx.moveTo(-60, 260); ctx.quadraticCurveTo(-30 + 30 * Math.sin(t * 1.2), 620, 10 * Math.sin(t * 1.4), 760); ctx.quadraticCurveTo(30 + 30 * Math.sin(t * 1.2), 620, 60, 260); ctx.fill();
+  ctx.fillStyle = 'rgba(255,225,232,0.35)'; ctx.beginPath(); ctx.moveTo(-8, 300); ctx.quadraticCurveTo(-90 + 30 * Math.sin(t * 1.2), 600, 10 * Math.sin(t * 1.4), 790); ctx.quadraticCurveTo(90 + 30 * Math.sin(t * 1.2), 600, 8, 300); ctx.fill();
+  // legs (left normal, right regrowing)
+  ctx.save(); ctx.translate(-92, 120); ctx.scale(-1, 1); ctx.rotate(0.35); axoLeg(ctx, 1, t); ctx.restore();
+  ctx.save(); ctx.translate(-80, 330); ctx.scale(-1, 1); ctx.rotate(0.6); axoLeg(ctx, 1, t, 0.8); ctx.restore();
+  ctx.save(); ctx.translate(80, 330); ctx.rotate(0.6); axoLeg(ctx, 1, t, 0.8); ctx.restore();
+  ctx.save(); ctx.translate(92, 120); ctx.rotate(0.35); axoLeg(ctx, g, t); ctx.restore();
+  // body
+  ctx.fillStyle = sk; ctx.beginPath(); ctx.ellipse(0, 180, 105, 190, 0, 0, Math.PI * 2); ctx.fill();
+  // gills (3 per side) with filaments
+  for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) {
+    const bx = sd * 120, by = -60 + k * 38, ang = sd * (0.35 + k * 0.35) - Math.PI / 2 * (1 - sd) + (sd < 0 ? Math.PI : 0);
+    ctx.save(); ctx.translate(bx, by); ctx.rotate(sd > 0 ? -0.5 + k * 0.4 : Math.PI + 0.5 - k * 0.4); ctx.rotate(0.05 * Math.sin(t * 2 + k));
+    ctx.strokeStyle = '#e8576f'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(95, 0); ctx.stroke();
+    ctx.strokeStyle = '#ff7f95'; ctx.lineWidth = 4; for (let f = 0; f < 9; f++) { const x = 12 + f * 10; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 8, -22 - 4 * Math.sin(t * 3 + f)); ctx.moveTo(x, 0); ctx.lineTo(x + 8, 22 + 4 * Math.sin(t * 3 + f)); ctx.stroke(); }
+    ctx.restore();
+  }
+  // head
+  ctx.fillStyle = sk; ctx.beginPath(); ctx.ellipse(0, -40, 138, 112, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#2a1a22'; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(sd * 62, -80, 11, 0, Math.PI * 2); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(170,90,110,0.7)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, -150, 70, 0.25 * Math.PI, 0.75 * Math.PI); ctx.stroke();
+  ctx.restore();
+}
+function drawRegen(ctx, p, t) {
+  axoBg(ctx, t);
+  if (p < 0.5) {
+    const lp = p / 0.5, g = prog(lp, 0.08, 0.92);
+    const z = lerp(1.0, 1.22, E.inOutSine(prog(lp, 0, 1)));
+    ctx.save(); ctx.translate(W / 2, H * 0.36); ctx.scale(z, z); ctx.translate(-W / 2 + lerp(0, -70, prog(lp, 0, 1)), -H * 0.36 + lerp(0, 40, prog(lp, 0, 1)));
+    drawAxoTop(ctx, W * 0.42, H * 0.2, 0.95, t, g);
+    // highlight ring around regrowing leg
+    const lx = W * 0.42 + 92 * 0.95 + 90, ly = H * 0.2 + 120 * 0.95 + 40;
+    ctx.strokeStyle = `rgba(255,214,10,${0.8 * prog(lp, 0.02, 0.1)})`; ctx.lineWidth = 4; ctx.setLineDash([12, 10]); ctx.beginPath(); ctx.arc(lx, ly, 170, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore();
+    const st = g < 0.25 ? 0 : g < 0.5 ? 1 : g < 0.75 ? 2 : 3;
+    const names = ['1 · BLASTEMA: CÉLULAS SE REÚNEM', '2 · O BROTO CRESCE', '3 · SURGEM OS DEDOS', '4 · PATA COMPLETA'];
+    label(ctx, names[st], W / 2, H * 0.6, 40, '#FFFFFF', prog(lp, 0.05, 0.12));
+    // timeline bar
+    const bx0 = W * 0.12, bx1 = W * 0.88, by = H * 0.635;
+    ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.fillRect(bx0, by - 4, bx1 - bx0, 8);
+    ctx.fillStyle = '#FFD60A'; ctx.fillRect(bx0, by - 4, (bx1 - bx0) * g, 8);
+    for (let k = 0; k < 4; k++) { const x = lerp(bx0, bx1, k / 3); ctx.fillStyle = g >= k / 3 - 0.01 ? '#FFD60A' : 'rgba(255,255,255,0.4)'; ctx.beginPath(); ctx.arc(x, by, 12, 0, Math.PI * 2); ctx.fill(); }
+    label(ctx, 'TEMPO (SEMANAS) →', W / 2, by + 40, 24, 'rgba(255,255,255,0.7)', prog(lp, 0.05, 0.12));
+  } else {
+    // internal view of the regrowing limb
+    const lp = (p - 0.5) / 0.5;
+    const cx = W * 0.5, top = H * 0.08, bot = H * 0.6, wl = 300;
+    const shape = () => { ctx.beginPath(); ctx.moveTo(cx - wl, bot); ctx.bezierCurveTo(cx - wl, top + 300, cx - wl * 0.7, top, cx, top); ctx.bezierCurveTo(cx + wl * 0.7, top, cx + wl, top + 300, cx + wl, bot); ctx.closePath(); };
+    ctx.save(); shape(); const sg = ctx.createLinearGradient(cx - wl, 0, cx + wl, 0); sg.addColorStop(0, 'rgba(255,180,195,0.35)'); sg.addColorStop(0.5, 'rgba(255,215,225,0.18)'); sg.addColorStop(1, 'rgba(255,180,195,0.35)');
+    ctx.fillStyle = sg; ctx.fill(); ctx.strokeStyle = 'rgba(255,200,215,0.8)'; ctx.lineWidth = 5; ctx.stroke(); ctx.clip();
+    // blastema cells, dividing then fading as tissues form
+    const ca = 1 - 0.6 * prog(lp, 0.35, 0.7);
+    for (let i = 0; i < 90; i++) {
+      const x = cx + (hash(i * 3) - 0.5) * wl * 1.7, y = top + 60 + hash(i * 5) * (bot - top - 60), r = 16 + 8 * hash(i * 7);
+      const ph = (t * 0.6 + hash(i * 11)) % 1, split = ph > 0.7 ? (ph - 0.7) / 0.3 : 0;
+      ctx.globalAlpha = ca * 0.85;
+      for (const d of split ? [-1, 1] : [0]) { const ox = d * r * 0.6 * split;
+        const g = ctx.createRadialGradient(x + ox, y, 2, x + ox, y, r); g.addColorStop(0, 'rgba(255,240,210,0.9)'); g.addColorStop(0.5, 'rgba(255,190,140,0.5)'); g.addColorStop(1, 'rgba(255,150,120,0.08)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x + ox, y, r * (split ? 0.75 : 1), 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(180,90,120,0.8)'; ctx.beginPath(); ctx.arc(x + ox, y, r * 0.28, 0, Math.PI * 2); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1;
+    // cartilage / bone (humerus -> radius+ulna -> digits)
+    const bA = prog(lp, 0.25, 0.55);
+    const bone = (x0, y0, x1, y1, w, a) => { const k = clamp(a); if (k <= 0) return; ctx.strokeStyle = `rgba(230,245,255,${0.95 * k})`; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(lerp(x0, x1, k), lerp(y0, y1, k)); ctx.stroke(); };
+    bone(cx, bot + 20, cx, bot - 300, 46, bA * 3);
+    bone(cx - 20, bot - 330, cx - 70, bot - 560, 30, bA * 3 - 1); bone(cx + 20, bot - 330, cx + 70, bot - 560, 30, bA * 3 - 1);
+    for (let k = 0; k < 4; k++) { const x0 = cx - 110 + k * 73; bone(x0, bot - 600, x0 + (k - 1.5) * 25, top + 70, 20, bA * 3 - 2); }
+    // muscle fibres
+    const mA = prog(lp, 0.4, 0.65);
+    for (let k = 0; k < 14; k++) { const x = cx + (k < 7 ? -1 : 1) * (70 + (k % 7) * 18); ctx.strokeStyle = `rgba(220,70,90,${0.55 * mA})`; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x, bot); ctx.quadraticCurveTo(x * 0.98 + cx * 0.02, bot - 200, lerp(x, cx, 0.3), bot - 320 * mA); ctx.stroke(); }
+    // nerves (glowing, branching) and vessels
+    const nA = prog(lp, 0.5, 0.8), vA = prog(lp, 0.55, 0.85);
+    const branch = (x, y, ang, len, depth, col, a, lw) => { if (depth <= 0 || a <= 0) return; const L = len * clamp(a * (4 - depth) ); const x2 = x + Math.cos(ang) * L, y2 = y + Math.sin(ang) * L;
+      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke();
+      branch(x2, y2, ang - 0.35, len * 0.7, depth - 1, col, a, lw * 0.7); branch(x2, y2, ang + 0.35, len * 0.7, depth - 1, col, a, lw * 0.7); };
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.shadowColor = '#FFD60A'; ctx.shadowBlur = 18;
+    branch(cx - 150, bot, -Math.PI / 2 - 0.1, 210, 4, 'rgba(255,214,10,0.9)', nA, 6); ctx.restore();
+    branch(cx + 150, bot, -Math.PI / 2 + 0.1, 210, 4, 'rgba(255,60,70,0.85)', vA, 7);
+    ctx.restore();
+    // labels with leaders
+    const lab = (txt, x, y, tx, ty, col, a) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(tx, ty, 7, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      label(ctx, txt, x, y - 22, 28, col, a, x < W / 2 ? 'left' : 'right'); };
+    lab('CÉLULAS DO BLASTEMA', 60, H * 0.12, cx - 150, top + 220, '#FFC89A', prog(lp, 0.03, 0.12) * ca);
+    lab('CARTILAGEM / OSSO', W - 60, H * 0.2, cx + 40, bot - 450, '#E6F5FF', prog(lp, 0.35, 0.45));
+    lab('MÚSCULOS', 60, H * 0.45, cx - 170, bot - 120, '#FF6B81', prog(lp, 0.48, 0.58));
+    lab('NERVOS', 60, H * 0.53, cx - 150, bot - 60, '#FFD60A', prog(lp, 0.58, 0.68));
+    lab('VASOS SANGUÍNEOS', W - 60, H * 0.53, cx + 150, bot - 60, '#FF4B5C', prog(lp, 0.62, 0.72));
+    label(ctx, 'VISTA INTERNA SIMPLIFICADA', W / 2, H * 0.635, 26, 'rgba(255,255,255,0.75)', prog(lp, 0.02, 0.1));
+  }
   const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
 }
 function drawNemato(ctx, p, t) {
