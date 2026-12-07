@@ -1,20 +1,20 @@
 {
- "bg": "input/media/inat/in03.jpg",
- "top": "ELE VÊ O",
- "big": "INVISÍVEL!",
- "q": "16 FOTORRECEPTORES!",
+ "bg": "input/media/inat/in34.jpg",
+ "top": "O OLHO MAIS",
+ "big": "INCRÍVEL",
+ "q": "DO PLANETA?!",
  "cropV": {
-  "cx": 0.5,
-  "cy": 0.5,
+  "cx": 0.42,
+  "cy": 0.45,
   "z": 1.0
  },
  "cropH": {
-  "cx": 0.22,
-  "cy": 0.35,
-  "z": 1.35
+  "cx": 0.4,
+  "cy": 0.3,
+  "z": 1.6
  },
  "circle": null,
  "filter": "saturate(1.6) contrast(1.2) brightness(1.06)",
- "textY": 1180,
- "bgH": "input/media/inat/in04.jpg"
+ "textY": 1250,
+ "bgH": "input/media/inat/in24.jpg"
 }
