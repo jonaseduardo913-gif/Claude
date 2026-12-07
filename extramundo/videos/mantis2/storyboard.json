@@ -1,0 +1,365 @@
+{
+ "lead": 0.1,
+ "headline": {
+  "lines": [
+   "ELE VÊ O",
+   "INVISÍVEL!"
+  ],
+  "until_word": 16
+ },
+ "stamp": null,
+ "epic_word": 109,
+ "music": [
+  {
+   "t": 0,
+   "level": 0.35
+  },
+  {
+   "word": 17,
+   "level": 0.45
+  },
+  {
+   "word": 32,
+   "level": 0.5
+  },
+  {
+   "word": 52,
+   "level": 0.55
+  },
+  {
+   "word": 70,
+   "level": 0.5
+  },
+  {
+   "word": 80,
+   "level": 0.8
+  },
+  {
+   "word": 86,
+   "level": 1.0
+  },
+  {
+   "word": 97,
+   "level": 0.5
+  },
+  {
+   "word": 109,
+   "level": 0.65
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "kind": "underwater",
+   "dur": 47
+  },
+  {
+   "t": 0.1,
+   "kind": "sub"
+  },
+  {
+   "word": 90,
+   "kind": "impact"
+  },
+  {
+   "word": 90,
+   "kind": "bubble"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "src": "img:inat/in03",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.2,
+     "z": 2.4
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.21,
+     "z": 3.2
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 9,
+   "src": "img:inat/in34",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.42,
+     "cy": 0.4,
+     "z": 1.2
+    },
+    "to": {
+     "cx": 0.42,
+     "cy": 0.38,
+     "z": 1.6
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 17,
+   "src": "img:inat/in26",
+   "trans": "zoomblur",
+   "cam": {
+    "from": {
+     "cx": 0.55,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 25,
+   "src": "img:inat/in32",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.42,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.55,
+     "cy": 0.5,
+     "z": 1.1
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 28,
+   "src": "img:inat/in16",
+   "cam": {
+    "from": {
+     "cx": 0.35,
+     "cy": 0.5,
+     "z": 1.1
+    },
+    "to": {
+     "cx": 0.55,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 32,
+   "src": "anim:eyesci",
+   "range": [
+    0,
+    0.5
+   ],
+   "trans": "dip",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 47,
+   "src": "img:inat/in24",
+   "fit": "blurfill",
+   "trans": "zoomblur",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.1
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.42,
+     "z": 1.4
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 52,
+   "src": "anim:eyesci",
+   "range": [
+    0.5,
+    1
+   ],
+   "trans": "dip",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 70,
+   "src": "img:inat/in04",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 72,
+   "src": "v_peacock:0.5",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.42,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 80,
+   "src": "img:inat/in05",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.55,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.65,
+     "z": 1.5
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 85,
+   "src": "anim:strike",
+   "trans": "zoomblur",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 97,
+   "src": "img:inat/in36",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.4
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.1
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 103,
+   "src": "img:inat/in33",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.3
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 109,
+   "src": "img:inat/in32",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.48,
+     "cy": 0.5,
+     "z": 1.5
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "linear"
+   }
+  }
+ ],
+ "end": {
+  "hold": 3.4,
+  "trans": "flash",
+  "fade": 0.8
+ },
+ "keywords": {
+  "cyan": [
+   "LUZ",
+   "POLARIZADA",
+   "CAMARÃO-MANTIS",
+   "FOTORRECEPTORES",
+   "OLHOS",
+   "VISÃO"
+  ],
+  "pink": [
+   "GOLPES",
+   "QUEBRAR",
+   "CONCHAS",
+   "PREDADOR",
+   "PODEROSAS"
+  ],
+  "gold": [
+   "16",
+   "TRÊS",
+   "PLANETA",
+   "CORES",
+   "INCRÍVEIS",
+   "NATUREZA",
+   "LIMITES",
+   "RÁPIDAS"
+  ]
+ }
+}

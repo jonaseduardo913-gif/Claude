@@ -65,6 +65,8 @@ async function drawPlate(ctx, shot, t, opt = {}) {
   if (shot.src.type === 'anim' && shot.src.name === 'lifecycle') { const r = shot.src.range || [0, 1]; drawLifecycle(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'nemato') { const r = shot.src.range || [0, 1]; drawNemato(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'dino') { const r = shot.src.range || [0, 1]; drawDino(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t, (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0])); return null; }
+  if (shot.src.type === 'anim' && (shot.src.name === 'eyesci' || shot.src.name === 'strike')) { const r = shot.src.range || [0, 1]; const pp = lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), DD = (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0]);
+    shot.src.name === 'eyesci' ? drawEyeSci(ctx, pp, t) : drawStrike(ctx, pp, t, DD); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cycle') { drawCycle(ctx, prog(t, shot.t0, shot.t1), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cavitation') { drawCavitation(ctx, t - shot.t0, shot.t1 - shot.t0, shot.src.marks || {}); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'calcify') { drawCalcify(ctx, t - shot.t0, shot.t1 - shot.t0); return null; }
@@ -677,6 +679,171 @@ function drawDino(ctx, p, t, D) {
   ctx.restore();
   // soft vignette
   const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.65)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+// mantis shrimp eye: photoreceptor classes + polarized light (scientific, not literal colours)
+function eyeBg(ctx) {
+  const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#041a2a'); bg.addColorStop(0.55, '#020d18'); bg.addColorStop(1, '#01060c');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+}
+function label(ctx, text, x, y, size, color, a = 1, align = 'center') {
+  ctx.save(); ctx.globalAlpha = a; ctx.font = font(size, 800); ctx.letterSpacing = '3px'; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 10; ctx.fillStyle = color; ctx.fillText(text, x, y); ctx.restore();
+}
+function drawMantisEye(ctx, cx, cy, R, t, glowRows) {
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.25);
+  // stalk
+  ctx.fillStyle = '#2b8f7a'; ctx.beginPath(); ctx.ellipse(0, R * 1.25, R * 0.32, R * 0.7, 0, 0, Math.PI * 2); ctx.fill();
+  // eye body (two hemispheres + midband)
+  ctx.beginPath(); ctx.ellipse(0, 0, R * 1.25, R, 0, 0, Math.PI * 2); ctx.save(); ctx.clip();
+  const g = ctx.createRadialGradient(-R * 0.4, -R * 0.4, R * 0.1, 0, 0, R * 1.3); g.addColorStop(0, '#d8d2c8'); g.addColorStop(0.6, '#8f8a86'); g.addColorStop(1, '#3d3a3a');
+  ctx.fillStyle = g; ctx.fillRect(-R * 1.4, -R * 1.2, R * 2.8, R * 2.4);
+  // ommatidia hex texture
+  ctx.strokeStyle = 'rgba(40,35,35,0.35)'; ctx.lineWidth = 1;
+  for (let y = -R; y < R; y += 16) for (let x = -R * 1.3; x < R * 1.3; x += 18) { ctx.beginPath(); ctx.arc(x + ((y / 16) % 2 ? 9 : 0), y, 7, 0, Math.PI * 2); ctx.stroke(); }
+  // midband: 6 rows
+  const bh = R * 0.42; ctx.fillStyle = 'rgba(20,24,30,0.85)'; ctx.fillRect(-R * 1.4, -bh / 2, R * 2.8, bh);
+  for (let r = 0; r < 6; r++) {
+    const y = -bh / 2 + (r + 0.5) * bh / 6, on = glowRows ? glowRows(r) : 0;
+    ctx.fillStyle = `rgba(${on ? 120 : 90},${on ? 230 : 110},${on ? 255 : 130},${0.35 + 0.65 * on})`;
+    for (let x = -R * 1.3; x < R * 1.3; x += 14) { ctx.beginPath(); ctx.arc(x + (r % 2) * 7, y, 4.2, 0, Math.PI * 2); ctx.fill(); }
+    if (on > 0.05) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(60,200,255,${0.35 * on})`; ctx.fillRect(-R * 1.4, y - bh / 12, R * 2.8, bh / 6); ctx.restore(); }
+  }
+  // pseudopupil
+  ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.beginPath(); ctx.ellipse(R * 0.25 + 6 * Math.sin(t * 0.8), 0, R * 0.12, R * 0.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 0, R * 1.25, R, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}
+function drawEyeSci(ctx, p, t) {
+  eyeBg(ctx);
+  for (let i = 0; i < 160; i++) { ctx.globalAlpha = 0.06 + 0.12 * hash(i * 3); ctx.fillStyle = '#9fd3ff'; ctx.fillRect(hash(i) * W, (hash(i * 7) * H + t * 10 * hash(i * 5)) % H, 2, 2); }
+  ctx.globalAlpha = 1;
+  const A = p < 0.5, lp = A ? p / 0.5 : (p - 0.5) / 0.5;
+  const pol = !A ? (r) => (r >= 4 ? clamp(prog(lp, 0.35, 0.55)) * (0.7 + 0.3 * Math.sin(t * 5 + r)) : 0) : null;
+  const eyeY = H * 0.17;
+  drawMantisEye(ctx, W / 2, eyeY, 190, t, A ? (r) => (lp > 0.35 ? 0.4 + 0.4 * Math.sin(t * 3 + r * 1.1) : 0) * prog(lp, 0.35, 0.5) : pol);
+  label(ctx, A ? 'FAIXA CENTRAL DO OLHO' : 'FILEIRAS 5 E 6 DA FAIXA CENTRAL', W / 2, eyeY + 240, 30, '#FFD60A', prog(lp, 0.05, 0.15));
+  if (A) {
+    // spectral sensitivity chart (schematic)
+    const x0 = 110, x1 = W - 110, yb = H * 0.5, hh = 280;
+    ctx.save(); ctx.globalAlpha = prog(lp, 0, 0.08);
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, yb - hh - 20); ctx.lineTo(x0, yb); ctx.lineTo(x1, yb); ctx.stroke();
+    const sp = ctx.createLinearGradient(x0, 0, x1, 0); ['#6a00a8', '#3b2bff', '#00a6ff', '#00e07a', '#ffe600', '#ff7a00', '#e60000'].forEach((c, i) => sp.addColorStop(i / 6, c));
+    ctx.fillStyle = sp; ctx.fillRect(x0, yb + 10, x1 - x0, 14);
+    label(ctx, 'ULTRAVIOLETA', x0, yb + 52, 24, '#cfe8ff', 1, 'left'); label(ctx, 'VERMELHO', x1, yb + 52, 24, '#cfe8ff', 1, 'right');
+    label(ctx, 'COMPRIMENTO DE ONDA DA LUZ', W / 2, yb + 92, 22, 'rgba(255,255,255,0.6)');
+    ctx.restore();
+    const curve = (mu, sig, a, col, lw) => { ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+      for (let x = x0; x <= x1; x += 4) { const u = (x - x0) / (x1 - x0), y = yb - hh * Math.exp(-((u - mu) ** 2) / (2 * sig * sig)); x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); ctx.restore(); };
+    const hA = prog(lp, 0.08, 0.25), mA = prog(lp, 0.3, 0.85), fade = 1 - 0.65 * prog(lp, 0.3, 0.4);
+    [[0.38, 0.12], [0.6, 0.12], [0.68, 0.12]].forEach(([m, s], i) => curve(m, s, hA * fade * prog(hA, i / 3, i / 3 + 0.34), '#FFFFFF', 7));
+    const nM = 12; for (let k = 0; k < nM; k++) { const m = 0.04 + k * 0.083; curve(m, 0.026, prog(mA, k / nM, k / nM + 0.12), '#5fe3ff', 4); }
+    const count = Math.round(16 * mA);
+    label(ctx, 'HUMANOS: 3 TIPOS DE CONES', W / 2, yb + 150, 34, '#FFFFFF', hA * fade + 0.0);
+    label(ctx, `CAMARÃO-MANTIS: ATÉ ${Math.max(count, 0)} TIPOS`, W / 2, yb + 205, 40, '#5fe3ff', prog(lp, 0.3, 0.38));
+    label(ctx, 'ESQUEMA SIMPLIFICADO · NÃO REPRESENTA AS CORES QUE ELE VÊ', W / 2, yb - hh - 45, 20, 'rgba(255,255,255,0.55)', prog(lp, 0.3, 0.4));
+  } else {
+    // polarized light: linear (several planes) + circular (helix) travelling toward the eye
+    const yA = H * 0.40, yB = H * 0.515, xs = 70, xe = W - 70, ph = t * 6;
+    const wave = (y, ang, a, circ) => { const xs2 = circ ? xs : xs + 70; ctx.save(); ctx.globalAlpha = a; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      for (let x = xs2; x < xe; x += 3) { const k = (x - xs) / 70 - ph, amp = 60, s = Math.sin(k), c = Math.cos(k);
+        const dx = circ ? 0 : Math.sin(ang) * s * amp * 0.6, dy = circ ? s * amp : Math.cos(ang) * s * amp, depth = circ ? c : 1;
+        ctx.strokeStyle = circ ? `rgba(255,214,10,${0.35 + 0.65 * (depth * 0.5 + 0.5)})` : 'rgba(95,227,255,0.95)';
+        ctx.beginPath(); ctx.moveTo(x + dx, y + dy); ctx.lineTo(x + 3 + dx, y + dy); ctx.stroke(); }
+      ctx.restore(); };
+    const la = prog(lp, 0.02, 0.15), ca = prog(lp, 0.18, 0.3);
+    const ang = [0, Math.PI / 4, -Math.PI / 4][Math.floor(t * 0.7) % 3];
+    ctx.save(); ctx.globalAlpha = la; ctx.translate(W / 2, yA - 165 + 0); ctx.restore();
+    ctx.save(); ctx.globalAlpha = la; ctx.translate(80, yA); ctx.rotate(-ang); ctx.strokeStyle = '#5fe3ff'; ctx.fillStyle = '#5fe3ff'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(0, -55); ctx.lineTo(0, 55); ctx.stroke(); [[-1], [1]].forEach(([d]) => { ctx.beginPath(); ctx.moveTo(0, 62 * d); ctx.lineTo(-12, 44 * d); ctx.lineTo(12, 44 * d); ctx.fill(); }); ctx.restore();
+    wave(yA, ang, la, false); label(ctx, 'LUZ POLARIZADA LINEAR', W / 2, yA - 110, 32, '#5fe3ff', la);
+    wave(yB, 0, ca, true); label(ctx, 'LUZ POLARIZADA CIRCULAR', W / 2, yB + 110, 32, '#FFD60A', ca);
+    // arrows toward the eye
+    ctx.save(); ctx.globalAlpha = prog(lp, 0.3, 0.4); ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 4; ctx.setLineDash([14, 12]); ctx.lineDashOffset = -t * 60;
+    ctx.restore();
+    label(ctx, 'O OLHO HUMANO NÃO DISTINGUE', W / 2, H * 0.615, 30, '#FFFFFF', prog(lp, 0.55, 0.65));
+    label(ctx, 'ESSAS DIFERENÇAS NATURALMENTE', W / 2, H * 0.64, 30, '#FFFFFF', prog(lp, 0.55, 0.65));
+  }
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.6)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+// slow-motion strike on a snail shell (scientific animation, side view, natural scale ratio)
+function drawStrike(ctx, p, t, D) {
+  const imp = 0.36;
+  const sh = p > imp ? 14 * Math.exp(-(p - imp) * D * 2.5) : 0;
+  ctx.save(); ctx.translate(sh * Math.sin(t * 60), sh * Math.cos(t * 47));
+  const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#06364d'); bg.addColorStop(0.55, '#03202f'); bg.addColorStop(1, '#021018');
+  ctx.fillStyle = bg; ctx.fillRect(-40, -40, W + 80, H + 80);
+  // light rays
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 7; k++) { const x = W * (0.1 + 0.13 * k) + 40 * Math.sin(t * 0.3 + k); const g = ctx.createLinearGradient(x, 0, x + 200, H * 0.7); g.addColorStop(0, 'rgba(120,200,230,0.10)'); g.addColorStop(1, 'rgba(120,200,230,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 70, 0); ctx.lineTo(x + 260, H * 0.7); ctx.lineTo(x + 160, H * 0.7); ctx.fill(); }
+  ctx.restore();
+  const zs = 1 + 0.18 * E.inOutSine(p); const gy = H * 0.6, sx = W * 0.62, sy = gy - 95;
+  ctx.save(); ctx.translate(sx, sy); ctx.scale(zs, zs); ctx.translate(-sx, -sy);
+  // sand + rubble
+  const sg = ctx.createLinearGradient(0, gy, 0, H); sg.addColorStop(0, '#b99c6b'); sg.addColorStop(1, '#4b3b25'); ctx.fillStyle = sg;
+  ctx.beginPath(); ctx.moveTo(-100, gy); for (let x = -100; x <= W + 100; x += 40) ctx.lineTo(x, gy + 10 * Math.sin(x / 90)); ctx.lineTo(W + 100, H + 100); ctx.lineTo(-100, H + 100); ctx.fill();
+  for (let i = 0; i < 40; i++) { ctx.fillStyle = `rgba(${150 + 60 * hash(i)},${120 + 50 * hash(i * 2)},${90},0.8)`; ctx.beginPath(); ctx.ellipse(hash(i * 3) * W, gy + 20 + hash(i * 5) * 300, 8 + 18 * hash(i * 7), 5 + 8 * hash(i), 0, 0, Math.PI * 2); ctx.fill(); }
+  // shell (snail) — cracks after impact
+  const cr = clamp((p - imp) * 30), broken = p > imp + 0.02;
+  ctx.save(); ctx.translate(sx, sy);
+  const sR = 95;
+  if (!broken) {
+    const g = ctx.createRadialGradient(-30, -30, 10, 0, 0, sR * 1.2); g.addColorStop(0, '#f3e2c3'); g.addColorStop(0.6, '#c59a62'); g.addColorStop(1, '#6e4a26');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 0, sR * 1.15, sR, 0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(90,55,25,0.8)'; ctx.lineWidth = 5; ctx.beginPath(); for (let a = 0; a < 14; a += 0.1) { const r = sR * 0.9 * Math.exp(-a * 0.16); const x = Math.cos(a) * r * 1.1, y = Math.sin(a) * r; a ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+    if (cr > 0) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.moveTo(-sR * 0.9, 0); let x = -sR * 0.9, y = 0; for (let s = 0; s < 5; s++) { x += 40 * cr; y += (hash(k * 9 + s) - 0.5) * 60 * cr; ctx.lineTo(x, y); } ctx.stroke(); } }
+  } else {
+    // remaining base half
+    const g = ctx.createRadialGradient(20, 20, 10, 20, 20, sR); g.addColorStop(0, '#e9d3ad'); g.addColorStop(1, '#7a5530'); ctx.fillStyle = g;
+    ctx.beginPath(); ctx.moveTo(-10, 10); ctx.lineTo(sR * 1.1, -10); ctx.quadraticCurveTo(sR * 1.1, sR, 10, sR * 0.95); ctx.quadraticCurveTo(-40, sR * 0.6, -10, 10); ctx.fill();
+    ctx.fillStyle = 'rgba(70,40,20,0.9)'; ctx.beginPath(); ctx.ellipse(40, 40, 30, 22, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+  // fragments (slow motion)
+  if (broken) {
+    const dt = (p - imp) * D * 0.35;   // slowed time
+    for (let i = 0; i < 70; i++) {
+      const a = -Math.PI * (0.15 + 0.85 * hash(i * 3)) + 0.2, v = 140 + 420 * hash(i * 5), s = 6 + 22 * hash(i * 7);
+      const x = sx - 60 + Math.cos(a) * v * dt, y = sy + Math.sin(a) * v * dt + 120 * dt * dt;
+      if (y > gy + 20) continue;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(hash(i) * 6 + dt * (3 + 6 * hash(i * 11)));
+      ctx.fillStyle = i % 3 ? '#e2c597' : '#a87a45'; ctx.globalAlpha = 0.95;
+      ctx.beginPath(); ctx.moveTo(-s, -s * 0.4); ctx.lineTo(s * 0.6, -s * 0.7); ctx.lineTo(s, s * 0.3); ctx.lineTo(-s * 0.3, s * 0.6); ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+    for (let i = 0; i < 40; i++) { const r = 4 + 12 * hash(i * 13), x = sx - 80 + (hash(i * 17) - 0.5) * 200 + 10 * Math.sin(t * 3 + i), y = sy - (p - imp) * D * (40 + 80 * hash(i * 19)) + (hash(i) - 0.5) * 60;
+      ctx.strokeStyle = 'rgba(220,245,255,0.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke(); }
+    // sand puff
+    const pa = Math.exp(-(p - imp) * D * 0.6) * 0.5; const pg = ctx.createRadialGradient(sx - 40, gy, 0, sx - 40, gy, 300 + (p - imp) * D * 120);
+    pg.addColorStop(0, `rgba(210,190,150,${pa})`); pg.addColorStop(1, 'rgba(210,190,150,0)'); ctx.fillStyle = pg; ctx.fillRect(sx - 600, gy - 500, 1200, 800);
+  }
+  // raptorial appendage (dactyl club) from the left, mantis colours
+  const wind = p < 0.28 ? -0.35 * E.outCubic(prog(p, 0, 0.28)) : 0;
+  const swing = p < 0.28 ? 0 : E.inCubic(prog(p, 0.28, imp));
+  const ang = lerp(-1.25 + wind, 0.0, swing);
+  const ax = W * 0.08, ay = gy - 200;
+  ctx.save(); ctx.translate(ax, ay);
+  // merus (upper segment)
+  const L1 = 280, L2 = 230;
+  const m1 = -0.45 + 0.2 * swing; ctx.rotate(m1);
+  const seg = (L, w, c1, c2) => { const g = ctx.createLinearGradient(0, -w, 0, w); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, -w); ctx.lineTo(L, -w * 0.8); ctx.quadraticCurveTo(L + w, 0, L, w * 0.8); ctx.lineTo(0, w); ctx.quadraticCurveTo(-w, 0, 0, -w); ctx.fill();
+    for (let k = 0; k < 6; k++) { ctx.fillStyle = 'rgba(255,240,200,0.55)'; ctx.beginPath(); ctx.ellipse(L * (0.15 + 0.13 * k), (hash(k * 3 + L) - 0.5) * w, 9, 6, 0, 0, Math.PI * 2); ctx.fill(); } };
+  seg(L1, 42, '#3fc49a', '#1d6f5a');
+  ctx.translate(L1, 0); ctx.rotate(ang - m1 + 0.6);
+  seg(L2, 34, '#ff8a3d', '#c2452a');
+  // club (dactyl heel)
+  ctx.translate(L2, 0); const cg = ctx.createRadialGradient(-6, -8, 4, 0, 0, 52); cg.addColorStop(0, '#ffd1e0'); cg.addColorStop(1, '#e0407a');
+  ctx.fillStyle = cg; ctx.beginPath(); ctx.ellipse(10, 0, 56, 46, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  // motion streak during swing
+  if (swing > 0 && p < imp + 0.01) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(200,240,255,0.25)'; ctx.lineWidth = 60; ctx.beginPath(); ctx.arc(ax + 240, ay - 100, 330, -1.4, lerp(-1.4, -0.3, swing)); ctx.stroke(); ctx.restore(); }
+  ctx.restore();
+  // impact flash
+  const fl = p > imp ? Math.exp(-(p - imp) * D * 4) : 0;
+  if (fl > 0.01) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const fg = ctx.createRadialGradient(sx - 90, sy, 0, sx - 90, sy, 500); fg.addColorStop(0, `rgba(255,255,240,${fl})`); fg.addColorStop(0.3, `rgba(150,220,255,${0.6 * fl})`); fg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = fg; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  ctx.restore();
+  label(ctx, 'CÂMERA LENTA', W / 2, H * 0.115, 30, 'rgba(255,255,255,0.8)', 0.9);
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
 }
 function drawNemato(ctx, p, t) {
   deepSea(ctx, t);
