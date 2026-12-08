@@ -1,0 +1,382 @@
+{
+ "lead": 0.1,
+ "headline": {
+  "lines": [
+   "DÁ PRA VER",
+   "O CORAÇÃO DELE!"
+  ],
+  "until_word": 13
+ },
+ "stamp": null,
+ "epic_word": 93,
+ "music": [
+  {
+   "t": 0,
+   "level": 0.35
+  },
+  {
+   "word": 14,
+   "level": 0.45
+  },
+  {
+   "word": 40,
+   "level": 0.55
+  },
+  {
+   "word": 56,
+   "level": 0.45
+  },
+  {
+   "word": 62,
+   "level": 0.6
+  },
+  {
+   "word": 81,
+   "level": 0.5
+  },
+  {
+   "word": 93,
+   "level": 0.7
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "kind": "sub"
+  },
+  {
+   "word": 48,
+   "kind": "swell"
+  },
+  {
+   "word": 62,
+   "kind": "swell"
+  },
+  {
+   "word": 73,
+   "kind": "swell"
+  },
+  {
+   "word": 93,
+   "kind": "swell"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "src": "img:hd/gf074",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.56,
+     "z": 1.55
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 7,
+   "src": "img:hd/gf014",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.42,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "dissolve"
+  },
+  {
+   "at": 14,
+   "src": "img:hd/gf058",
+   "cam": {
+    "from": {
+     "cx": 0.55,
+     "cy": 0.4,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.56,
+     "cy": 0.32,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 18,
+   "src": "img:hd/gf069",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.4,
+     "cy": 0.45,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 28,
+   "src": "img:hd/gf013",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.42,
+     "cy": 0.45,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 33,
+   "src": "img:hd/gf005",
+   "cam": {
+    "from": {
+     "cx": 0.35,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.6,
+     "cy": 0.5,
+     "z": 1.1
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 40,
+   "src": "img:hd/gf346",
+   "cam": {
+    "from": {
+     "cx": 0.48,
+     "cy": 0.55,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.52,
+     "cy": 0.5,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "dissolve"
+  },
+  {
+   "at": 48,
+   "src": "img:hd/gf301",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.55,
+     "z": 1.55
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 52,
+   "src": "img:hd/gf367",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 56,
+   "src": "img:hd/gf344",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.6,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.6,
+     "z": 1.35
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "dissolve"
+  },
+  {
+   "at": 62,
+   "src": "anim:frogliver",
+   "range": [
+    0,
+    0.5
+   ],
+   "trans": "dip",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 73,
+   "src": "anim:frogliver",
+   "range": [
+    0.5,
+    1
+   ],
+   "trans": "xfade",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 81,
+   "src": "img:hd/gf337",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.45,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "dip"
+  },
+  {
+   "at": 88,
+   "src": "img:hd/gf297",
+   "cam": {
+    "from": {
+     "cx": 0.55,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.6,
+     "cy": 0.5,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 93,
+   "src": "img:hd/gf121",
+   "cam": {
+    "from": {
+     "cx": 0.55,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.56,
+     "cy": 0.48,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "dissolve"
+  },
+  {
+   "at": 98,
+   "src": "img:hd/gf081",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.4,
+     "z": 1.3
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "ease": "inOutCubic"
+   },
+   "trans": "dissolve"
+  }
+ ],
+ "end": {
+  "hold": 3.4,
+  "trans": "flash",
+  "fade": 0.8
+ },
+ "keywords": {
+  "cyan": [
+   "TRANSPARENTE",
+   "TRANSPARÊNCIA",
+   "SAPO-DE-VIDRO",
+   "FLORESTAS",
+   "TROPICAIS",
+   "AMÉRICA"
+  ],
+  "pink": [
+   "CORAÇÃO",
+   "FÍGADO",
+   "GLÓBULOS",
+   "VERMELHOS",
+   "ÓRGÃOS"
+  ],
+  "gold": [
+   "EXISTE",
+   "IMPRESSIONANTE",
+   "CAMUFLAR",
+   "PREDADORES",
+   "EXTRAORDINÁRIAS",
+   "MENORES",
+   "DESCANSAM"
+  ]
+ }
+}

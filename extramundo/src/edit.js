@@ -65,8 +65,8 @@ async function drawPlate(ctx, shot, t, opt = {}) {
   if (shot.src.type === 'anim' && shot.src.name === 'lifecycle') { const r = shot.src.range || [0, 1]; drawLifecycle(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'nemato') { const r = shot.src.range || [0, 1]; drawNemato(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'dino') { const r = shot.src.range || [0, 1]; drawDino(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t, (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0])); return null; }
-  if (shot.src.type === 'anim' && (shot.src.name === 'eyesci' || shot.src.name === 'strike' || shot.src.name === 'regen')) { const r = shot.src.range || [0, 1]; const pp = lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), DD = (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0]);
-    shot.src.name === 'eyesci' ? drawEyeSci(ctx, pp, t) : shot.src.name === 'regen' ? drawRegen(ctx, pp, t) : drawStrike(ctx, pp, t, DD); return null; }
+  if (shot.src.type === 'anim' && (shot.src.name === 'eyesci' || shot.src.name === 'strike' || shot.src.name === 'regen' || shot.src.name === 'frogliver')) { const r = shot.src.range || [0, 1]; const pp = lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), DD = (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0]);
+    shot.src.name === 'eyesci' ? drawEyeSci(ctx, pp, t) : shot.src.name === 'regen' ? drawRegen(ctx, pp, t) : shot.src.name === 'frogliver' ? drawFrogLiver(ctx, pp, t) : drawStrike(ctx, pp, t, DD); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cycle') { drawCycle(ctx, prog(t, shot.t0, shot.t1), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cavitation') { drawCavitation(ctx, t - shot.t0, shot.t1 - shot.t0, shot.src.marks || {}); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'calcify') { drawCalcify(ctx, t - shot.t0, shot.t1 - shot.t0); return null; }
@@ -971,6 +971,113 @@ function drawRegen(ctx, p, t) {
     lab('NERVOS', 60, H * 0.53, cx - 150, bot - 60, '#FFD60A', prog(lp, 0.58, 0.68));
     lab('VASOS SANGUÍNEOS', W - 60, H * 0.53, cx + 150, bot - 60, '#FF4B5C', prog(lp, 0.62, 0.72));
     label(ctx, 'VISTA INTERNA SIMPLIFICADA', W / 2, H * 0.635, 26, 'rgba(255,255,255,0.75)', prog(lp, 0.02, 0.1));
+  }
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+
+// glass frog: red blood cells stored in the liver during rest (Taboada et al. 2022, Science) — simplified ventral view
+function frogBg(ctx, t) {
+  const bg = ctx.createRadialGradient(W / 2, H * 0.36, 60, W / 2, H * 0.4, H * 0.8); bg.addColorStop(0, '#1d4a1a'); bg.addColorStop(0.5, '#0c2a0d'); bg.addColorStop(1, '#030d04');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 70; i++) { ctx.globalAlpha = 0.05 + 0.08 * hash(i * 3); ctx.fillStyle = '#d8ffd0'; ctx.beginPath(); ctx.arc(hash(i) * W + 8 * Math.sin(t * 0.3 + i), (hash(i * 7) * H + t * 6 * hash(i * 5)) % H, 1 + 2 * hash(i * 9), 0, Math.PI * 2); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+const FROG = { cx: 540, cy: 640, s: 1 };
+function frogPaths() {
+  const c = FROG.cx, y = FROG.cy;
+  return [
+    [[c, y - 150], [c - 60, y - 260], [c - 40, y - 330], [c, y - 360], [c + 40, y - 330], [c + 60, y - 260], [c, y - 150]],              // head loop
+    [[c, y - 150], [c - 120, y - 110], [c - 230, y - 150], [c - 330, y - 230], [c - 230, y - 140], [c - 110, y - 60], [c, y - 150]],     // left arm
+    [[c, y - 150], [c + 120, y - 110], [c + 230, y - 150], [c + 330, y - 230], [c + 230, y - 140], [c + 110, y - 60], [c, y - 150]],     // right arm
+    [[c, y - 150], [c - 70, y], [c - 120, y + 170], [c - 250, y + 260], [c - 360, y + 380], [c - 260, y + 280], [c - 100, y + 200], [c - 40, y], [c, y - 150]], // left leg
+    [[c, y - 150], [c + 70, y], [c + 120, y + 170], [c + 250, y + 260], [c + 360, y + 380], [c + 260, y + 280], [c + 100, y + 200], [c + 40, y], [c, y - 150]], // right leg
+    [[c, y - 150], [c - 90, y - 40], [c - 60, y + 120], [c, y + 160], [c + 60, y + 120], [c + 90, y - 40], [c, y - 150]],                // trunk loop
+  ];
+}
+function pathPt(P, u) {
+  let L = 0; const seg = []; for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); seg.push(d); L += d; }
+  let k = (u % 1) * L; for (let i = 0; i < seg.length; i++) { if (k <= seg[i]) { const f = k / seg[i]; return [lerp(P[i][0], P[i + 1][0], f), lerp(P[i][1], P[i + 1][1], f)]; } k -= seg[i]; }
+  return P[P.length - 1];
+}
+function frogBody(ctx, alphaTint) {
+  const c = FROG.cx, y = FROG.cy;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const skin = `rgba(200,240,190,0.16)`, edge = 'rgba(190,255,170,0.7)';
+  const limb = (pts, w) => { ctx.strokeStyle = 'rgba(190,255,170,0.55)'; ctx.lineWidth = w + 6; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.stroke(); ctx.strokeStyle = 'rgba(30,70,30,1)'; ctx.lineWidth = w; ctx.stroke(); ctx.strokeStyle = skin; ctx.stroke(); };
+  for (const sd of [-1, 1]) {
+    limb([[c + sd * 80, y - 140], [c + sd * 230, y - 150], [c + sd * 330, y - 235]], 44);
+    limb([[c + sd * 60, y + 120], [c + sd * 160, y + 220], [c + sd * 250, y + 265], [c + sd * 370, y + 390]], 58);
+    for (const [tx, ty, n] of [[c + sd * 340, y - 250, 4], [c + sd * 380, y + 400, 5]]) for (let k = 0; k < n; k++) { const a = -Math.PI / 2 + sd * (0.2 + k * 0.38); const dx = tx + Math.cos(a) * 60 * sd * (sd > 0 ? 1 : -1), dy = ty + Math.sin(a) * 60;
+      ctx.strokeStyle = 'rgba(190,255,170,0.5)'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(dx, dy); ctx.stroke(); ctx.fillStyle = 'rgba(210,255,190,0.6)'; ctx.beginPath(); ctx.arc(dx, dy, 13, 0, Math.PI * 2); ctx.fill(); }
+  }
+  // trunk + head
+  ctx.beginPath(); ctx.ellipse(c, y, 175, 250, 0, 0, Math.PI * 2); ctx.moveTo(c + 170, y - 300); ctx.ellipse(c, y - 290, 170, 120, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(20,60,22,1)'; ctx.fill(); ctx.fillStyle = skin; ctx.fill();
+  ctx.fillStyle = `rgba(200,40,50,${alphaTint})`; ctx.fill();
+  ctx.strokeStyle = edge; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(c, y, 175, 250, 0, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.ellipse(c, y - 290, 170, 120, 0, 0, Math.PI * 2); ctx.stroke();
+  // eyes (seen from below at head edge)
+  for (const sd of [-1, 1]) { ctx.fillStyle = 'rgba(220,220,200,0.35)'; ctx.beginPath(); ctx.arc(c + sd * 105, y - 330, 40, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore();
+}
+function drawFrogLiver(ctx, p, t) {
+  frogBg(ctx, t);
+  const c = FROG.cx, y = FROG.cy;
+  const rest = p < 0.5 ? 0 : E.inOutSine(prog(p, 0.56, 0.86));
+  ctx.save(); ctx.translate(540, 780); ctx.scale(1.12, 1.12); ctx.translate(-540, -640);
+  frogBody(ctx, 0.22 * (1 - rest));
+  // organs: heart, liver (reflective guanine sheath), gut
+  ctx.save();
+  ctx.fillStyle = 'rgba(240,240,225,0.28)'; ctx.beginPath(); ctx.ellipse(c, y + 80, 95, 95, 0, 0, Math.PI * 2); ctx.fill();               // gut
+  const liv = () => { ctx.beginPath(); ctx.moveTo(c - 140, y - 90); ctx.bezierCurveTo(c - 150, y + 10, c - 30, y + 20, c, y - 10); ctx.bezierCurveTo(c + 30, y + 20, c + 150, y + 10, c + 140, y - 90); ctx.bezierCurveTo(c + 60, y - 150, c - 60, y - 150, c - 140, y - 90); ctx.closePath(); };
+  liv(); const lg = ctx.createLinearGradient(c - 140, y - 140, c + 140, y + 20); lg.addColorStop(0, 'rgba(235,240,245,0.85)'); lg.addColorStop(0.5, 'rgba(160,170,180,0.8)'); lg.addColorStop(1, 'rgba(230,235,240,0.85)');
+  ctx.fillStyle = lg; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 3; ctx.stroke();
+  // shimmer on the reflective sheath
+  ctx.save(); liv(); ctx.clip(); const sx = c - 200 + ((t * 120) % 480); const sh = ctx.createLinearGradient(sx - 40, 0, sx + 40, 0); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(0.5, 'rgba(255,255,255,0.45)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sh; ctx.fillRect(c - 200, y - 160, 400, 200); ctx.restore();
+  const beat = 1 + 0.08 * Math.max(0, Math.sin(t * (rest ? 5 : 9)));
+  ctx.fillStyle = '#d0202e'; ctx.shadowColor = 'rgba(255,40,50,0.8)'; ctx.shadowBlur = 20; ctx.beginPath(); ctx.ellipse(c, y - 165, 34 * beat, 40 * beat, 0, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.restore();
+  // vessels (fade as blood leaves them)
+  const P = frogPaths();
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const pts of P) { ctx.strokeStyle = `rgba(200,30,45,${0.5 * (1 - 0.85 * rest)})`; ctx.lineWidth = 8; ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.stroke(); }
+  ctx.restore();
+  // red blood cells
+  const N = 260;
+  for (let i = 0; i < N; i++) {
+    const path = P[i % P.length], u = hash(i * 13) + t * (0.12 + 0.06 * hash(i * 17)) * (1 - 0.7 * rest);
+    let [x, yy] = pathPt(path, u);
+    const stored = hash(i * 29) < 0.89 && rest > 0;      // ~89% of cells move into the liver
+    if (stored) {
+      const k = clamp(rest * 1.15 - hash(i * 31) * 0.15);
+      const lx = c + (hash(i * 37) - 0.5) * 230, ly = y - 70 + (hash(i * 41) - 0.5) * 90;
+      x = lerp(x, lx, E.inOutSine(k)); yy = lerp(yy, ly, E.inOutSine(k));
+      ctx.globalAlpha = 1 - 0.75 * k;                    // hidden under the reflective sheath
+    } else ctx.globalAlpha = 1;
+    ctx.fillStyle = '#ff2b3c'; ctx.beginPath(); ctx.ellipse(x, yy, 9, 6, hash(i) * 3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#9b0f1c'; ctx.beginPath(); ctx.ellipse(x, yy, 3.5, 2.2, hash(i) * 3, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // labels
+  const lab = (txt, x, yy, tx, ty, col, a) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(tx, ty); ctx.stroke(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(tx, ty, 7, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    label(ctx, txt, x, yy - 22, 28, col, a, x < W / 2 ? 'left' : 'right'); };
+  if (p < 0.5) {
+    const lp = p / 0.5;
+    lab('CORAÇÃO', 110, y - 330 + 20, c - 30, y - 170, '#FF6B6B', prog(lp, 0.08, 0.2));
+    lab('FÍGADO', W - 110, y - 420, c + 100, y - 90, '#E6F0F5', prog(lp, 0.2, 0.32));
+    lab('GLÓBULOS VERMELHOS', W - 110, y + 340, c + 250, y + 270, '#FF4B5C', prog(lp, 0.34, 0.46));
+    ctx.restore();
+    label(ctx, 'ACORDADO: O SANGUE CIRCULA', W / 2, H * 0.085, 44, '#FFFFFF', prog(lp, 0.03, 0.12));
+    label(ctx, 'O CORPO FICA MAIS VISÍVEL', W / 2, H * 0.115, 28, 'rgba(255,255,255,0.75)', prog(lp, 0.06, 0.15));
+  } else {
+    const lp = (p - 0.5) / 0.5;
+    lab('FÍGADO ESPELHADO', 110, y + 340, c - 60, y - 40, '#E6F0F5', prog(lp, 0.45, 0.6));
+    ctx.restore();
+    label(ctx, 'DORMINDO: SANGUE GUARDADO NO FÍGADO', W / 2, H * 0.085, 36, '#FFFFFF', prog(lp, 0.03, 0.12));
+    label(ctx, 'O CORPO FICA MAIS TRANSPARENTE', W / 2, H * 0.115, 28, 'rgba(255,255,255,0.75)', prog(lp, 0.06, 0.15));
+    // meter: share of red cells in the liver
+    const pct = Math.round(89 * rest), bx0 = W * 0.14, bx1 = W * 0.86, by = H * 0.80;
+    ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.fillRect(bx0, by - 5, bx1 - bx0, 10); ctx.fillStyle = '#FF4B5C'; ctx.fillRect(bx0, by - 5, (bx1 - bx0) * pct / 100, 10);
+    label(ctx, `~${pct}% DOS GLÓBULOS VERMELHOS NO FÍGADO`, W / 2, by - 38, 30, '#FFD60A', prog(lp, 0.1, 0.2));
   }
   const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
 }

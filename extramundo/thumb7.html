@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>thumb</title><link rel="stylesheet" href="fonts.css">
+<style>body{margin:0;background:#000}</style></head><body><canvas id="c" width="1280" height="720"></canvas>
+<script>
+const font=(s,w=900,it='')=>`${it} ${w} ${s}px "Montserrat"`;
+const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s;});
+const M='videos/planetas/input/media/';
+function cover(ctx,img,x,y,w,h,cx,cy,z,filter){const ar=w/h;let sh=img.height/z,sw=sh*ar;if(sw>img.width){sw=img.width/z;sh=sw/ar;}
+ const sx=Math.min(Math.max(cx*img.width-sw/2,0),img.width-sw),sy=Math.min(Math.max(cy*img.height-sh/2,0),img.height-sh);
+ ctx.filter=filter||'saturate(1.45) contrast(1.18) brightness(1.04)';ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);ctx.filter='none';}
+function poly(ctx,pts){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();}
+function eclipse(ctx,cx,cy,r){ctx.save();const h=ctx.createRadialGradient(cx,cy,r*.9,cx,cy,r*1.8);h.addColorStop(0,'rgba(255,190,40,.5)');h.addColorStop(1,'rgba(255,190,40,0)');ctx.fillStyle=h;ctx.fillRect(cx-r*2,cy-r*2,r*4,r*4);
+ ctx.fillStyle='#000';ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();ctx.shadowColor='#FFC21A';ctx.shadowBlur=r*.4;ctx.strokeStyle='#FFD76A';ctx.lineWidth=r*.14;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();ctx.restore();}
+(async()=>{
+ const c=document.getElementById('c'),ctx=c.getContext('2d');await document.fonts.load(font(100));await document.fonts.load(font(100,900,'italic'));
+ const P=new URLSearchParams(location.search);
+ const main=await load(M+(P.get('main')||'ov/ov_zhangyefl00.jpg')),a=await load(M+(P.get('a')||'uyuni/uyuni15.jpg')),b=await load(M+(P.get('b')||'darvaza/doortohell.jpg'));
+ const X=x=>y=>x-125*y/720; // slanted divider
+ const d1=X(840),gap=7;
+ // main
+ ctx.save();poly(ctx,[[0,0],[d1(0),0],[d1(720),720],[0,720]]);ctx.clip();cover(ctx,main,0,0,900,720,+P.get('mcx')||.45,+P.get('mcy')||.55,+P.get('mz')||1.0,P.get('mf')||'saturate(1.12) contrast(1.12) brightness(1.02)');ctx.restore();
+ // right panels
+ const yS=360;
+ ctx.save();poly(ctx,[[d1(0)+gap,0],[1280,0],[1280,yS-gap/2],[d1(yS)+gap,yS-gap/2]]);ctx.clip();cover(ctx,a,d1(yS),0,1280-d1(yS),yS,+P.get('acx')||.5,+P.get('acy')||.5,+P.get('az')||1.0);ctx.restore();
+ ctx.save();poly(ctx,[[d1(yS)+gap,yS+gap/2],[1280,yS+gap/2],[1280,720],[d1(720)+gap,720]]);ctx.clip();cover(ctx,b,d1(720),yS,1280-d1(720),720-yS,+P.get('bcx')||.5,+P.get('bcy')||.55,+P.get('bz')||1.0);ctx.restore();
+ // gold dividers
+ ctx.save();ctx.strokeStyle='#FFC21A';ctx.shadowColor='rgba(255,190,40,.9)';ctx.shadowBlur=18;ctx.lineWidth=5;
+ ctx.beginPath();ctx.moveTo(d1(0)+gap/2,0);ctx.lineTo(d1(720)+gap/2,720);ctx.stroke();ctx.beginPath();ctx.moveTo(d1(yS)+gap/2,yS);ctx.lineTo(1280,yS);ctx.stroke();ctx.restore();
+ // grading: purple sky glow top, dark base for text, vignette
+ let g=ctx.createLinearGradient(0,0,0,300);g.addColorStop(0,'rgba(110,40,170,0.35)');g.addColorStop(1,'rgba(110,40,170,0)');ctx.fillStyle=g;ctx.fillRect(0,0,1280,300);
+ g=ctx.createLinearGradient(0,330,0,720);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.55,'rgba(0,0,0,0.55)');g.addColorStop(1,'rgba(0,0,0,0.9)');ctx.fillStyle=g;ctx.fillRect(0,330,860,390);
+ g=ctx.createRadialGradient(640,360,300,640,360,820);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,0.55)');ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);
+ // title
+ const T1=P.get('t1')||'ISSO É',T2=P.get('t2')||'NA TERRA?!';
+ ctx.save();ctx.textBaseline='alphabetic';ctx.lineJoin='round';
+ ctx.translate(46,0);ctx.transform(1,0,-0.12,1,0,0);
+ ctx.font=font(118);ctx.lineWidth=22;ctx.strokeStyle='#000';ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=24;ctx.strokeText(T1,60,505);ctx.shadowBlur=0;ctx.fillStyle='#FFFFFF';ctx.fillText(T1,60,505);
+ let s=170;ctx.font=font(s);while(ctx.measureText(T2).width>920){s-=4;ctx.font=font(s);}
+ ctx.lineWidth=28;ctx.shadowColor='rgba(0,0,0,.9)';ctx.shadowBlur=30;ctx.strokeText(T2,80,665);ctx.shadowBlur=0;
+ g=ctx.createLinearGradient(0,665-s*.78,0,665);g.addColorStop(0,'#FFFBE0');g.addColorStop(.4,'#FFE14D');g.addColorStop(1,'#FFA800');
+ ctx.fillStyle=g;ctx.fillText(T2,80,665);ctx.restore();
+ // brand (small)
+ ctx.save();ctx.font=font(30,900);eclipse(ctx,52,48,14);ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=6;ctx.strokeStyle='#000';ctx.strokeText('EXTRAMUNDO',78,50);
+ g=ctx.createLinearGradient(0,34,0,66);g.addColorStop(0,'#FFF1B8');g.addColorStop(.5,'#FFC21A');g.addColorStop(1,'#C77700');ctx.fillStyle=g;ctx.fillText('EXTRAMUNDO',78,50);ctx.restore();
+ document.title='done';
+})();
+</script></body></html>
