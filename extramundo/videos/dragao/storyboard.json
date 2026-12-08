@@ -1,0 +1,365 @@
+{
+ "lead": 0.1,
+ "headline": {
+  "lines": [
+   "UM DRAGÃO",
+   "DE VERDADE!"
+  ],
+  "until_word": 19
+ },
+ "stamp": null,
+ "epic_word": 97,
+ "music": [
+  {
+   "t": 0,
+   "level": 0.35
+  },
+  {
+   "word": 16,
+   "level": 0.5
+  },
+  {
+   "word": 41,
+   "level": 0.5
+  },
+  {
+   "word": 59,
+   "level": 0.4
+  },
+  {
+   "word": 65,
+   "level": 0.6
+  },
+  {
+   "word": 89,
+   "level": 0.6
+  },
+  {
+   "word": 97,
+   "level": 0.72
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "kind": "underwater",
+   "dur": 49
+  },
+  {
+   "t": 0.1,
+   "kind": "sub"
+  },
+  {
+   "word": 16,
+   "kind": "swell"
+  },
+  {
+   "word": 65,
+   "kind": "swell"
+  },
+  {
+   "word": 97,
+   "kind": "swell"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "src": "img:hd/nc160",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.43,
+     "cy": 0.52,
+     "z": 1.45
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 9,
+   "src": "img:hd/nc107",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.48,
+     "cy": 0.5,
+     "z": 1.4
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 16,
+   "src": "img:hd/nc154",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.45,
+     "z": 1.05
+    },
+    "to": {
+     "cx": 0.6,
+     "cy": 0.42,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "dissolve"
+  },
+  {
+   "at": 20,
+   "src": "img:hd/nc089",
+   "cam": {
+    "from": {
+     "cx": 0.3,
+     "cy": 0.42,
+     "z": 1.3
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.42,
+     "z": 1.4
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 28,
+   "src": "img:hd/nc012",
+   "cam": {
+    "from": {
+     "cx": 0.35,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.6,
+     "cy": 0.45,
+     "z": 1.1
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 35,
+   "src": "img:hd/nc186",
+   "cam": {
+    "from": {
+     "cx": 0.42,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 41,
+   "src": "img:hd/nc062",
+   "cam": {
+    "from": {
+     "cx": 0.55,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.62,
+     "cy": 0.42,
+     "z": 1.4
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "dissolve"
+  },
+  {
+   "at": 51,
+   "src": "img:hd/eg069",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.32,
+     "cy": 0.5,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 59,
+   "src": "img:hd/nc124",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.42,
+     "cy": 0.5,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "dip"
+  },
+  {
+   "at": 65,
+   "src": "img:hd/eg048",
+   "cam": {
+    "from": {
+     "cx": 0.58,
+     "cy": 0.55,
+     "z": 1.1
+    },
+    "to": {
+     "cx": 0.62,
+     "cy": 0.6,
+     "z": 1.35
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 76,
+   "src": "img:hd/eg074",
+   "cam": {
+    "from": {
+     "cx": 0.62,
+     "cy": 0.55,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.75,
+     "cy": 0.7,
+     "z": 1.4
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 83,
+   "src": "img:hd/eg071",
+   "cam": {
+    "from": {
+     "cx": 0.25,
+     "cy": 0.55,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.3,
+     "cy": 0.68,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 89,
+   "src": "img:hd/nc002",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.42,
+     "cy": 0.55,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "dissolve"
+  },
+  {
+   "at": 97,
+   "src": "img:hd/nc185",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 106,
+   "src": "img:hd/nc017",
+   "cam": {
+    "from": {
+     "cx": 0.6,
+     "cy": 0.45,
+     "z": 1.5
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutCubic"
+   },
+   "trans": "dissolve"
+  }
+ ],
+ "end": {
+  "hold": 3.4,
+  "trans": "flash",
+  "fade": 0.8
+ },
+ "keywords": {
+  "cyan": [
+   "OCEANO",
+   "OCEANOS",
+   "DRAGÃO",
+   "DRAGÃO-MARINHO-FOLHADO",
+   "AUSTRÁLIA",
+   "ALGAS"
+  ],
+  "pink": [
+   "MACHO",
+   "OVOS",
+   "CAUDA"
+  ],
+  "gold": [
+   "VERDADE",
+   "FOLHAS",
+   "CAMUFLAR",
+   "INVISÍVEL",
+   "CURIOSO",
+   "PLANETA",
+   "MITOLOGIA"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "bg": "input/media/hd/nc154.jpg",
+ "bgH": "input/media/hd/nc089.jpg",
+ "top": "ESSE DRAGÃO",
+ "big": "EXISTE!",
+ "q": "E VIVE NO FUNDO DO MAR",
+ "cropV": {"cx": 0.58, "cy": 0.42, "z": 1.0},
+ "cropH": {"cx": 0.5, "cy": 0.45, "z": 1.15},
+ "circle": null,
+ "filter": "saturate(1.3) contrast(1.12) brightness(1.08)",
+ "textY": 1300
+}
