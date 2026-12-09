@@ -1,0 +1,399 @@
+{
+ "lead": 0.1,
+ "headline": {
+  "lines": [
+   "ESSE POLVO",
+   "TEM ORELHAS?!"
+  ],
+  "until_word": 13
+ },
+ "stamp": null,
+ "epic_word": 102,
+ "music": [
+  {
+   "t": 0,
+   "level": 0.35
+  },
+  {
+   "word": 14,
+   "level": 0.5
+  },
+  {
+   "word": 40,
+   "level": 0.55
+  },
+  {
+   "word": 64,
+   "level": 0.6
+  },
+  {
+   "word": 79,
+   "level": 0.5
+  },
+  {
+   "word": 102,
+   "level": 0.72
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "kind": "underwater",
+   "dur": 52
+  },
+  {
+   "t": 0.1,
+   "kind": "sub"
+  },
+  {
+   "word": 14,
+   "kind": "swell"
+  },
+  {
+   "word": 64,
+   "kind": "swell"
+  },
+  {
+   "word": 102,
+   "kind": "swell"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "src": "img:hd/noaa02",
+   "cam": {
+    "from": {
+     "cx": 0.78,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.8,
+     "cy": 0.5,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 10,
+   "src": "img:hd/in030",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.6,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.58,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "dissolve"
+  },
+  {
+   "at": 14,
+   "src": "img:hd/in010",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.48,
+     "cy": 0.4,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 23,
+   "src": "img:hd/in029",
+   "cam": {
+    "from": {
+     "cx": 0.3,
+     "cy": 0.38,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.25,
+     "cy": 0.32,
+     "z": 1.4
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 30,
+   "src": "img:hd/in037",
+   "cam": {
+    "from": {
+     "cx": 0.42,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.38,
+     "cy": 0.45,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 35,
+   "src": "img:hd/noaa04",
+   "cam": {
+    "from": {
+     "cx": 0.6,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.56,
+     "cy": 0.45,
+     "z": 1.05
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 40,
+   "src": "img:hd/noaa07",
+   "cam": {
+    "from": {
+     "cx": 0.32,
+     "cy": 0.5,
+     "z": 1.25
+    },
+    "to": {
+     "cx": 0.35,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "dissolve"
+  },
+  {
+   "at": 44,
+   "src": "img:hd/in032",
+   "cam": {
+    "from": {
+     "cx": 0.3,
+     "cy": 0.4,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.25,
+     "cy": 0.38,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 50,
+   "src": "img:hd/in033",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.6,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.52,
+     "cy": 0.62,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 56,
+   "src": "img:hd/in011",
+   "cam": {
+    "from": {
+     "cx": 0.28,
+     "cy": 0.4,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.3,
+     "cy": 0.33,
+     "z": 1.35
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "dissolve"
+  },
+  {
+   "at": 64,
+   "src": "img:hd/in017",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.42,
+     "z": 1.35
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 70,
+   "src": "img:hd/in021",
+   "cam": {
+    "from": {
+     "cx": 0.62,
+     "cy": 0.35,
+     "z": 1.4
+    },
+    "to": {
+     "cx": 0.6,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 76,
+   "src": "img:hd/in026",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.42,
+     "cy": 0.48,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 79,
+   "src": "img:hd/in010",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.2
+    },
+    "to": {
+     "cx": 0.52,
+     "cy": 0.42,
+     "z": 1.45
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "dissolve"
+  },
+  {
+   "at": 88,
+   "src": "img:hd/noaa03",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.55,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 97,
+   "src": "img:hd/in019",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.6,
+     "z": 1.3
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.6,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   },
+   "trans": "xfade"
+  },
+  {
+   "at": 102,
+   "src": "img:hd/noaa07",
+   "cam": {
+    "from": {
+     "cx": 0.32,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.38,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutCubic"
+   },
+   "trans": "dissolve"
+  }
+ ],
+ "end": {
+  "hold": 3.4,
+  "trans": "flash",
+  "fade": 0.8
+ },
+ "keywords": {
+  "cyan": [
+   "POLVO-DUMBO",
+   "PROFUNDEZAS",
+   "OCEANO",
+   "PROFUNDAS",
+   "SUPERFÍCIE",
+   "MAR"
+  ],
+  "pink": [
+   "ORELHAS",
+   "NADADEIRAS",
+   "ASAS"
+  ],
+  "gold": [
+   "REAL",
+   "MILHARES",
+   "METROS",
+   "LUZ",
+   "SOL",
+   "DELICADOS",
+   "PECULIAR",
+   "PLANETA",
+   "ORGANISMOS"
+  ]
+ }
+}

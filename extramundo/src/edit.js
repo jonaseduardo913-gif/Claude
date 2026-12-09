@@ -65,8 +65,8 @@ async function drawPlate(ctx, shot, t, opt = {}) {
   if (shot.src.type === 'anim' && shot.src.name === 'lifecycle') { const r = shot.src.range || [0, 1]; drawLifecycle(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'nemato') { const r = shot.src.range || [0, 1]; drawNemato(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'dino') { const r = shot.src.range || [0, 1]; drawDino(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t, (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0])); return null; }
-  if (shot.src.type === 'anim' && (shot.src.name === 'eyesci' || shot.src.name === 'strike' || shot.src.name === 'regen' || shot.src.name === 'frogliver' || shot.src.name === 'barreleye')) { const r = shot.src.range || [0, 1]; const pp = lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), DD = (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0]);
-    shot.src.name === 'eyesci' ? drawEyeSci(ctx, pp, t) : shot.src.name === 'regen' ? drawRegen(ctx, pp, t) : shot.src.name === 'frogliver' ? drawFrogLiver(ctx, pp, t) : shot.src.name === 'barreleye' ? drawBarreleye(ctx, pp, t) : drawStrike(ctx, pp, t, DD); return null; }
+  if (shot.src.type === 'anim' && (shot.src.name === 'eyesci' || shot.src.name === 'strike' || shot.src.name === 'regen' || shot.src.name === 'frogliver' || shot.src.name === 'barreleye' || shot.src.name === 'hemo')) { const r = shot.src.range || [0, 1]; const pp = lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), DD = (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0]);
+    shot.src.name === 'eyesci' ? drawEyeSci(ctx, pp, t) : shot.src.name === 'regen' ? drawRegen(ctx, pp, t) : shot.src.name === 'frogliver' ? drawFrogLiver(ctx, pp, t) : shot.src.name === 'barreleye' ? drawBarreleye(ctx, pp, t) : shot.src.name === 'hemo' ? drawHemo(ctx, pp, t) : drawStrike(ctx, pp, t, DD); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cycle') { drawCycle(ctx, prog(t, shot.t0, shot.t1), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cavitation') { drawCavitation(ctx, t - shot.t0, shot.t1 - shot.t0, shot.src.marks || {}); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'calcify') { drawCalcify(ctx, t - shot.t0, shot.t1 - shot.t0); return null; }
@@ -1187,6 +1187,111 @@ function drawBarreleye(ctx, p, t) {
   // deep-water vignette (darkness = hard to see)
   const vg = ctx.createRadialGradient(W / 2, H * 0.4, H * (0.28 - 0.1 * dark), W / 2, H * 0.45, H * 0.85); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${0.6 + 0.35 * dark})`); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   for (let i = 0; i < 900; i++) { ctx.fillStyle = hash(i * 3 + Math.floor(t * 24)) > 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.05)'; ctx.fillRect(hash(i + Math.floor(t * 24) * 7) * W, hash(i * 11 + Math.floor(t * 24)) * H, 3, 3); }
+}
+
+// horseshoe crab: blue hemolymph, hemocyanin (Cu + O2), LAL endotoxin test — scientific animation
+function labBg(ctx, t, c0 = '#06121f', c1 = '#010409') {
+  const bg = ctx.createRadialGradient(W / 2, H * 0.35, 40, W / 2, H * 0.4, H * 0.9); bg.addColorStop(0, c0); bg.addColorStop(1, c1); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 16; i++) { const r = 40 + 90 * hash(i * 5); ctx.globalAlpha = 0.05 + 0.07 * hash(i * 3); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+    g.addColorStop(0, i % 3 ? 'rgba(90,170,255,1)' : 'rgba(255,200,140,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.save(); ctx.translate(hash(i) * W + 20 * Math.sin(t * 0.2 + i), hash(i * 7) * H * 0.9); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+  ctx.globalAlpha = 1;
+}
+function tube(ctx, x, y, w, h, fill, level, gel, tilt) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+  const path = () => { ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(-w / 2, h / 2 - w / 2); ctx.arc(0, h / 2 - w / 2, w / 2, Math.PI, 0, true); ctx.lineTo(w / 2, -h / 2); };
+  ctx.save(); path(); ctx.clip();
+  if (gel) { ctx.fillStyle = fill; ctx.fillRect(-w, h / 2 - h * level, w * 2, h * level); }   // gel stays at the bottom
+  else { ctx.save(); ctx.rotate(-tilt); const lv = h / 2 - h * level; ctx.fillStyle = fill; ctx.fillRect(-h, Math.min(lv, h), h * 2, h * 2); ctx.restore(); }
+  ctx.restore();
+  path(); ctx.strokeStyle = 'rgba(220,240,255,0.85)'; ctx.lineWidth = 5; ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(-w / 2 + 8, -h / 2 + 10, 8, h - w);
+  ctx.restore();
+}
+function drawHemo(ctx, p, t) {
+  if (p < 0.33) {                       // A: blue hemolymph dripping into a beaker
+    const lp = p / 0.33; labBg(ctx, t);
+    const z = lerp(1.0, 1.25, E.inOutSine(lp)); ctx.save(); ctx.translate(W / 2, H * 0.42); ctx.scale(z, z); ctx.translate(-W / 2, -H * 0.42);
+    const bx = W / 2, by = H * 0.47, bw = 520, bh = 560, lvl = lerp(0.35, 0.55, lp);
+    // liquid
+    ctx.save(); ctx.beginPath(); ctx.roundRect(bx - bw / 2 + 6, by - bh / 2, bw - 12, bh - 6, [0, 0, 40, 40]); ctx.clip();
+    const top = by + bh / 2 - bh * lvl; const lg = ctx.createLinearGradient(0, top, 0, by + bh / 2); lg.addColorStop(0, '#39b6ff'); lg.addColorStop(0.4, '#0d6fd6'); lg.addColorStop(1, '#062a7a');
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(bx - bw, top); for (let x = -bw; x <= bw; x += 20) ctx.lineTo(bx + x, top + 5 * Math.sin(x * 0.03 + t * 3)); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx - bw, by + bh); ctx.fill();
+    for (let k = 0; k < 3; k++) { const ph = (t * 0.9 + k / 3) % 1; ctx.strokeStyle = `rgba(200,240,255,${0.5 * (1 - ph)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(bx, top + 4, 30 + 180 * ph, 8 + 30 * ph, 0, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.globalCompositeOperation = 'lighter'; const gl = ctx.createRadialGradient(bx, top + 80, 10, bx, top + 80, 300); gl.addColorStop(0, 'rgba(80,190,255,0.35)'); gl.addColorStop(1, 'rgba(80,190,255,0)'); ctx.fillStyle = gl; ctx.fillRect(bx - 300, top - 100, 600, 500);
+    ctx.restore();
+    // glass
+    ctx.strokeStyle = 'rgba(225,240,255,0.85)'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(bx - bw / 2 - 20, by - bh / 2 - 10); ctx.lineTo(bx - bw / 2, by - bh / 2); ctx.lineTo(bx - bw / 2, by + bh / 2 - 40); ctx.quadraticCurveTo(bx - bw / 2, by + bh / 2, bx - bw / 2 + 40, by + bh / 2); ctx.lineTo(bx + bw / 2 - 40, by + bh / 2); ctx.quadraticCurveTo(bx + bw / 2, by + bh / 2, bx + bw / 2, by + bh / 2 - 40); ctx.lineTo(bx + bw / 2, by - bh / 2); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.fillRect(bx - bw / 2 + 22, by - bh / 2 + 20, 16, bh - 80); ctx.fillRect(bx + bw / 2 - 60, by - bh / 2 + 40, 8, bh - 140);
+    for (let k = 1; k <= 4; k++) { ctx.fillStyle = 'rgba(225,240,255,0.6)'; ctx.fillRect(bx + bw / 2 - 90, by + bh / 2 - k * 110, 50, 4); }
+    // stream from a pipette tip + drops
+    const tipY = H * 0.05; ctx.fillStyle = 'rgba(230,240,250,0.85)'; ctx.beginPath(); ctx.moveTo(bx - 26, 0); ctx.lineTo(bx + 26, 0); ctx.lineTo(bx + 6, tipY); ctx.lineTo(bx - 6, tipY); ctx.fill();
+    ctx.strokeStyle = 'rgba(60,170,255,0.9)'; ctx.lineWidth = 7 + 2 * Math.sin(t * 9); ctx.beginPath(); ctx.moveTo(bx, tipY); ctx.lineTo(bx + 2 * Math.sin(t * 5), top); ctx.stroke();
+    for (let k = 0; k < 5; k++) { const ph = (t * 1.3 + k / 5) % 1, y = lerp(tipY, top, ph); ctx.fillStyle = 'rgba(120,210,255,0.9)'; ctx.beginPath(); ctx.ellipse(bx + 14 * Math.sin(k * 3), y, 7, 11, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+    label(ctx, 'HEMOLINFA (SANGUE) DO CARANGUEJO-FERRADURA', W / 2, H * 0.875, 30, 'rgba(200,235,255,0.9)', prog(lp, 0.1, 0.2));
+  } else if (p < 0.66) {                // B: hemocyanin — copper binds O2 -> blue
+    const lp = (p - 0.33) / 0.33; labBg(ctx, t, '#071226', '#01030a');
+    const ox = lerp(0, 1, E.inOutSine(prog(lp, 0.76, 0.92)));          // oxygenation 0..1
+    const cx = W / 2, cy = H * 0.33, z = lerp(1, 1.12, lp);
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.rotate(t * 0.08);
+    // hexamer: 6 subunits, each a cluster of spheres
+    for (let s2 = 0; s2 < 6; s2++) { const a = s2 / 6 * Math.PI * 2, sx = Math.cos(a) * 190, sy = Math.sin(a) * 190;
+      for (let i = 0; i < 26; i++) { const r = 34 + 14 * hash(s2 * 50 + i), px = sx + (hash(s2 * 50 + i * 3) - 0.5) * 170, py = sy + (hash(s2 * 50 + i * 7) - 0.5) * 150;
+        const gg = ctx.createRadialGradient(px - r * 0.3, py - r * 0.3, 2, px, py, r);
+        const c1 = [lerp(200, 90, ox), lerp(205, 170, ox), lerp(215, 255, ox)], c2 = [lerp(70, 10, ox), lerp(75, 50, ox), lerp(90, 150, ox)];
+        gg.addColorStop(0, `rgb(${c1.map(Math.round).join(',')})`); gg.addColorStop(1, `rgb(${c2.map(Math.round).join(',')})`); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill(); } }
+    // active site in the center: 2 Cu + O2
+    const cu = [[-34, 0], [34, 0]];
+    if (ox > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const bg2 = ctx.createRadialGradient(0, 0, 10, 0, 0, 260); bg2.addColorStop(0, `rgba(60,160,255,${0.55 * ox})`); bg2.addColorStop(1, 'rgba(60,160,255,0)'); ctx.fillStyle = bg2; ctx.beginPath(); ctx.arc(0, 0, 260, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+    ctx.restore();
+    // draw Cu / O2 unrotated so labels stay readable
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z);
+    for (const [x, y] of cu) { const g = ctx.createRadialGradient(x - 8, y - 8, 2, x, y, 30); g.addColorStop(0, '#ffd3a1'); g.addColorStop(0.6, '#c8692b'); g.addColorStop(1, '#6b2f10'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 30, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = font(24, 900); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Cu', x, y + 1); }
+    const oIn = prog(lp, 0.72, 0.88), oy = lerp(-420, 0, E.outCubic(oIn)), oxx = lerp(260, 0, E.outCubic(oIn));
+    if (lp > 0.71) for (const d of [-1, 1]) { const x = oxx + d * 16, y = oy - 46 + (oIn >= 1 ? 0 : 0); const g = ctx.createRadialGradient(x - 6, y - 6, 2, x, y, 24); g.addColorStop(0, '#ffb3b3'); g.addColorStop(1, '#c41f2a'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 24, 0, Math.PI * 2); ctx.fill(); }
+    if (lp > 0.71) { ctx.fillStyle = '#fff'; ctx.font = font(22, 900); ctx.textAlign = 'center'; ctx.fillText('O₂', oxx, oy - 46); }
+    if (oIn >= 1) { ctx.strokeStyle = 'rgba(140,210,255,0.9)'; ctx.lineWidth = 4; ctx.setLineDash([6, 6]); for (const [x, y] of cu) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x * 0.45, -46); ctx.stroke(); } ctx.setLineDash([]); }
+    ctx.restore();
+    label(ctx, 'HEMOCIANINA', W / 2, H * 0.06, 56, '#7CC8FF', prog(lp, 0.46, 0.52));
+    label(ctx, 'PROTEÍNA QUE TRANSPORTA OXIGÊNIO', W / 2, H * 0.095, 28, 'rgba(255,255,255,0.8)', prog(lp, 0.5, 0.56));
+    label(ctx, '2 ÁTOMOS DE COBRE (Cu)', W / 2, H * 0.565, 38, '#FFB070', prog(lp, 0.7, 0.76));
+    label(ctx, '+ OXIGÊNIO (O₂) = COR AZUL', W / 2, H * 0.6, 38, '#7CC8FF', prog(lp, 0.88, 0.94));
+    const cmp = prog(lp, 0.22, 0.28) * (1 - prog(lp, 0.62, 0.68));
+    label(ctx, 'HUMANOS: HEMOGLOBINA COM FERRO → VERMELHO', W / 2, H * 0.53, 30, '#FF7A7A', cmp);
+  } else {                               // C: LAL — amebocytes clot around bacterial endotoxin; tube test
+    const lp = (p - 0.66) / 0.34;
+    if (lp < 0.5) {
+      const q = lp / 0.5; labBg(ctx, t, '#0a1c2e', '#02060c');
+      const clot = E.inOutSine(prog(q, 0.45, 0.9)), tox = prog(q, 0.15, 0.3);
+      // bacteria + endotoxin
+      const bac = [[W * 0.3, H * 0.22], [W * 0.72, H * 0.3], [W * 0.5, H * 0.46]];
+      for (const [x, y] of bac) { ctx.save(); ctx.globalAlpha = tox; ctx.translate(x, y); ctx.rotate(0.5); ctx.fillStyle = '#8bd448'; ctx.beginPath(); ctx.roundRect(-46, -18, 92, 36, 18); ctx.fill(); ctx.strokeStyle = '#4c8f1f'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+        for (let k = 0; k < 14; k++) { const a = hash(k + x) * 6.28, r = 60 + 140 * ((t * 0.3 + hash(k * 3 + y)) % 1); ctx.globalAlpha = tox * 0.85; ctx.fillStyle = '#d6ff6a'; ctx.beginPath(); ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 5, 0, Math.PI * 2); ctx.fill(); } }
+      ctx.globalAlpha = 1;
+      // amebocytes
+      const pts = [];
+      for (let i = 0; i < 16; i++) { const x = W * (0.1 + 0.8 * hash(i * 13)) + 20 * Math.sin(t * 0.5 + i), y = H * (0.08 + 0.52 * hash(i * 17)) + 16 * Math.cos(t * 0.4 + i); pts.push([x, y]);
+        const g = ctx.createRadialGradient(x - 10, y - 10, 4, x, y, 44); g.addColorStop(0, 'rgba(225,240,255,0.95)'); g.addColorStop(1, 'rgba(120,170,220,0.55)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 44 * (1 - 0.25 * clot), 0, Math.PI * 2); ctx.fill();
+        for (let k = 0; k < 10; k++) { ctx.fillStyle = 'rgba(70,110,170,0.8)'; ctx.beginPath(); ctx.arc(x + (hash(i * 9 + k) - 0.5) * 50 + clot * (hash(k + i) - 0.5) * 120, y + (hash(i * 7 + k) - 0.5) * 50 + clot * (hash(k * 2 + i) - 0.5) * 120, 4, 0, Math.PI * 2); ctx.fill(); } }
+      // gel mesh
+      if (clot > 0) { ctx.strokeStyle = `rgba(200,230,255,${0.55 * clot})`; ctx.lineWidth = 3; for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]); if (d < 360 * clot) { ctx.beginPath(); ctx.moveTo(...pts[i]); ctx.lineTo(...pts[j]); ctx.stroke(); } } }
+      label(ctx, 'AMEBÓCITOS (CÉLULAS DO SANGUE)', W / 2, H * 0.63, 34, '#CFE6FF', prog(q, 0.03, 0.12) * (1 - prog(q, 0.4, 0.45)));
+      label(ctx, 'ENDOTOXINA DE BACTÉRIAS', W / 2, H * 0.63, 36, '#D6FF6A', prog(q, 0.45, 0.5) * (1 - prog(q, 0.62, 0.66)));
+      label(ctx, 'FORMA UM GEL = CONTAMINAÇÃO DETECTADA', W / 2, H * 0.63, 34, '#FFD60A', prog(q, 0.66, 0.72));
+    } else {
+      const q = (lp - 0.5) / 0.5; labBg(ctx, t, '#0b1826', '#02050a');
+      const flip = E.inOutSine(prog(q, 0.3, 0.55)) * Math.PI * 0.92;
+      const names = ['MEDICAMENTO', 'VACINA', 'EQUIPAMENTO'], bad = 2;
+      for (let i = 0; i < 3; i++) { const x = W * (0.22 + 0.28 * i), y = H * 0.33;
+        tube(ctx, x, y, 90, 270, i === bad ? 'rgba(220,235,245,0.85)' : 'rgba(150,200,240,0.55)', 0.32, i === bad, flip);
+        label(ctx, names[i], x, H * 0.08, 32, '#FFFFFF', prog(q, 0.05, 0.15));
+        const r = prog(q, 0.62, 0.72); label(ctx, i === bad ? '✗ CONTAMINADO' : '✓ SEGURO', x, H * 0.57, 30, i === bad ? '#FF5A5A' : '#5AFF8C', r); }
+      label(ctx, 'TESTE LAL', W / 2, H * 0.03 + 10, 40, '#7CC8FF', prog(q, 0.02, 0.1));
+      label(ctx, 'O GEL NÃO ESCORRE QUANDO HÁ BACTÉRIAS', W / 2, H * 0.62, 30, '#FFD60A', prog(q, 0.75, 0.85));
+    }
+  }
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
 }
 function drawNemato(ctx, p, t) {
   deepSea(ctx, t);

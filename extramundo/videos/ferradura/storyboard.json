@@ -1,0 +1,351 @@
+{
+ "lead": 0.1,
+ "headline": {
+  "lines": [
+   "O SANGUE DELE",
+   "É AZUL!"
+  ],
+  "until_word": 10
+ },
+ "stamp": null,
+ "epic_word": 95,
+ "music": [
+  {
+   "t": 0,
+   "level": 0.4
+  },
+  {
+   "word": 25,
+   "level": 0.5
+  },
+  {
+   "word": 57,
+   "level": 0.6
+  },
+  {
+   "word": 95,
+   "level": 0.65
+  },
+  {
+   "word": 124,
+   "level": 0.5
+  },
+  {
+   "word": 140,
+   "level": 0.7
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "kind": "underwater",
+   "dur": 62
+  },
+  {
+   "t": 0.1,
+   "kind": "sub"
+  },
+  {
+   "word": 25,
+   "kind": "swell"
+  },
+  {
+   "word": 57,
+   "kind": "swell"
+  },
+  {
+   "word": 95,
+   "kind": "swell"
+  },
+  {
+   "word": 140,
+   "kind": "swell"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "src": "anim:hemo",
+   "range": [
+    0,
+    0.33
+   ],
+   "trans": "dip",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 25,
+   "src": "img:hd/hc013",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.62,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.42,
+     "cy": 0.66,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 30,
+   "src": "img:hd/hc207",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.42,
+     "cy": 0.45,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 36,
+   "src": "img:hd/hc162",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.45,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 40,
+   "src": "img:hd/hc280",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.48,
+     "cy": 0.5,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 45,
+   "src": "img:hd/hc213",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.6,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.62,
+     "cy": 0.5,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 51,
+   "src": "img:hd/hc208",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.55,
+     "cy": 0.55,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.55,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 57,
+   "src": "anim:hemo",
+   "range": [
+    0.33,
+    0.66
+   ],
+   "trans": "dip",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 89,
+   "src": "img:hd/hc209",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.6,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.38,
+     "cy": 0.6,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 95,
+   "src": "anim:hemo",
+   "range": [
+    0.66,
+    0.83
+   ],
+   "trans": "dip",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 107,
+   "src": "anim:hemo",
+   "range": [
+    0.83,
+    1
+   ],
+   "trans": "xfade",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 124,
+   "src": "img:hd/hc050",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.62,
+     "cy": 0.42,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.6,
+     "cy": 0.4,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 132,
+   "src": "img:hd/hc217",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.52,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.52,
+     "cy": 0.42,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 140,
+   "src": "img:hd/hc198",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.3,
+     "cy": 0.5,
+     "z": 1.3
+    },
+    "to": {
+     "cx": 0.4,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  }
+ ],
+ "end": {
+  "hold": 3.4,
+  "trans": "flash",
+  "fade": 0.8
+ },
+ "keywords": {
+  "cyan": [
+   "AZUL",
+   "AZUL?",
+   "AZULADA",
+   "AZUL.",
+   "OCEANO",
+   "MAR",
+   "HEMOCIANINA,",
+   "HEMOCIANINA",
+   "OXIGÊNIO"
+  ],
+  "pink": [
+   "SANGUE",
+   "VERMELHO,",
+   "BACTÉRIAS",
+   "PERIGOSAS",
+   "CONTAMINAÇÃO"
+  ],
+  "gold": [
+   "COBRE",
+   "MILHÕES",
+   "ANOS",
+   "PRÉ-HISTÓRIA",
+   "VIDAS",
+   "HUMANAS",
+   "MEDICAMENTOS",
+   "VACINAS",
+   "CARANGUEJO-FERRADURA"
+  ]
+ }
+}
