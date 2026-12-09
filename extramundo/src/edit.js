@@ -65,8 +65,8 @@ async function drawPlate(ctx, shot, t, opt = {}) {
   if (shot.src.type === 'anim' && shot.src.name === 'lifecycle') { const r = shot.src.range || [0, 1]; drawLifecycle(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'nemato') { const r = shot.src.range || [0, 1]; drawNemato(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'dino') { const r = shot.src.range || [0, 1]; drawDino(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t, (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0])); return null; }
-  if (shot.src.type === 'anim' && (shot.src.name === 'eyesci' || shot.src.name === 'strike' || shot.src.name === 'regen' || shot.src.name === 'frogliver')) { const r = shot.src.range || [0, 1]; const pp = lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), DD = (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0]);
-    shot.src.name === 'eyesci' ? drawEyeSci(ctx, pp, t) : shot.src.name === 'regen' ? drawRegen(ctx, pp, t) : shot.src.name === 'frogliver' ? drawFrogLiver(ctx, pp, t) : drawStrike(ctx, pp, t, DD); return null; }
+  if (shot.src.type === 'anim' && (shot.src.name === 'eyesci' || shot.src.name === 'strike' || shot.src.name === 'regen' || shot.src.name === 'frogliver' || shot.src.name === 'barreleye')) { const r = shot.src.range || [0, 1]; const pp = lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), DD = (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0]);
+    shot.src.name === 'eyesci' ? drawEyeSci(ctx, pp, t) : shot.src.name === 'regen' ? drawRegen(ctx, pp, t) : shot.src.name === 'frogliver' ? drawFrogLiver(ctx, pp, t) : shot.src.name === 'barreleye' ? drawBarreleye(ctx, pp, t) : drawStrike(ctx, pp, t, DD); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cycle') { drawCycle(ctx, prog(t, shot.t0, shot.t1), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cavitation') { drawCavitation(ctx, t - shot.t0, shot.t1 - shot.t0, shot.src.marks || {}); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'calcify') { drawCalcify(ctx, t - shot.t0, shot.t1 - shot.t0); return null; }
@@ -1080,6 +1080,113 @@ function drawFrogLiver(ctx, p, t) {
     label(ctx, `~${pct}% DOS GLÓBULOS VERMELHOS NO FÍGADO`, W / 2, by - 38, 30, '#FFD60A', prog(lp, 0.1, 0.2));
   }
   const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+
+// barreleye (Macropinna microstoma): transparent shield, rotating tubular eyes — scientific animation
+function barBg(ctx, t, dark = 0) {
+  const bg = ctx.createRadialGradient(W / 2, H * 0.3, 40, W / 2, H * 0.4, H * 0.9); bg.addColorStop(0, '#062238'); bg.addColorStop(0.45, '#021120'); bg.addColorStop(1, '#00040a');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 160; i++) { const z = 0.3 + hash(i * 5); ctx.globalAlpha = (0.05 + 0.18 * hash(i * 3)) * (1 - 0.6 * dark); ctx.fillStyle = '#cfe8ff';
+    ctx.beginPath(); ctx.arc((hash(i) * W + 14 * Math.sin(t * 0.25 + i)) % W, (hash(i * 7) * H + t * 10 * z) % H, 0.8 + 2.2 * z * hash(i * 9), 0, Math.PI * 2); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+function barFish(ctx, t, eyeA, glow = 1) {
+  // local coords: snout at +x, body length ~720 units
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const fw = Math.sin(t * 1.6);
+  // pectoral fin (far side, darker)
+  const pect = (ox, oy, sc, a) => { ctx.save(); ctx.translate(ox, oy); ctx.rotate(0.15 + 0.08 * fw); ctx.scale(sc, sc);
+    ctx.beginPath(); ctx.moveTo(0, 0); for (let k = 0; k <= 16; k++) { const an = Math.PI * (0.55 + 0.5 * k / 16), r = 240 - 20 * Math.abs(k / 16 - 0.5) + 10 * Math.sin(t * 2 + k); ctx.lineTo(Math.cos(an) * r, Math.sin(an) * r); } ctx.closePath();
+    ctx.fillStyle = `rgba(70,60,58,${0.32 * a})`; ctx.fill();
+    ctx.strokeStyle = `rgba(150,140,135,${0.35 * a})`; ctx.lineWidth = 2; for (let k = 0; k <= 16; k++) { const an = Math.PI * (0.55 + 0.5 * k / 16), r = 235 - 20 * Math.abs(k / 16 - 0.5); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(an) * r, Math.sin(an) * r); ctx.stroke(); }
+    ctx.restore(); };
+  pect(150, 40, 0.9, 0.6);
+  // caudal, dorsal, anal, pelvic fins
+  ctx.fillStyle = 'rgba(55,45,42,0.75)';
+  ctx.beginPath(); ctx.moveTo(-330, -12); ctx.quadraticCurveTo(-390, -30, -440, -75 + 6 * fw); ctx.quadraticCurveTo(-410, 0, -440, 75 + 6 * fw); ctx.quadraticCurveTo(-390, 30, -330, 12); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-40, -76); ctx.quadraticCurveTo(-90, -135, -150, -62); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-170, 52); ctx.quadraticCurveTo(-230, 100, -280, 36); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-20, 82); ctx.quadraticCurveTo(-60, 160 + 8 * fw, -120, 74); ctx.fill();
+  // body
+  const body = () => { ctx.beginPath(); ctx.moveTo(332, 8); ctx.bezierCurveTo(325, -40, 270, -66, 200, -70); ctx.bezierCurveTo(100, -82, -100, -78, -220, -48); ctx.bezierCurveTo(-290, -30, -325, -18, -338, -8);
+    ctx.lineTo(-338, 10); ctx.bezierCurveTo(-300, 30, -220, 58, -100, 80); ctx.bezierCurveTo(50, 98, 200, 80, 270, 52); ctx.bezierCurveTo(305, 38, 328, 26, 332, 8); ctx.closePath(); };
+  body(); const bg = ctx.createLinearGradient(0, -80, 0, 95); bg.addColorStop(0, '#3a2c26'); bg.addColorStop(0.45, '#1d1512'); bg.addColorStop(1, '#0c0807'); ctx.fillStyle = bg; ctx.fill();
+  ctx.save(); body(); ctx.clip();
+  ctx.strokeStyle = 'rgba(140,110,95,0.10)'; ctx.lineWidth = 1.5;                      // scales
+  for (let x = -330; x < 200; x += 26) for (let y = -80; y < 100; y += 22) { ctx.beginPath(); ctx.arc(x + ((y / 22) % 2) * 13, y, 14, -0.6 * Math.PI, 0.6 * Math.PI); ctx.stroke(); }
+  const rim = ctx.createLinearGradient(0, -85, 0, -40); rim.addColorStop(0, 'rgba(120,180,255,0.35)'); rim.addColorStop(1, 'rgba(120,180,255,0)'); ctx.fillStyle = rim; ctx.fillRect(-340, -90, 680, 60);
+  ctx.restore();
+  // near pectoral
+  pect(165, 48, 1, 1);
+  // mouth, nares (the "fake eyes")
+  ctx.strokeStyle = '#000'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(331, 10); ctx.lineTo(306, 18); ctx.stroke();
+  for (const [nx, ny, r] of [[286, -26, 12], [296, -33, 9]]) { ctx.fillStyle = '#050505'; ctx.beginPath(); ctx.arc(nx, ny, r, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = 'rgba(200,220,255,0.5)'; ctx.beginPath(); ctx.arc(nx - r * 0.3, ny - r * 0.35, r * 0.25, 0, Math.PI * 2); ctx.fill(); }
+  // transparent shield (dome) over the head
+  const dome = () => { ctx.beginPath(); ctx.moveTo(95, -74); ctx.bezierCurveTo(95, -200, 300, -215, 318, -95); ctx.bezierCurveTo(322, -60, 300, -48, 270, -62); ctx.closePath(); };
+  // brain + inner tissue seen through
+  ctx.save(); dome(); ctx.clip();
+  const inner = ctx.createLinearGradient(0, -200, 0, -60); inner.addColorStop(0, 'rgba(40,90,130,0.10)'); inner.addColorStop(1, 'rgba(60,110,150,0.25)'); ctx.fillStyle = inner; ctx.fillRect(80, -220, 260, 170);
+  ctx.fillStyle = 'rgba(190,150,160,0.35)'; ctx.beginPath(); ctx.ellipse(140, -88, 34, 20, -0.2, 0, Math.PI * 2); ctx.fill();          // brain
+  // tubular eyes (far + near) rotating around base
+  const eye = (bx, by, a, dim) => { ctx.save(); ctx.translate(bx, by); ctx.rotate(a);
+    const L = 104, w = 46; const tg = ctx.createLinearGradient(0, -w / 2, 0, w / 2); tg.addColorStop(0, `rgba(30,70,55,${0.85 * dim})`); tg.addColorStop(0.5, `rgba(70,130,95,${0.75 * dim})`); tg.addColorStop(1, `rgba(20,50,40,${0.9 * dim})`);
+    ctx.fillStyle = tg; ctx.beginPath(); ctx.moveTo(0, -w / 2 + 6); ctx.lineTo(L, -w / 2); ctx.lineTo(L, w / 2); ctx.lineTo(0, w / 2 - 6); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = `rgba(160,220,190,${0.4 * dim})`; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = `rgba(10,25,20,${dim})`; ctx.beginPath(); ctx.ellipse(0, 0, 10, w / 2 - 6, 0, 0, Math.PI * 2); ctx.fill();
+    const lg = ctx.createRadialGradient(L + 6, -6, 2, L + 2, 0, 28); lg.addColorStop(0, `rgba(230,255,190,${dim})`); lg.addColorStop(0.35, `rgba(90,230,110,${dim})`); lg.addColorStop(1, `rgba(10,90,40,${dim})`);
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.ellipse(L + 2, 0, 18, w / 2 + 2, 0, 0, Math.PI * 2); ctx.fill();
+    if (glow > 0) { ctx.globalCompositeOperation = 'lighter'; const gg = ctx.createRadialGradient(L + 6, 0, 0, L + 6, 0, 70); gg.addColorStop(0, `rgba(80,255,120,${0.45 * glow * dim})`); gg.addColorStop(1, 'rgba(80,255,120,0)'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(L + 6, 0, 70, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore(); };
+  eye(212, -58, eyeA, 0.7); eye(200, -64, eyeA, 1);
+  ctx.restore();
+  // shield surface: faint fill, rim, specular
+  dome(); ctx.fillStyle = 'rgba(170,220,255,0.06)'; ctx.fill(); ctx.strokeStyle = 'rgba(200,235,255,0.55)'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(200, -95, 92, -2.6, -1.9); ctx.stroke(); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(200, -95, 98, -1.5, -0.9); ctx.stroke(); ctx.restore();
+  ctx.restore();
+}
+function drawBarreleye(ctx, p, t) {
+  let focus = [0, 0], k = 1.2, eyeA = -Math.PI / 2, rot = 0, alpha = 1, fx = W / 2, fy = H * 0.36, dark = 0, glow = 0.6;
+  const ph = p < 0.2 ? 0 : p < 0.35 ? 1 : p < 0.5 ? 2 : p < 0.65 ? 3 : p < 0.82 ? 4 : 5;
+  const seg = [[0, 0.2], [0.2, 0.35], [0.35, 0.5], [0.5, 0.65], [0.65, 0.82], [0.82, 1]][ph], lp = prog(p, seg[0], seg[1]);
+  const swayY = 8 * Math.sin(t * 0.7), swayR = 0.03 * Math.sin(t * 0.5);
+  if (ph === 0) { alpha = E.inOutSine(prog(lp, 0, 0.45)); const e = E.inOutSine(prog(lp, 0.3, 1)); k = lerp(1.15, 2.6, e); focus = [lerp(0, 215, e), lerp(0, -90, e)]; dark = 1 - alpha; }
+  if (ph === 1) { k = 2.9; focus = [lerp(270, 150, E.inOutSine(lp)), -80]; }
+  if (ph === 2) { k = lerp(4.4, 5.2, lp); focus = [235, -100]; glow = 1; }
+  if (ph === 3) { k = 3.1; focus = [205, -85]; const c = (lp * 2) % 1, up = Math.floor(lp * 2) % 2 === 0; const e = E.inOutSine(prog(c, 0.15, 0.6)); eyeA = up ? lerp(-Math.PI / 2, -0.05, e) : lerp(-0.05, -Math.PI / 2, e); glow = 0.8; }
+  if (ph === 4) { k = 1.45; fy = H * 0.46; focus = [80, -40]; dark = 0.5; const e = E.inOutSine(prog(lp, 0.45, 0.8)); rot = -0.55 * e; eyeA = lerp(-Math.PI / 2, -0.1, E.inOutSine(prog(lp, 0.5, 0.75))); }
+  if (ph === 5) { const e = E.inOutSine(lp); k = lerp(1.25, 0.45, e); focus = [lerp(0, 180, e), 0]; fx = W / 2 - 160 * e; fy = H * 0.36; alpha = 1 - 0.85 * prog(lp, 0.45, 1); dark = 0.4 + 0.5 * lp; }
+  barBg(ctx, t, dark);
+  // prey (copepods) for the hunting phase
+  const prey = [];
+  if (ph === 4) for (let i = 0; i < 7; i++) { const x = W * (0.25 + 0.5 * hash(i * 3)) + 20 * Math.sin(t + i), y = H * (0.08 + 0.12 * hash(i * 7)) + 10 * Math.cos(t * 0.8 + i); prey.push([x, y]);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(hash(i) * 6 + 0.3 * Math.sin(t * 2 + i)); ctx.fillStyle = 'rgba(255,140,80,0.85)'; ctx.beginPath(); ctx.ellipse(0, 0, 13, 6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,170,120,0.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(10, -3); ctx.lineTo(30, -16); ctx.moveTo(10, 3); ctx.lineTo(30, 16); ctx.stroke(); ctx.restore(); }
+  // fish
+  const S = (lx, ly) => { const c = Math.cos(rot + swayR), s2 = Math.sin(rot + swayR), x = (lx - focus[0]) * k, y = (ly - focus[1]) * k; return [fx + x * c - y * s2, fy + swayY + x * s2 + y * c]; };
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(fx, fy + swayY); ctx.rotate(rot + swayR); ctx.scale(k, k); ctx.translate(-focus[0], -focus[1]);
+  // soft key light from ROV / above
+  const kl = ctx.createRadialGradient(150, -120, 20, 100, -40, 520); kl.addColorStop(0, 'rgba(90,160,230,0.22)'); kl.addColorStop(1, 'rgba(90,160,230,0)'); ctx.fillStyle = kl; ctx.beginPath(); ctx.arc(100, -40, 520, 0, Math.PI * 2); ctx.fill();
+  ctx.filter = `blur(${(0.4 / k).toFixed(2)}px)`; barFish(ctx, t, eyeA, glow); ctx.filter = 'none'; ctx.restore();
+  // hunting: vision cone from eyes toward prey
+  if (ph === 4) { const [ex, ey] = S(215, -130), a = rot + eyeA; ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const cg = ctx.createRadialGradient(ex, ey, 10, ex, ey, 700); cg.addColorStop(0, 'rgba(120,255,150,0.16)'); cg.addColorStop(1, 'rgba(120,255,150,0)'); ctx.fillStyle = cg;
+    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.arc(ex, ey, 700, a - 0.22, a + 0.22); ctx.closePath(); ctx.fill(); ctx.restore();
+    label(ctx, 'PEQUENAS PRESAS ACIMA', W / 2, H * 0.045, 38, '#FFB07A', prog(lp, 0.05, 0.15)); }
+  // labels with leaders (screen space)
+  const lab = (txt, x, y, lx, ly, col, a) => { if (a <= 0) return; const [tx, ty] = S(lx, ly); ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(tx, ty, 7, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    label(ctx, txt, x, y - 24, 36, col, a, x < W / 2 ? 'left' : 'right'); };
+  if (ph === 1) { lab('CABEÇA TRANSPARENTE', 70, H * 0.07, 200, -190, '#BFE6FF', prog(lp, 0.05, 0.15));
+    lab('NARINAS (NÃO SÃO OS OLHOS!)', W - 60, H * 0.58, 288, -26, '#FFD60A', prog(lp, 0.2, 0.3));
+    lab('OLHOS TUBULARES', W - 60, H * 0.16, 215, -130, '#7CFF9A', prog(lp, 0.4, 0.5)); }
+  if (ph === 2) { lab('LENTES VERDES', W - 70, H * 0.08, 212, -170, '#7CFF9A', prog(lp, 0.1, 0.2)); }
+  if (ph === 3) { const up = Math.floor(lp * 2) % 2 === 0, c = (lp * 2) % 1;
+    label(ctx, c < 0.6 ? (up ? 'OLHANDO PARA CIMA' : 'OLHANDO PARA FRENTE') : (up ? 'OLHANDO PARA FRENTE' : 'OLHANDO PARA CIMA'), W / 2, H * 0.6, 44, '#7CFF9A', prog(lp, 0.02, 0.08));
+    // rotation arc indicator
+    const [px, py] = S(205, -62); ctx.save(); ctx.strokeStyle = 'rgba(255,214,10,0.8)'; ctx.lineWidth = 4; ctx.setLineDash([10, 9]); ctx.beginPath(); ctx.arc(px, py, 150 * k / 3.1 * 1.25, -Math.PI / 2, 0); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(255,214,10,0.9)'; for (const an of [-Math.PI / 2, 0]) { const r = 150 * 1.25; ctx.beginPath(); ctx.arc(px + Math.cos(an) * r, py + Math.sin(an) * r, 9, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
+  // deep-water vignette (darkness = hard to see)
+  const vg = ctx.createRadialGradient(W / 2, H * 0.4, H * (0.28 - 0.1 * dark), W / 2, H * 0.45, H * 0.85); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${0.6 + 0.35 * dark})`); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 900; i++) { ctx.fillStyle = hash(i * 3 + Math.floor(t * 24)) > 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.05)'; ctx.fillRect(hash(i + Math.floor(t * 24) * 7) * W, hash(i * 11 + Math.floor(t * 24)) * H, 3, 3); }
 }
 function drawNemato(ctx, p, t) {
   deepSea(ctx, t);

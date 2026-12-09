@@ -1,0 +1,274 @@
+{
+ "lead": 0.1,
+ "headline": {
+  "lines": [
+   "A CABEÇA DELE",
+   "É TRANSPARENTE!"
+  ],
+  "until_word": 15
+ },
+ "stamp": null,
+ "epic_word": 98,
+ "music": [
+  {
+   "t": 0,
+   "level": 0.35
+  },
+  {
+   "word": 16,
+   "level": 0.45
+  },
+  {
+   "word": 38,
+   "level": 0.55
+  },
+  {
+   "word": 48,
+   "level": 0.65
+  },
+  {
+   "word": 83,
+   "level": 0.45
+  },
+  {
+   "word": 98,
+   "level": 0.7
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "kind": "underwater",
+   "dur": 48
+  },
+  {
+   "t": 0.1,
+   "kind": "sub"
+  },
+  {
+   "word": 27,
+   "kind": "swell"
+  },
+  {
+   "word": 48,
+   "kind": "swell"
+  },
+  {
+   "word": 98,
+   "kind": "swell"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "src": "anim:barreleye",
+   "range": [
+    0,
+    0.2
+   ],
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 12,
+   "src": "img:real/in382826397",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.4,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.3,
+     "cy": 0.25,
+     "z": 1.5
+    },
+    "ease": "inOutSine"
+   },
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "FOTO REAL · ESPÉCIME VIVO",
+     "at": 0.2,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 16,
+   "src": "anim:barreleye",
+   "range": [
+    0.2,
+    0.35
+   ],
+   "trans": "dip",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 27,
+   "src": "img:real/in465228459",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.42,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.4,
+     "cy": 0.45,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   },
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "FOTO REAL · ESPÉCIME (ALASCA)",
+     "at": 0.2,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 32,
+   "src": "img:real/in465228495",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.45,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   },
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "FOTO REAL · ESPÉCIME (ALASCA)",
+     "at": 0.2,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 38,
+   "src": "anim:barreleye",
+   "range": [
+    0.35,
+    0.5
+   ],
+   "trans": "dip",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 48,
+   "src": "anim:barreleye",
+   "range": [
+    0.5,
+    0.65
+   ],
+   "trans": "xfade",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 72,
+   "src": "anim:barreleye",
+   "range": [
+    0.65,
+    0.82
+   ],
+   "trans": "dip",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 90,
+   "src": "anim:barreleye",
+   "range": [
+    0.82,
+    1
+   ],
+   "trans": "xfade",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  }
+ ],
+ "end": {
+  "hold": 3.4,
+  "trans": "flash",
+  "fade": 0.8
+ },
+ "keywords": {
+  "cyan": [
+   "TRANSPARENTE",
+   "OCEANO",
+   "PEIXE-OLHO-DE-BARRIL",
+   "PROFUNDEZAS",
+   "PROFUNDAS",
+   "ESCURAS"
+  ],
+  "pink": [
+   "ÓRGÃOS",
+   "PRESA",
+   "CABEÇA"
+  ],
+  "gold": [
+   "OLHOS",
+   "TUBULARES",
+   "VERDES",
+   "CILINDROS",
+   "GIRAR",
+   "EXISTE",
+   "IMPRESSIONANTE",
+   "SOBREVIVÊNCIA",
+   "EXPLORAR",
+   "FICÇÃO"
+  ]
+ }
+}
