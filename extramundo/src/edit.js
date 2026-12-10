@@ -65,8 +65,8 @@ async function drawPlate(ctx, shot, t, opt = {}) {
   if (shot.src.type === 'anim' && shot.src.name === 'lifecycle') { const r = shot.src.range || [0, 1]; drawLifecycle(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'nemato') { const r = shot.src.range || [0, 1]; drawNemato(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'dino') { const r = shot.src.range || [0, 1]; drawDino(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t, (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0])); return null; }
-  if (shot.src.type === 'anim' && (shot.src.name === 'eyesci' || shot.src.name === 'strike' || shot.src.name === 'regen' || shot.src.name === 'frogliver' || shot.src.name === 'barreleye' || shot.src.name === 'hemo')) { const r = shot.src.range || [0, 1]; const pp = lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), DD = (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0]);
-    shot.src.name === 'eyesci' ? drawEyeSci(ctx, pp, t) : shot.src.name === 'regen' ? drawRegen(ctx, pp, t) : shot.src.name === 'frogliver' ? drawFrogLiver(ctx, pp, t) : shot.src.name === 'barreleye' ? drawBarreleye(ctx, pp, t) : shot.src.name === 'hemo' ? drawHemo(ctx, pp, t) : drawStrike(ctx, pp, t, DD); return null; }
+  if (shot.src.type === 'anim' && (shot.src.name === 'eyesci' || shot.src.name === 'strike' || shot.src.name === 'regen' || shot.src.name === 'frogliver' || shot.src.name === 'barreleye' || shot.src.name === 'hemo' || shot.src.name === 'glass')) { const r = shot.src.range || [0, 1]; const pp = lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), DD = (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0]);
+    shot.src.name === 'eyesci' ? drawEyeSci(ctx, pp, t) : shot.src.name === 'regen' ? drawRegen(ctx, pp, t) : shot.src.name === 'frogliver' ? drawFrogLiver(ctx, pp, t) : shot.src.name === 'barreleye' ? drawBarreleye(ctx, pp, t) : shot.src.name === 'hemo' ? drawHemo(ctx, pp, t) : shot.src.name === 'glass' ? drawGlass(ctx, pp, t) : drawStrike(ctx, pp, t, DD); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cycle') { drawCycle(ctx, prog(t, shot.t0, shot.t1), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cavitation') { drawCavitation(ctx, t - shot.t0, shot.t1 - shot.t0, shot.src.marks || {}); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'calcify') { drawCalcify(ctx, t - shot.t0, shot.t1 - shot.t0); return null; }
@@ -1292,6 +1292,53 @@ function drawHemo(ctx, p, t) {
     }
   }
   const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+
+// HD 189733 b: inside the atmosphere — silicate (glass) droplets blown sideways by ~8,700 km/h winds — scientific animation
+let glassTex = null;
+function glassTextures() {
+  if (glassTex) return glassTex;
+  const mkT = (seed, cols, n, sx) => { const c = document.createElement('canvas'); c.width = W * 2; c.height = H; const g = c.getContext('2d');
+    for (let i = 0; i < n; i++) { const x = hash(seed + i * 3) * W * 2, y = hash(seed + i * 7) * H, r = 60 + 260 * hash(seed + i * 11), col = cols[i % cols.length];
+      g.save(); g.translate(x, y); g.scale(sx, 1); const gr = g.createRadialGradient(0, 0, 0, 0, 0, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fill();
+      g.restore(); if (x < r * sx) { g.save(); g.translate(x + W * 2, y); g.scale(sx, 1); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fill(); g.restore(); }
+      if (x > W * 2 - r * sx) { g.save(); g.translate(x - W * 2, y); g.scale(sx, 1); const gr2 = g.createRadialGradient(0, 0, 0, 0, 0, r); gr2.addColorStop(0, col); gr2.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr2; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fill(); g.restore(); } }
+    return c; };
+  glassTex = [mkT(11, ['rgba(30,60,190,0.20)', 'rgba(80,40,170,0.16)', 'rgba(5,10,40,0.35)'], 260, 3.5),
+              mkT(57, ['rgba(70,130,255,0.14)', 'rgba(120,70,230,0.12)', 'rgba(0,5,25,0.30)'], 200, 4.5),
+              mkT(93, ['rgba(150,190,255,0.10)', 'rgba(140,100,255,0.08)', 'rgba(0,0,15,0.25)'], 140, 6)];
+  return glassTex;
+}
+function drawGlass(ctx, p, t) {
+  const tex = glassTextures(), hot = E.inOutSine(prog(p, 0.47, 0.53));
+  const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#010208'); bg.addColorStop(0.45, '#050a2a'); bg.addColorStop(1, `rgb(${Math.round(lerp(18, 70, hot))},${Math.round(lerp(14, 20, hot))},${Math.round(lerp(60, 70, hot))})`);
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  // parallax cloud decks, moving fast to the left (wind)
+  const sp = [420, 900, 1700];
+  for (let i = 0; i < 3; i++) { const off = (t * sp[i]) % (W * 2); ctx.globalAlpha = 0.85; ctx.drawImage(tex[i], -off, 0); ctx.drawImage(tex[i], W * 2 - off, 0); }
+  ctx.globalAlpha = 1;
+  // heat glow from below
+  if (hot > 0) { const hg = ctx.createRadialGradient(W / 2, H * 1.05, 50, W / 2, H * 1.05, H * 0.7); hg.addColorStop(0, `rgba(255,110,60,${0.35 * hot})`); hg.addColorStop(1, 'rgba(255,110,60,0)'); ctx.fillStyle = hg; ctx.fillRect(0, 0, W, H); }
+  // lightning flashes in the storm phase
+  if (hot > 0.5) { const k = Math.floor(t * 1.7), ph = t * 1.7 - k; if (hash(k * 13) > 0.45 && ph < 0.12) { const fx = W * (0.15 + 0.7 * hash(k * 5)), fy = H * (0.2 + 0.5 * hash(k * 9));
+      const lg = ctx.createRadialGradient(fx, fy, 10, fx, fy, 600); lg.addColorStop(0, `rgba(210,220,255,${0.55 * (1 - ph / 0.12)})`); lg.addColorStop(1, 'rgba(210,220,255,0)'); ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H); } }
+  // glass droplets: streaks blown sideways (right -> left)
+  const N = Math.round(lerp(140, 230, hot));
+  for (let i = 0; i < N; i++) { const d = 0.25 + 0.75 * hash(i * 17), v = (1400 + 2600 * d) * lerp(1, 1.25, hot), span = W + 900;
+    const x = W + 300 - ((hash(i * 3) * span + t * v) % span), y = H * (0.02 + 0.96 * hash(i * 29)) + 60 * d * Math.sin(t * 0.8 + i) + (t * 30 * d) % 40;
+    const len = 80 + 420 * d, wdt = 1.2 + 4.5 * d * d;
+    const g = ctx.createLinearGradient(x, y, x + len, y + len * 0.06); g.addColorStop(0, `rgba(235,245,255,${0.85 * d})`); g.addColorStop(0.2, `rgba(150,200,255,${0.45 * d})`); g.addColorStop(1, 'rgba(120,160,255,0)');
+    ctx.strokeStyle = g; ctx.lineWidth = wdt; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + len, y + len * 0.06); ctx.stroke();
+    if (d > 0.6) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const hg2 = ctx.createRadialGradient(x, y, 0, x, y, wdt * 6); hg2.addColorStop(0, `rgba(170,215,255,${0.5 * d})`); hg2.addColorStop(1, 'rgba(170,215,255,0)'); ctx.fillStyle = hg2; ctx.beginPath(); ctx.arc(x, y, wdt * 6, 0, Math.PI * 2); ctx.fill(); ctx.restore(); ctx.fillStyle = `rgba(255,255,255,${0.9 * d})`; ctx.beginPath(); ctx.ellipse(x, y, wdt * 1.6, wdt * 1.1, 0.06, 0, Math.PI * 2); ctx.fill(); } }
+  // foreground haze streaks
+  ctx.globalAlpha = 0.35; const off = (t * 2600) % (W * 2); ctx.drawImage(tex[2], -off, H * 0.1, W * 2, H * 0.9); ctx.drawImage(tex[2], W * 2 - off, H * 0.1, W * 2, H * 0.9); ctx.globalAlpha = 1;
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.6)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  // labels (kept above the caption zone)
+  const a1 = prog(p, 0.04, 0.1) * (1 - prog(p, 0.42, 0.47));
+  label(ctx, 'GOTAS DE SILICATO (VIDRO)', W / 2, H * 0.14, 58, '#BFE0FF', a1);
+  label(ctx, '← A CHUVA CAI DE LADO', W / 2, H * 0.19, 44, '#FFD60A', prog(p, 0.12, 0.18) * (1 - prog(p, 0.42, 0.47)));
+  label(ctx, 'ATMOSFERA A MAIS DE 1.000 °C', W / 2, H * 0.14, 54, '#FF9A6A', prog(p, 0.53, 0.58));
+  label(ctx, '← VENTOS DE ~8.700 KM/H', W / 2, H * 0.19, 44, '#FFD60A', prog(p, 0.75, 0.8));
 }
 function drawNemato(ctx, p, t) {
   deepSea(ctx, t);

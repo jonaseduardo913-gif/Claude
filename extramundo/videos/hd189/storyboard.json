@@ -1,0 +1,272 @@
+{
+ "lead": 0.1,
+ "headline": {
+  "lines": [
+   "CHUVA DE",
+   "VIDRO?!"
+  ],
+  "until_word": 14
+ },
+ "stamp": null,
+ "epic_word": 48,
+ "music": [
+  {
+   "t": 0,
+   "level": 0.4
+  },
+  {
+   "word": 15,
+   "level": 0.5
+  },
+  {
+   "word": 48,
+   "level": 0.7
+  },
+  {
+   "word": 66,
+   "level": 0.6
+  },
+  {
+   "word": 85,
+   "level": 0.7
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "kind": "sub"
+  },
+  {
+   "word": 26,
+   "kind": "swell"
+  },
+  {
+   "word": 48,
+   "kind": "swell"
+  },
+  {
+   "word": 85,
+   "kind": "swell"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "src": "heic1312a:3.0",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.52,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.52,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   },
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "REPRESENTAÇÃO ARTÍSTICA · ESA/HUBBLE",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 15,
+   "src": "img:hd/heic1312a",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.55,
+     "cy": 0.5,
+     "z": 1.2
+    },
+    "to": {
+     "cx": 0.6,
+     "cy": 0.5,
+     "z": 1.6
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 26,
+   "src": "heic1312a:12.0",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   },
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "HD 189733 b · REPRESENTAÇÃO ARTÍSTICA · ESA/HUBBLE",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 32,
+   "src": "img:hd/heic1312a",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.66,
+     "cy": 0.5,
+     "z": 2.4
+    },
+    "to": {
+     "cx": 0.62,
+     "cy": 0.52,
+     "z": 2.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 41,
+   "src": "heic1312a:18.0",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 48,
+   "src": "anim:glass",
+   "range": [
+    0.5,
+    1.0
+   ],
+   "trans": "dip",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 66,
+   "src": "anim:glass",
+   "range": [
+    0.0,
+    0.5
+   ],
+   "trans": "xfade",
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ANIMAÇÃO CIENTÍFICA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 85,
+   "src": "heic1209b:9.0",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.6,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.6,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   },
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "A ESTRELA DO PLANETA · ESA/HUBBLE",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 89,
+   "src": "img:hd/heic1312a_tall",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.55,
+     "cy": 0.5,
+     "z": 2.2
+    },
+    "to": {
+     "cx": 0.52,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  }
+ ],
+ "end": {
+  "hold": 3.4,
+  "trans": "flash",
+  "fade": 0.8
+ },
+ "keywords": {
+  "cyan": [
+   "AZUL,",
+   "PLANETA",
+   "ESPAÇO,",
+   "UNIVERSO,"
+  ],
+  "pink": [
+   "INFERNAL.",
+   "MORTAL.",
+   "CORTAR",
+   "TEMPESTADE",
+   "EXTREMOS."
+  ],
+  "gold": [
+   "VIDRO.",
+   "VIDRO,",
+   "63",
+   "ANOS-LUZ",
+   "HD",
+   "189733",
+   "B.",
+   "MIL",
+   "8.700",
+   "KM",
+   "SILICATOS",
+   "CELSIUS"
+  ]
+ }
+}
