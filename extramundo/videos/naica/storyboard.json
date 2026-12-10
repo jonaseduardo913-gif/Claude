@@ -1,0 +1,427 @@
+{
+ "lead": 0.1,
+ "headline": {
+  "lines": [
+   "CRISTAIS MAIORES",
+   "QUE ÁRVORES?!"
+  ],
+  "until_word": 11
+ },
+ "stamp": null,
+ "epic_word": 19,
+ "music": [
+  {
+   "t": 0,
+   "level": 0.4
+  },
+  {
+   "word": 19,
+   "level": 0.55
+  },
+  {
+   "word": 69,
+   "level": 0.65
+  },
+  {
+   "word": 97,
+   "level": 0.7
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "kind": "sub"
+  },
+  {
+   "word": 19,
+   "kind": "swell"
+  },
+  {
+   "word": 69,
+   "kind": "swell"
+  },
+  {
+   "word": 97,
+   "kind": "swell"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "src": "img:hd/a5e9652b",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.42,
+     "cy": 0.48,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.55,
+     "cy": 0.46,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 7,
+   "src": "img:hd/6e5c2349",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.42,
+     "cy": 0.44,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.42,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 12,
+   "src": "img:hd/bce67f84",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.68,
+     "cy": 0.44,
+     "z": 1.12
+    },
+    "to": {
+     "cx": 0.7,
+     "cy": 0.42,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   },
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "CAVERNA DOS CRISTAIS · NAICA, MÉXICO",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 19,
+   "src": "img:hd/14b6e93d",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.42,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.42,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   },
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "CRISTAIS DE ATÉ ~12 METROS",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 28,
+   "src": "img:hd/518cd703",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.44,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.42,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 37,
+   "src": "img:hd/de38f8b0",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.38,
+     "cy": 0.48,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   },
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "GIPSITA (SELENITA) DE NAICA · PEÇA DE MUSEU",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 42,
+   "src": "img:hd/dcb71f6f",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.52,
+     "cy": 0.45,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 48,
+   "src": "img:hd/b711a0f7",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.55,
+     "cy": 0.45,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 54,
+   "src": "img:hd/f44cb072",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 57,
+   "src": "img:hd/9ca63d32",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.42,
+     "z": 1.4
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.42,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 62,
+   "src": "img:hd/46f2e98d",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.55,
+     "cy": 0.42,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.6,
+     "cy": 0.4,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 69,
+   "src": "img:hd/7ff8ad1a",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.44,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.55,
+     "cy": 0.44,
+     "z": 1.35
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 74,
+   "src": "img:hd/136fc8ec",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.6,
+     "cy": 0.3,
+     "z": 1.25
+    },
+    "to": {
+     "cx": 0.55,
+     "cy": 0.35,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   },
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "ATÉ ~58 °C E QUASE 100% DE UMIDADE",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 85,
+   "src": "img:hd/541cfd68",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.42,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.4,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   },
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "TRAJES COM GELO PARA SOBREVIVER",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 94,
+   "src": "img:hd/df039eb7",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.42,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.4,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 97,
+   "src": "img:hd/48c829b7",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.62,
+     "cy": 0.42,
+     "z": 1.2
+    },
+    "to": {
+     "cx": 0.66,
+     "cy": 0.4,
+     "z": 1.4
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 104,
+   "src": "img:hd/a5e9652b",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.55,
+     "cy": 0.45,
+     "z": 1.35
+    },
+    "to": {
+     "cx": 0.48,
+     "cy": 0.48,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  }
+ ],
+ "end": {
+  "hold": 3.4,
+  "trans": "flash",
+  "fade": 0.8
+ },
+ "keywords": {
+  "cyan": [
+   "CRISTAIS",
+   "CAVERNA",
+   "ÁGUA",
+   "MINERAIS,",
+   "GIPSITA"
+  ],
+  "pink": [
+   "QUENTE",
+   "ÚMIDO",
+   "ASSUSTADOR.",
+   "PROTEÇÃO"
+  ],
+  "gold": [
+   "MÉXICO.",
+   "NAICA,",
+   "METROS",
+   "MILHARES",
+   "ANOS",
+   "ÁRVORES.",
+   "FICÇÃO",
+   "CIENTÍFICA,",
+   "MARAVILHA"
+  ]
+ }
+}
