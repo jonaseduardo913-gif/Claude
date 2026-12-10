@@ -1,0 +1,346 @@
+{
+ "lead": 0.1,
+ "headline": {
+  "lines": [
+   "FOGO AZUL",
+   "DE VERDADE?!"
+  ],
+  "until_word": 13
+ },
+ "stamp": null,
+ "epic_word": 29,
+ "music": [
+  {
+   "t": 0,
+   "level": 0.4
+  },
+  {
+   "word": 23,
+   "level": 0.55
+  },
+  {
+   "word": 55,
+   "level": 0.65
+  },
+  {
+   "word": 70,
+   "level": 0.55
+  },
+  {
+   "word": 88,
+   "level": 0.7
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "kind": "sub"
+  },
+  {
+   "word": 29,
+   "kind": "swell"
+  },
+  {
+   "word": 55,
+   "kind": "swell"
+  },
+  {
+   "word": 88,
+   "kind": "swell"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "src": "img:hd/1075b31b",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.6,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.6,
+     "z": 1.3
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 8,
+   "src": "img:hd/8cb316fe",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.35,
+     "cy": 0.4,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.33,
+     "cy": 0.35,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 14,
+   "src": "img:hd/2f8f1abe",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.6,
+     "cy": 0.55,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.55,
+     "cy": 0.6,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   },
+   "overlays": [
+    {
+     "type": "tag",
+     "text": "KAWAH IJEN · JAVA ORIENTAL, INDONÉSIA",
+     "at": 0.3,
+     "y": 0.93
+    }
+   ]
+  },
+  {
+   "at": 23,
+   "src": "img:hd/4471f8bb",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.6,
+     "z": 1.1
+    },
+    "to": {
+     "cx": 0.47,
+     "cy": 0.62,
+     "z": 1.45
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 33,
+   "src": "img:hd/1354dc46",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.62,
+     "cy": 0.4,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.66,
+     "cy": 0.35,
+     "z": 1.35
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 41,
+   "src": "img:hd/66dd9d20",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.3,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.25,
+     "cy": 0.45,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 47,
+   "src": "img:hd/0f5df332",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.35,
+     "cy": 0.5,
+     "z": 1.1
+    },
+    "to": {
+     "cx": 0.3,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 55,
+   "src": "img:hd/6608c728",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.48,
+     "cy": 0.45,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 62,
+   "src": "img:hd/92c38bc2",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.4,
+     "z": 1.2
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 70,
+   "src": "img:hd/46e738d4",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.35,
+     "cy": 0.5,
+     "z": 1.1
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.55,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 80,
+   "src": "img:hd/288c3aff",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.6,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.42,
+     "cy": 0.6,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 85,
+   "src": "img:hd/7c84083c",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.75,
+     "cy": 0.6,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.7,
+     "cy": 0.65,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 88,
+   "src": "img:hd/29557c26",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.1
+    },
+    "to": {
+     "cx": 0.55,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 93,
+   "src": "img:hd/56053ecf",
+   "trans": "xfade",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.55,
+     "z": 1.35
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.55,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  }
+ ],
+ "end": {
+  "hold": 3.4,
+  "trans": "flash",
+  "fade": 0.8
+ },
+ "keywords": {
+  "cyan": [
+   "AZUIS.",
+   "AZUL",
+   "AZUL-TURQUESA",
+   "LAGO",
+   "OXIGÊNIO"
+  ],
+  "pink": [
+   "FOGO",
+   "CHAMAS",
+   "COMBUSTÃO.",
+   "ÁCIDAS.",
+   "LAVA"
+  ],
+  "gold": [
+   "ENXOFRE",
+   "PLANETA.",
+   "PLANETA,",
+   "TERRA.",
+   "INDONÉSIA,",
+   "KAWAH",
+   "IJEN,",
+   "IRREAL.",
+   "NOITE,"
+  ]
+ }
+}
