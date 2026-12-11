@@ -24,7 +24,7 @@ export function makeOcean(ctx, { size = 2400, segs = 90, color = 0x2a8fd8 } = {}
       }
       geo.attributes.position.needsUpdate = true; geo.computeVertexNormals();
     },
-    seeThrough(k) { mat.transparent = k < 1; mat.opacity = k; mat.depthWrite = k >= 1; under.visible = k >= 1; },
+    seeThrough(k) { if (mat.transparent !== (k < 1)) mat.needsUpdate = true; mat.transparent = k < 1; mat.opacity = k; mat.depthWrite = k >= 1; under.visible = k >= 1; },
     reset() { o.seeThrough(1); mesh.visible = true; under.visible = true; },
   };
   return o;

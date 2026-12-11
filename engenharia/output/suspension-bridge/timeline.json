@@ -1,0 +1,100 @@
+{
+ "episode": "suspension-bridge",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "total_seconds": 57.933,
+ "scenes": [
+  {
+   "id": "S01",
+   "start": 0.0,
+   "duration": 4.733333333333333,
+   "tail": 0.45,
+   "clip_seconds": 5.183,
+   "frame_offset": 0,
+   "transition": "fade"
+  },
+  {
+   "id": "S02",
+   "start": 4.733,
+   "duration": 5.166666666666667,
+   "tail": 0.45,
+   "clip_seconds": 5.617,
+   "frame_offset": 156,
+   "transition": "fade"
+  },
+  {
+   "id": "S03",
+   "start": 9.9,
+   "duration": 4.5,
+   "tail": 0.45,
+   "clip_seconds": 4.95,
+   "frame_offset": 324,
+   "transition": "fade"
+  },
+  {
+   "id": "S04",
+   "start": 14.4,
+   "duration": 5.7,
+   "tail": 0.45,
+   "clip_seconds": 6.15,
+   "frame_offset": 472,
+   "transition": "fade"
+  },
+  {
+   "id": "S05",
+   "start": 20.1,
+   "duration": 5.8,
+   "tail": 0.45,
+   "clip_seconds": 6.25,
+   "frame_offset": 656,
+   "transition": "fade"
+  },
+  {
+   "id": "S06",
+   "start": 25.9,
+   "duration": 5.3,
+   "tail": 0.45,
+   "clip_seconds": 5.75,
+   "frame_offset": 844,
+   "transition": "fade"
+  },
+  {
+   "id": "S07",
+   "start": 31.2,
+   "duration": 6.966666666666667,
+   "tail": 0.45,
+   "clip_seconds": 7.417,
+   "frame_offset": 1016,
+   "transition": "fade"
+  },
+  {
+   "id": "S08",
+   "start": 38.167,
+   "duration": 5.2,
+   "tail": 0.45,
+   "clip_seconds": 5.65,
+   "frame_offset": 1238,
+   "transition": "fade"
+  },
+  {
+   "id": "S09",
+   "start": 43.367,
+   "duration": 5.3,
+   "tail": 0.45,
+   "clip_seconds": 5.75,
+   "frame_offset": 1408,
+   "transition": "fade"
+  },
+  {
+   "id": "S10",
+   "start": 48.667,
+   "duration": 9.266666666666667,
+   "tail": 0,
+   "clip_seconds": 9.267,
+   "frame_offset": 1580,
+   "transition": "none"
+  }
+ ],
+ "warnings": []
+}

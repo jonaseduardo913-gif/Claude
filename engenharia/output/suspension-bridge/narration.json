@@ -1,0 +1,857 @@
+{
+ "S01": {
+  "file": "output/suspension-bridge/narration/S01.wav",
+  "seconds": 4.142,
+  "words": [
+   {
+    "w": "This",
+    "start": 0.0,
+    "end": 0.155
+   },
+   {
+    "w": "road",
+    "start": 0.155,
+    "end": 0.413
+   },
+   {
+    "w": "hangs",
+    "start": 0.413,
+    "end": 0.671
+   },
+   {
+    "w": "over",
+    "start": 0.671,
+    "end": 0.98
+   },
+   {
+    "w": "open",
+    "start": 0.98,
+    "end": 1.29
+   },
+   {
+    "w": "water",
+    "start": 1.29,
+    "end": 1.651
+   },
+   {
+    "w": "on",
+    "start": 1.651,
+    "end": 1.806
+   },
+   {
+    "w": "just",
+    "start": 1.806,
+    "end": 2.116
+   },
+   {
+    "w": "two",
+    "start": 2.116,
+    "end": 2.322
+   },
+   {
+    "w": "cables.",
+    "start": 2.322,
+    "end": 2.786
+   },
+   {
+    "w": "So",
+    "start": 2.946,
+    "end": 3.154
+   },
+   {
+    "w": "why",
+    "start": 3.154,
+    "end": 3.362
+   },
+   {
+    "w": "doesn't",
+    "start": 3.362,
+    "end": 3.726
+   },
+   {
+    "w": "it",
+    "start": 3.726,
+    "end": 3.83
+   },
+   {
+    "w": "fall?",
+    "start": 3.83,
+    "end": 4.142
+   }
+  ]
+ },
+ "S02": {
+  "file": "output/suspension-bridge/narration/S02.wav",
+  "seconds": 4.551,
+  "words": [
+   {
+    "w": "Every",
+    "start": 0.0,
+    "end": 0.269
+   },
+   {
+    "w": "suspension",
+    "start": 0.269,
+    "end": 0.808
+   },
+   {
+    "w": "bridge",
+    "start": 0.808,
+    "end": 1.131
+   },
+   {
+    "w": "has",
+    "start": 1.131,
+    "end": 1.293
+   },
+   {
+    "w": "three",
+    "start": 1.293,
+    "end": 1.562
+   },
+   {
+    "w": "key",
+    "start": 1.562,
+    "end": 1.777
+   },
+   {
+    "w": "parts:",
+    "start": 1.777,
+    "end": 2.343
+   },
+   {
+    "w": "towers,",
+    "start": 2.343,
+    "end": 2.855
+   },
+   {
+    "w": "main",
+    "start": 2.855,
+    "end": 3.124
+   },
+   {
+    "w": "cables,",
+    "start": 3.124,
+    "end": 3.743
+   },
+   {
+    "w": "and",
+    "start": 3.743,
+    "end": 3.905
+   },
+   {
+    "w": "anchorages.",
+    "start": 3.905,
+    "end": 4.551
+   }
+  ]
+ },
+ "S03": {
+  "file": "output/suspension-bridge/narration/S03.wav",
+  "seconds": 3.84,
+  "words": [
+   {
+    "w": "The",
+    "start": 0.0,
+    "end": 0.166
+   },
+   {
+    "w": "deck",
+    "start": 0.166,
+    "end": 0.388
+   },
+   {
+    "w": "doesn't",
+    "start": 0.388,
+    "end": 0.721
+   },
+   {
+    "w": "rest",
+    "start": 0.721,
+    "end": 0.943
+   },
+   {
+    "w": "on",
+    "start": 0.943,
+    "end": 1.054
+   },
+   {
+    "w": "the",
+    "start": 1.054,
+    "end": 1.22
+   },
+   {
+    "w": "water.",
+    "start": 1.22,
+    "end": 1.498
+   },
+   {
+    "w": "It",
+    "start": 1.658,
+    "end": 1.767
+   },
+   {
+    "w": "hangs",
+    "start": 1.767,
+    "end": 2.04
+   },
+   {
+    "w": "from",
+    "start": 2.04,
+    "end": 2.258
+   },
+   {
+    "w": "steel",
+    "start": 2.258,
+    "end": 2.585
+   },
+   {
+    "w": "ropes",
+    "start": 2.585,
+    "end": 2.913
+   },
+   {
+    "w": "called",
+    "start": 2.913,
+    "end": 3.24
+   },
+   {
+    "w": "suspenders.",
+    "start": 3.24,
+    "end": 3.84
+   }
+  ]
+ },
+ "S04": {
+  "file": "output/suspension-bridge/narration/S04.wav",
+  "seconds": 5.094,
+  "words": [
+   {
+    "w": "Each",
+    "start": 0.0,
+    "end": 0.233
+   },
+   {
+    "w": "car",
+    "start": 0.233,
+    "end": 0.407
+   },
+   {
+    "w": "pulls",
+    "start": 0.407,
+    "end": 0.698
+   },
+   {
+    "w": "down",
+    "start": 0.698,
+    "end": 0.931
+   },
+   {
+    "w": "on",
+    "start": 0.931,
+    "end": 1.047
+   },
+   {
+    "w": "the",
+    "start": 1.047,
+    "end": 1.222
+   },
+   {
+    "w": "suspenders,",
+    "start": 1.222,
+    "end": 1.936
+   },
+   {
+    "w": "which",
+    "start": 1.936,
+    "end": 2.227
+   },
+   {
+    "w": "pull",
+    "start": 2.227,
+    "end": 2.459
+   },
+   {
+    "w": "on",
+    "start": 2.459,
+    "end": 2.576
+   },
+   {
+    "w": "the",
+    "start": 2.576,
+    "end": 2.75
+   },
+   {
+    "w": "main",
+    "start": 2.75,
+    "end": 2.983
+   },
+   {
+    "w": "cables.",
+    "start": 2.983,
+    "end": 3.332
+   },
+   {
+    "w": "The",
+    "start": 3.492,
+    "end": 3.592
+   },
+   {
+    "w": "cables",
+    "start": 3.592,
+    "end": 3.993
+   },
+   {
+    "w": "carry",
+    "start": 3.993,
+    "end": 4.293
+   },
+   {
+    "w": "it",
+    "start": 4.293,
+    "end": 4.393
+   },
+   {
+    "w": "all",
+    "start": 4.393,
+    "end": 4.594
+   },
+   {
+    "w": "in",
+    "start": 4.594,
+    "end": 4.694
+   },
+   {
+    "w": "tension.",
+    "start": 4.694,
+    "end": 5.094
+   }
+  ]
+ },
+ "S05": {
+  "file": "output/suspension-bridge/narration/S05.wav",
+  "seconds": 5.201,
+  "words": [
+   {
+    "w": "The",
+    "start": 0.0,
+    "end": 0.176
+   },
+   {
+    "w": "cables",
+    "start": 0.176,
+    "end": 0.529
+   },
+   {
+    "w": "push",
+    "start": 0.529,
+    "end": 0.764
+   },
+   {
+    "w": "down",
+    "start": 0.764,
+    "end": 0.999
+   },
+   {
+    "w": "on",
+    "start": 0.999,
+    "end": 1.116
+   },
+   {
+    "w": "the",
+    "start": 1.116,
+    "end": 1.292
+   },
+   {
+    "w": "towers,",
+    "start": 1.292,
+    "end": 1.778
+   },
+   {
+    "w": "which",
+    "start": 1.778,
+    "end": 2.072
+   },
+   {
+    "w": "work",
+    "start": 2.072,
+    "end": 2.307
+   },
+   {
+    "w": "in",
+    "start": 2.307,
+    "end": 2.424
+   },
+   {
+    "w": "compression,",
+    "start": 2.424,
+    "end": 3.204
+   },
+   {
+    "w": "carrying",
+    "start": 3.204,
+    "end": 3.674
+   },
+   {
+    "w": "about",
+    "start": 3.674,
+    "end": 3.968
+   },
+   {
+    "w": "sixty",
+    "start": 3.968,
+    "end": 4.261
+   },
+   {
+    "w": "thousand",
+    "start": 4.261,
+    "end": 4.731
+   },
+   {
+    "w": "tons",
+    "start": 4.731,
+    "end": 4.966
+   },
+   {
+    "w": "each.",
+    "start": 4.966,
+    "end": 5.201
+   }
+  ]
+ },
+ "S06": {
+  "file": "output/suspension-bridge/narration/S06.wav",
+  "seconds": 4.714,
+  "words": [
+   {
+    "w": "At",
+    "start": 0.0,
+    "end": 0.104
+   },
+   {
+    "w": "each",
+    "start": 0.104,
+    "end": 0.363
+   },
+   {
+    "w": "end,",
+    "start": 0.363,
+    "end": 0.751
+   },
+   {
+    "w": "the",
+    "start": 0.751,
+    "end": 0.855
+   },
+   {
+    "w": "cables",
+    "start": 0.855,
+    "end": 1.269
+   },
+   {
+    "w": "fan",
+    "start": 1.269,
+    "end": 1.476
+   },
+   {
+    "w": "out",
+    "start": 1.476,
+    "end": 1.683
+   },
+   {
+    "w": "into",
+    "start": 1.683,
+    "end": 1.942
+   },
+   {
+    "w": "strands,",
+    "start": 1.942,
+    "end": 2.538
+   },
+   {
+    "w": "locked",
+    "start": 2.538,
+    "end": 2.849
+   },
+   {
+    "w": "inside",
+    "start": 2.849,
+    "end": 3.211
+   },
+   {
+    "w": "huge",
+    "start": 3.211,
+    "end": 3.574
+   },
+   {
+    "w": "concrete",
+    "start": 3.574,
+    "end": 4.092
+   },
+   {
+    "w": "anchorages.",
+    "start": 4.092,
+    "end": 4.714
+   }
+  ]
+ },
+ "S07": {
+  "file": "output/suspension-bridge/narration/S07.wav",
+  "seconds": 6.383,
+  "words": [
+   {
+    "w": "And",
+    "start": 0.0,
+    "end": 0.153
+   },
+   {
+    "w": "each",
+    "start": 0.153,
+    "end": 0.408
+   },
+   {
+    "w": "cable",
+    "start": 0.408,
+    "end": 0.764
+   },
+   {
+    "w": "isn't",
+    "start": 0.764,
+    "end": 1.07
+   },
+   {
+    "w": "one",
+    "start": 1.07,
+    "end": 1.274
+   },
+   {
+    "w": "rope.",
+    "start": 1.274,
+    "end": 1.58
+   },
+   {
+    "w": "On",
+    "start": 1.74,
+    "end": 1.861
+   },
+   {
+    "w": "the",
+    "start": 1.861,
+    "end": 2.044
+   },
+   {
+    "w": "Golden",
+    "start": 2.044,
+    "end": 2.409
+   },
+   {
+    "w": "Gate",
+    "start": 2.409,
+    "end": 2.653
+   },
+   {
+    "w": "Bridge,",
+    "start": 2.653,
+    "end": 3.156
+   },
+   {
+    "w": "it's",
+    "start": 3.156,
+    "end": 3.339
+   },
+   {
+    "w": "twenty-seven",
+    "start": 3.339,
+    "end": 4.009
+   },
+   {
+    "w": "thousand",
+    "start": 4.009,
+    "end": 4.496
+   },
+   {
+    "w": "five",
+    "start": 4.496,
+    "end": 4.74
+   },
+   {
+    "w": "hundred",
+    "start": 4.74,
+    "end": 5.166
+   },
+   {
+    "w": "seventy-two",
+    "start": 5.166,
+    "end": 5.775
+   },
+   {
+    "w": "steel",
+    "start": 5.775,
+    "end": 6.079
+   },
+   {
+    "w": "wires.",
+    "start": 6.079,
+    "end": 6.383
+   }
+  ]
+ },
+ "S08": {
+  "file": "output/suspension-bridge/narration/S08.wav",
+  "seconds": 4.586,
+  "words": [
+   {
+    "w": "They",
+    "start": 0.0,
+    "end": 0.25
+   },
+   {
+    "w": "were",
+    "start": 0.25,
+    "end": 0.501
+   },
+   {
+    "w": "spun",
+    "start": 0.501,
+    "end": 0.751
+   },
+   {
+    "w": "in",
+    "start": 0.751,
+    "end": 0.876
+   },
+   {
+    "w": "place,",
+    "start": 0.876,
+    "end": 1.331
+   },
+   {
+    "w": "a",
+    "start": 1.331,
+    "end": 1.417
+   },
+   {
+    "w": "few",
+    "start": 1.417,
+    "end": 1.605
+   },
+   {
+    "w": "wires",
+    "start": 1.605,
+    "end": 1.917
+   },
+   {
+    "w": "at",
+    "start": 1.917,
+    "end": 2.043
+   },
+   {
+    "w": "a",
+    "start": 2.043,
+    "end": 2.128
+   },
+   {
+    "w": "time,",
+    "start": 2.128,
+    "end": 2.521
+   },
+   {
+    "w": "pulled",
+    "start": 2.521,
+    "end": 2.896
+   },
+   {
+    "w": "back",
+    "start": 2.896,
+    "end": 3.146
+   },
+   {
+    "w": "and",
+    "start": 3.146,
+    "end": 3.334
+   },
+   {
+    "w": "forth",
+    "start": 3.334,
+    "end": 3.647
+   },
+   {
+    "w": "across",
+    "start": 3.647,
+    "end": 4.023
+   },
+   {
+    "w": "the",
+    "start": 4.023,
+    "end": 4.21
+   },
+   {
+    "w": "towers.",
+    "start": 4.21,
+    "end": 4.586
+   }
+  ]
+ },
+ "S09": {
+  "file": "output/suspension-bridge/narration/S09.wav",
+  "seconds": 4.714,
+  "words": [
+   {
+    "w": "But",
+    "start": 0.0,
+    "end": 0.211
+   },
+   {
+    "w": "in",
+    "start": 0.211,
+    "end": 0.316
+   },
+   {
+    "w": "nineteen",
+    "start": 0.316,
+    "end": 0.79
+   },
+   {
+    "w": "forty,",
+    "start": 0.79,
+    "end": 1.343
+   },
+   {
+    "w": "wind",
+    "start": 1.343,
+    "end": 1.606
+   },
+   {
+    "w": "twisted",
+    "start": 1.606,
+    "end": 2.028
+   },
+   {
+    "w": "the",
+    "start": 2.028,
+    "end": 2.133
+   },
+   {
+    "w": "slender",
+    "start": 2.133,
+    "end": 2.502
+   },
+   {
+    "w": "Tacoma",
+    "start": 2.502,
+    "end": 2.923
+   },
+   {
+    "w": "Narrows",
+    "start": 2.923,
+    "end": 3.292
+   },
+   {
+    "w": "Bridge",
+    "start": 3.292,
+    "end": 3.608
+   },
+   {
+    "w": "until",
+    "start": 3.608,
+    "end": 3.924
+   },
+   {
+    "w": "it",
+    "start": 3.924,
+    "end": 4.029
+   },
+   {
+    "w": "tore",
+    "start": 4.029,
+    "end": 4.292
+   },
+   {
+    "w": "apart.",
+    "start": 4.292,
+    "end": 4.714
+   }
+  ]
+ },
+ "S10": {
+  "file": "output/suspension-bridge/narration/S10.wav",
+  "seconds": 5.872,
+  "words": [
+   {
+    "w": "Today,",
+    "start": 0.0,
+    "end": 0.553
+   },
+   {
+    "w": "stiff",
+    "start": 0.553,
+    "end": 0.843
+   },
+   {
+    "w": "decks",
+    "start": 0.843,
+    "end": 1.134
+   },
+   {
+    "w": "and",
+    "start": 1.134,
+    "end": 1.309
+   },
+   {
+    "w": "wind",
+    "start": 1.309,
+    "end": 1.599
+   },
+   {
+    "w": "tests",
+    "start": 1.599,
+    "end": 1.948
+   },
+   {
+    "w": "keep",
+    "start": 1.948,
+    "end": 2.239
+   },
+   {
+    "w": "bridges",
+    "start": 2.239,
+    "end": 2.704
+   },
+   {
+    "w": "steady.",
+    "start": 2.704,
+    "end": 3.111
+   },
+   {
+    "w": "Tension",
+    "start": 3.271,
+    "end": 3.71
+   },
+   {
+    "w": "and",
+    "start": 3.71,
+    "end": 3.898
+   },
+   {
+    "w": "compression,",
+    "start": 3.898,
+    "end": 4.744
+   },
+   {
+    "w": "in",
+    "start": 4.744,
+    "end": 4.869
+   },
+   {
+    "w": "perfect",
+    "start": 4.869,
+    "end": 5.371
+   },
+   {
+    "w": "balance.",
+    "start": 5.371,
+    "end": 5.872
+   }
+  ]
+ }
+}
