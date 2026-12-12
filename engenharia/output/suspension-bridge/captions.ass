@@ -1,0 +1,106 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter ExtraBold,96,&H00FFFFFF,&H00FFFFFF,&H00202020,&H96000000,0,0,0,0,100,100,0,0,1,4,5,2,80,80,640,1
+
+Style: Title,Inter Black,104,&H00FFFFFF,&H00FFFFFF,&H00141414,&H96000000,0,0,0,0,100,100,2,0,1,5,6,5,70,70,0,1
+Style: Brand,Inter ExtraBold,46,&H00FFFFFF,&H00FFFFFF,&H00141414,&H64000000,0,0,0,0,100,100,8,0,1,3,2,2,70,70,330,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.18,0:00:00.59,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}This road
+Dialogue: 0,0:00:00.59,0:00:01.16,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}hangs over
+Dialogue: 0,0:00:01.16,0:00:01.83,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}open water
+Dialogue: 0,0:00:01.83,0:00:02.30,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}on just
+Dialogue: 0,0:00:02.30,0:00:03.13,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}two cables
+Dialogue: 0,0:00:03.13,0:00:03.54,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}So why
+Dialogue: 0,0:00:03.54,0:00:04.01,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}doesn't it
+Dialogue: 0,0:00:04.01,0:00:04.92,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}fall?
+Dialogue: 0,0:00:04.91,0:00:05.72,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}Every suspension
+Dialogue: 0,0:00:05.72,0:00:06.21,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}bridge has
+Dialogue: 0,0:00:06.21,0:00:06.69,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}three key
+Dialogue: 0,0:00:06.69,0:00:07.26,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}parts
+Dialogue: 0,0:00:07.26,0:00:07.77,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}towers
+Dialogue: 0,0:00:07.77,0:00:08.66,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}main cables
+Dialogue: 0,0:00:08.66,0:00:10.06,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}and anchorages
+Dialogue: 0,0:00:10.08,0:00:10.47,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}The deck
+Dialogue: 0,0:00:10.47,0:00:11.02,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}doesn't rest
+Dialogue: 0,0:00:11.02,0:00:11.30,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}on the
+Dialogue: 0,0:00:11.30,0:00:11.74,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}water
+Dialogue: 0,0:00:11.74,0:00:12.12,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}It hangs
+Dialogue: 0,0:00:12.12,0:00:12.66,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}from steel
+Dialogue: 0,0:00:12.66,0:00:13.32,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}ropes called
+Dialogue: 0,0:00:13.32,0:00:14.52,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}suspenders
+Dialogue: 0,0:00:14.58,0:00:14.99,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}Each car
+Dialogue: 0,0:00:14.99,0:00:15.51,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}pulls down
+Dialogue: 0,0:00:15.51,0:00:15.80,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}on the
+Dialogue: 0,0:00:15.80,0:00:16.52,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}suspenders
+Dialogue: 0,0:00:16.52,0:00:17.04,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}which pull
+Dialogue: 0,0:00:17.04,0:00:17.33,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}on the
+Dialogue: 0,0:00:17.33,0:00:18.07,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}main cables
+Dialogue: 0,0:00:18.07,0:00:18.57,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}The cables
+Dialogue: 0,0:00:18.57,0:00:18.97,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}carry it
+Dialogue: 0,0:00:18.97,0:00:19.27,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}all in
+Dialogue: 0,0:00:19.27,0:00:20.27,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}tension
+Dialogue: 0,0:00:20.28,0:00:20.81,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}The cables
+Dialogue: 0,0:00:20.81,0:00:21.28,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}push down
+Dialogue: 0,0:00:21.28,0:00:21.57,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}on the
+Dialogue: 0,0:00:21.57,0:00:22.06,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}towers
+Dialogue: 0,0:00:22.06,0:00:22.59,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}which work
+Dialogue: 0,0:00:22.59,0:00:23.48,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}in compression
+Dialogue: 0,0:00:23.48,0:00:24.25,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}carrying about
+Dialogue: 0,0:00:24.25,0:00:25.01,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}sixty thousand
+Dialogue: 0,0:00:25.01,0:00:26.08,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}tons each
+Dialogue: 0,0:00:26.08,0:00:26.44,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}At each
+Dialogue: 0,0:00:26.44,0:00:26.83,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}end
+Dialogue: 0,0:00:26.83,0:00:27.35,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}the cables
+Dialogue: 0,0:00:27.35,0:00:27.76,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}fan out
+Dialogue: 0,0:00:27.76,0:00:28.62,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}into strands
+Dialogue: 0,0:00:28.62,0:00:29.29,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}locked inside
+Dialogue: 0,0:00:29.29,0:00:30.17,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}huge concrete
+Dialogue: 0,0:00:30.17,0:00:31.39,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}anchorages
+Dialogue: 0,0:00:31.38,0:00:31.79,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}And each
+Dialogue: 0,0:00:31.79,0:00:32.45,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}cable isn't
+Dialogue: 0,0:00:32.45,0:00:33.12,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}one rope
+Dialogue: 0,0:00:33.12,0:00:33.42,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}On the
+Dialogue: 0,0:00:33.42,0:00:34.03,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}Golden Gate
+Dialogue: 0,0:00:34.03,0:00:34.54,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}Bridge
+Dialogue: 0,0:00:34.54,0:00:35.39,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}it's twenty-seven
+Dialogue: 0,0:00:35.39,0:00:36.12,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}thousand five
+Dialogue: 0,0:00:36.12,0:00:37.16,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}hundred seventy-two
+Dialogue: 0,0:00:37.16,0:00:38.36,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}steel wires
+Dialogue: 0,0:00:38.35,0:00:38.85,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}They were
+Dialogue: 0,0:00:38.85,0:00:39.22,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}spun in
+Dialogue: 0,0:00:39.22,0:00:39.68,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}place
+Dialogue: 0,0:00:39.68,0:00:39.95,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}a few
+Dialogue: 0,0:00:39.95,0:00:40.39,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}wires at
+Dialogue: 0,0:00:40.39,0:00:40.87,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}a time
+Dialogue: 0,0:00:40.87,0:00:41.49,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}pulled back
+Dialogue: 0,0:00:41.49,0:00:41.99,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}and forth
+Dialogue: 0,0:00:41.99,0:00:42.56,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}across the
+Dialogue: 0,0:00:42.56,0:00:43.53,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}towers
+Dialogue: 0,0:00:43.55,0:00:43.86,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}But in
+Dialogue: 0,0:00:43.86,0:00:44.89,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}nineteen forty
+Dialogue: 0,0:00:44.89,0:00:45.58,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}wind twisted
+Dialogue: 0,0:00:45.58,0:00:46.05,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}the slender
+Dialogue: 0,0:00:46.05,0:00:46.84,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}Tacoma Narrows
+Dialogue: 0,0:00:46.84,0:00:47.47,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}Bridge until
+Dialogue: 0,0:00:47.47,0:00:47.84,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}it tore
+Dialogue: 0,0:00:47.84,0:00:48.86,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}apart
+Dialogue: 0,0:00:48.85,0:00:49.40,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}Today
+Dialogue: 0,0:00:49.40,0:00:49.98,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}stiff decks
+Dialogue: 0,0:00:49.98,0:00:50.45,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}and wind
+Dialogue: 0,0:00:50.45,0:00:51.09,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}tests keep
+Dialogue: 0,0:00:51.09,0:00:52.12,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}bridges steady
+Dialogue: 0,0:00:52.12,0:00:52.74,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}Tension and
+Dialogue: 0,0:00:52.74,0:00:53.59,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}compression
+Dialogue: 0,0:00:53.59,0:00:54.22,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}in perfect
+Dialogue: 0,0:00:54.22,0:00:55.32,Cap,,0,0,0,,{\fscx80\fscy80\t(0,90,\fscx104\fscy104)\t(90,160,\fscx100\fscy100)}balance
+Dialogue: 1,0:00:55.13,0:00:57.93,Title,,0,0,0,,{\fad(250,0)\fscx70\fscy70\t(0,350,\fscx100\fscy100)}ENGINEERING THAT\NHANGS IN THE AIR.
+Dialogue: 1,0:00:55.48,0:00:57.93,Brand,,0,0,0,,{\fad(300,0)}HOWSTUFF
