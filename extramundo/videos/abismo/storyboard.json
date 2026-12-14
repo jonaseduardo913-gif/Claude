@@ -1,0 +1,518 @@
+{
+ "lead": 0.1,
+ "headline": {
+  "lines": [],
+  "until_word": 0
+ },
+ "stamp": null,
+ "epic_word": 48,
+ "music": [
+  {
+   "t": 0,
+   "level": 0.45
+  },
+  {
+   "word": 19,
+   "level": 0.55
+  },
+  {
+   "word": 48,
+   "level": 0.6
+  },
+  {
+   "word": 76,
+   "level": 0.65
+  },
+  {
+   "word": 124,
+   "level": 0.55
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "kind": "underwater",
+   "dur": 64
+  },
+  {
+   "t": 0.1,
+   "kind": "sub"
+  },
+  {
+   "word": 19,
+   "kind": "swell"
+  },
+  {
+   "word": 48,
+   "kind": "swell"
+  },
+  {
+   "word": 76,
+   "kind": "swell"
+  },
+  {
+   "word": 124,
+   "kind": "swell"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "src": "anim:descent",
+   "range": [
+    0,
+    1
+   ],
+   "trans": "dip"
+  },
+  {
+   "at": 19,
+   "src": "romwide:0.0",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 30,
+   "src": "romtrench:1.0",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 40,
+   "src": "img:hd/59c06ef7",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.72,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.72,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 44,
+   "src": "img:hd/e877b03b",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 48,
+   "src": "romwide:4.5",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 56,
+   "src": "img:hd/3bfe632c",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.4,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 60,
+   "src": "img:hd/fa637d01",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 62,
+   "src": "img:hd/f4827513",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.56,
+     "cy": 0.4,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.56,
+     "cy": 0.4,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 69,
+   "src": "img:hd/b47dc917",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.37,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.37,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 76,
+   "src": "img:hd/d7f7adc8",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 81,
+   "src": "img:hd/5688e0aa",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.33,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.33,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 84,
+   "src": "img:hd/8b93fb66",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.62,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.62,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 87,
+   "src": "img:hd/a431e8c7",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 89,
+   "src": "img:hd/5439a6b5",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.52,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.52,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 92,
+   "src": "img:hd/a536c91a",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.3,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.3,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 97,
+   "src": "img:hd/bc603668",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.27,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.27,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 99,
+   "src": "img:hd/53dc1914",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 102,
+   "src": "img:hd/79b1f148",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.27,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.27,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 108,
+   "src": "img:hd/fedc1658",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 114,
+   "src": "img:hd/994dab19",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.27,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.27,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 120,
+   "src": "img:hd/17e6fa37",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.36,
+     "cy": 0.5,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.36,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 124,
+   "src": "img:hd/2a0ee886",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.4,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.4,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 134,
+   "src": "img:hd/c57534b0",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.45,
+     "z": 1.5
+    },
+    "to": {
+     "cx": 0.42,
+     "cy": 0.45,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  }
+ ],
+ "end": {
+  "hold": 2.5,
+  "trans": "black",
+  "fade": 0.0
+ },
+ "keywords": {
+  "cyan": [
+   "AZUL,",
+   "PLANETA",
+   "ESPAÇO,",
+   "UNIVERSO,"
+  ],
+  "pink": [
+   "INFERNAL.",
+   "MORTAL.",
+   "CORTAR",
+   "TEMPESTADE",
+   "EXTREMOS."
+  ],
+  "gold": [
+   "VIDRO.",
+   "VIDRO,",
+   "63",
+   "ANOS-LUZ",
+   "HD",
+   "189733",
+   "B.",
+   "MIL",
+   "8.700",
+   "KM",
+   "SILICATOS",
+   "CELSIUS"
+  ]
+ },
+ "clean": true
+}

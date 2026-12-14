@@ -112,6 +112,7 @@ if SB.get('stamp'): timeline['sfx'].append({'t': SB['stamp']['t'], 'kind': 'stam
 timeline['lead'] = LEAD
 timeline['music'] = [{'t': (wstart(m['word']) if 'word' in m else m['t']), 'level': m['level']} for m in SB.get('music', [])]
 for e in SB.get('sfx', []): timeline['sfx'].append({'t': wstart(e['word']) if 'word' in e else e['t'], 'kind': e['kind'], **({'dur': e['dur']} if 'dur' in e else {})})
+timeline['clean'] = bool(SB.get('clean'))
 timeline['end'] = {'t0': END_T0, 'trans': SB['end']['trans'], 'fade': SB['end'].get('fade', 0), **({'tagline': SB['end']['tagline']} if 'tagline' in SB['end'] else {})}
 timeline['epic'] = wstart(SB['epic_word']) if 'epic_word' in SB else None
 timeline['sfx'].append({'t': END_T0 - 0.05, 'kind': 'endhit'})
@@ -150,6 +151,7 @@ while j < len(toks):
         grp.append(toks[j + 1])
     cards.append({'words': [{'text': g['text'], 'color': g['color']} for g in grp], 's': grp[0]['s'], 'e': grp[-1]['e'], 'stop': grp[-1]['stop']})
     j += len(grp)
+if SB.get('clean'): cards = []   # clean cut: no captions
 for k, c in enumerate(cards):
     t0 = snap(max(0, c['s'] - 1 / FPS))
     nxt = snap(cards[k + 1]['s'] - 1 / FPS) if k + 1 < len(cards) else snap(c['e'] + 0.35)

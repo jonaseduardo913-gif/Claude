@@ -65,8 +65,8 @@ async function drawPlate(ctx, shot, t, opt = {}) {
   if (shot.src.type === 'anim' && shot.src.name === 'lifecycle') { const r = shot.src.range || [0, 1]; drawLifecycle(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'nemato') { const r = shot.src.range || [0, 1]; drawNemato(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'dino') { const r = shot.src.range || [0, 1]; drawDino(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t, (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0])); return null; }
-  if (shot.src.type === 'anim' && (shot.src.name === 'eyesci' || shot.src.name === 'strike' || shot.src.name === 'regen' || shot.src.name === 'frogliver' || shot.src.name === 'barreleye' || shot.src.name === 'hemo' || shot.src.name === 'glass')) { const r = shot.src.range || [0, 1]; const pp = lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), DD = (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0]);
-    shot.src.name === 'eyesci' ? drawEyeSci(ctx, pp, t) : shot.src.name === 'regen' ? drawRegen(ctx, pp, t) : shot.src.name === 'frogliver' ? drawFrogLiver(ctx, pp, t) : shot.src.name === 'barreleye' ? drawBarreleye(ctx, pp, t) : shot.src.name === 'hemo' ? drawHemo(ctx, pp, t) : shot.src.name === 'glass' ? drawGlass(ctx, pp, t) : drawStrike(ctx, pp, t, DD); return null; }
+  if (shot.src.type === 'anim' && (shot.src.name === 'eyesci' || shot.src.name === 'strike' || shot.src.name === 'regen' || shot.src.name === 'frogliver' || shot.src.name === 'barreleye' || shot.src.name === 'hemo' || shot.src.name === 'glass' || shot.src.name === 'descent')) { const r = shot.src.range || [0, 1]; const pp = lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), DD = (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0]);
+    shot.src.name === 'eyesci' ? drawEyeSci(ctx, pp, t) : shot.src.name === 'regen' ? drawRegen(ctx, pp, t) : shot.src.name === 'frogliver' ? drawFrogLiver(ctx, pp, t) : shot.src.name === 'barreleye' ? drawBarreleye(ctx, pp, t) : shot.src.name === 'hemo' ? drawHemo(ctx, pp, t) : shot.src.name === 'glass' ? drawGlass(ctx, pp, t) : shot.src.name === 'descent' ? drawDescent(ctx, pp, t) : drawStrike(ctx, pp, t, DD); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cycle') { drawCycle(ctx, prog(t, shot.t0, shot.t1), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cavitation') { drawCavitation(ctx, t - shot.t0, shot.t1 - shot.t0, shot.src.marks || {}); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'calcify') { drawCalcify(ctx, t - shot.t0, shot.t1 - shot.t0); return null; }
@@ -1340,6 +1340,31 @@ function drawGlass(ctx, p, t) {
   label(ctx, 'ATMOSFERA A MAIS DE 1.000 °C', W / 2, H * 0.14, 54, '#FF9A6A', prog(p, 0.53, 0.58));
   label(ctx, '← VENTOS DE ~8.700 KM/H', W / 2, H * 0.19, 44, '#FFD60A', prog(p, 0.75, 0.8));
 }
+
+// deep-ocean descent: from the sunlit surface into the dark (camera sinking, light fading, marine snow rising)
+function drawDescent(ctx, p, t) {
+  const depth = E.inOutSine(p);
+  const top = [lerp(40, 2, depth), lerp(120, 10, depth), lerp(170, 28, depth)], bot = [lerp(6, 0, depth), lerp(40, 3, depth), lerp(80, 10, depth)];
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgb(${top.map(Math.round)})`); g.addColorStop(1, `rgb(${bot.map(Math.round)})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // surface glow receding upward
+  const sy = lerp(H * 0.04, -H * 0.5, Math.min(1, depth * 1.6));
+  if (sy > -H * 0.45) { const sa = (1 - Math.min(1, depth * 1.6)) * (0.85 + 0.15 * Math.sin(t * 1.3));
+    const sg = ctx.createLinearGradient(0, sy - 200, 0, sy + 380); sg.addColorStop(0, `rgba(185,235,255,${0.75 * sa})`); sg.addColorStop(0.35, `rgba(120,200,240,${0.35 * sa})`); sg.addColorStop(1, 'rgba(120,200,240,0)');
+    ctx.fillStyle = sg; ctx.fillRect(0, 0, W, Math.max(0, sy + 380)); }
+  // god rays
+  const ra = Math.max(0, 1 - depth * 1.4);
+  if (ra > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.filter = 'blur(22px)';
+    for (let i = 0; i < 12; i++) { const x0 = W * (0.05 + 0.9 * hash(i * 11)) + 60 * Math.sin(t * 0.3 + i), spread = 120 + 200 * hash(i * 13), a = ra * (0.05 + 0.08 * hash(i * 17)) * (0.7 + 0.3 * Math.sin(t * 0.9 + i * 2));
+      const lg = ctx.createLinearGradient(0, sy, 0, H); lg.addColorStop(0, `rgba(170,230,255,${a})`); lg.addColorStop(1, 'rgba(170,230,255,0)'); ctx.fillStyle = lg;
+      ctx.beginPath(); ctx.moveTo(x0 - 20, sy); ctx.lineTo(x0 + 20, sy); ctx.lineTo(x0 + spread + 0.25 * (x0 - W / 2), H); ctx.lineTo(x0 - spread + 0.25 * (x0 - W / 2), H); ctx.fill(); }
+    ctx.restore(); }
+  // marine snow drifting upward (we sink), with depth-of-field sizes
+  for (let i = 0; i < 260; i++) { const d = hash(i * 19), sp = 60 + 260 * d, x = (hash(i * 23) * W + 20 * Math.sin(t * 0.4 + i)) % W, y = H - ((hash(i * 29) * (H + 200) + t * sp) % (H + 200)) + 100;
+    const r = 1 + 5 * d * d, a = (0.15 + 0.5 * d) * (0.5 + 0.5 * depth);
+    if (d > 0.85) { const gg = ctx.createRadialGradient(x, y, 0, x, y, r * 3); gg.addColorStop(0, `rgba(200,225,235,${a * 0.5})`); gg.addColorStop(1, 'rgba(200,225,235,0)'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, r * 3, 0, Math.PI * 2); ctx.fill(); }
+    else { ctx.fillStyle = `rgba(200,225,235,${a})`; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); } }
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
 function drawNemato(ctx, p, t) {
   deepSea(ctx, t);
   const cx = W / 2, top = H * 0.27, base = H * 0.79, wb = 300, wt = 170, sacY = top + 95, tentY = H * 0.865;
@@ -1669,7 +1694,7 @@ async function renderFrame(f) {
   const b = buf.getContext('2d');
   b.setTransform(1, 0, 0, 1, 0, 0); b.globalAlpha = 1; b.filter = 'none'; b.globalCompositeOperation = 'source-over';
   let shakeAmt = 0;
-  if (f === 0 && COVER) { b.drawImage(COVER, 0, 0, W, H); }   // first frame = thumbnail cover
+  if (f === 0 && COVER && !TL.clean) { b.drawImage(COVER, 0, 0, W, H); }   // first frame = thumbnail cover
   else if (t < TL.shots[0].t0) { b.fillStyle = '#000'; b.fillRect(0, 0, W, H); }
   else if (t >= TL.end.t0) {
     if (TL.end.trans === 'black') { b.fillStyle = '#000'; b.fillRect(0, 0, W, H); } else drawEnd(b, t);
