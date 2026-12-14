@@ -1787,7 +1787,7 @@ async function renderFrame(f) {
   const b = buf.getContext('2d');
   b.setTransform(1, 0, 0, 1, 0, 0); b.globalAlpha = 1; b.filter = 'none'; b.globalCompositeOperation = 'source-over';
   let shakeAmt = 0;
-  if (f === 0 && COVER && !TL.clean) { b.drawImage(COVER, 0, 0, W, H); }   // first frame = thumbnail cover
+  if (f === 0 && COVER) { b.drawImage(COVER, 0, 0, W, H); }   // first frame = thumbnail cover
   else if (t < TL.shots[0].t0) { b.fillStyle = '#000'; b.fillRect(0, 0, W, H); }
   else if (t >= TL.end.t0) {
     if (TL.end.trans === 'black') { b.fillStyle = '#000'; b.fillRect(0, 0, W, H); } else drawEnd(b, t);

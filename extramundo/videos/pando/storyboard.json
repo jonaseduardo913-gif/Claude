@@ -49,18 +49,18 @@
  "shots": [
   {
    "at": 0,
-   "src": "approach:0.0",
+   "src": "img:hd/ff2890a1",
    "trans": "dip",
    "cam": {
     "from": {
-     "cx": 0.5,
-     "cy": 0.5,
+     "cx": 0.3,
+     "cy": 0.55,
      "z": 1.0
     },
     "to": {
-     "cx": 0.5,
+     "cx": 0.42,
      "cy": 0.5,
-     "z": 1.0
+     "z": 1.18
     },
     "ease": "inOutSine"
    }
@@ -157,18 +157,18 @@
   },
   {
    "at": 84,
-   "src": "orbit:0.0",
+   "src": "img:hd/d308b61a",
    "trans": "dissolve",
    "cam": {
     "from": {
-     "cx": 0.5,
+     "cx": 0.25,
      "cy": 0.5,
-     "z": 1.0
+     "z": 1.7
     },
     "to": {
-     "cx": 0.5,
-     "cy": 0.5,
-     "z": 1.0
+     "cx": 0.6,
+     "cy": 0.47,
+     "z": 1.55
     },
     "ease": "inOutSine"
    }
@@ -319,13 +319,13 @@
   },
   {
    "at": 134,
-   "src": "sunset:0.0",
+   "src": "img:hd/55a25353w",
    "trans": "dissolve",
    "cam": {
     "from": {
      "cx": 0.5,
-     "cy": 0.5,
-     "z": 1.0
+     "cy": 0.55,
+     "z": 1.3
     },
     "to": {
      "cx": 0.5,
@@ -333,8 +333,7 @@
      "z": 1.0
     },
     "ease": "inOutSine"
-   },
-   "speed": 0.66
+   }
   }
  ],
  "end": {
@@ -346,7 +345,7 @@
   "cyan": [
    "AZUL,",
    "PLANETA",
-   "ESPAÇO,",
+   "ESPA\u00c7O,",
    "UNIVERSO,"
   ],
   "pink": [
