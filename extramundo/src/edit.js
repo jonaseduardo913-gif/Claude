@@ -65,8 +65,8 @@ async function drawPlate(ctx, shot, t, opt = {}) {
   if (shot.src.type === 'anim' && shot.src.name === 'lifecycle') { const r = shot.src.range || [0, 1]; drawLifecycle(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'nemato') { const r = shot.src.range || [0, 1]; drawNemato(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'dino') { const r = shot.src.range || [0, 1]; drawDino(ctx, lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), t, (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0])); return null; }
-  if (shot.src.type === 'anim' && (shot.src.name === 'eyesci' || shot.src.name === 'strike' || shot.src.name === 'regen' || shot.src.name === 'frogliver' || shot.src.name === 'barreleye' || shot.src.name === 'hemo' || shot.src.name === 'glass' || shot.src.name === 'descent')) { const r = shot.src.range || [0, 1]; const pp = lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), DD = (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0]);
-    shot.src.name === 'eyesci' ? drawEyeSci(ctx, pp, t) : shot.src.name === 'regen' ? drawRegen(ctx, pp, t) : shot.src.name === 'frogliver' ? drawFrogLiver(ctx, pp, t) : shot.src.name === 'barreleye' ? drawBarreleye(ctx, pp, t) : shot.src.name === 'hemo' ? drawHemo(ctx, pp, t) : shot.src.name === 'glass' ? drawGlass(ctx, pp, t) : shot.src.name === 'descent' ? drawDescent(ctx, pp, t) : drawStrike(ctx, pp, t, DD); return null; }
+  if (shot.src.type === 'anim' && (shot.src.name === 'eyesci' || shot.src.name === 'strike' || shot.src.name === 'regen' || shot.src.name === 'frogliver' || shot.src.name === 'barreleye' || shot.src.name === 'hemo' || shot.src.name === 'glass' || shot.src.name === 'descent' || shot.src.name === 'roots')) { const r = shot.src.range || [0, 1]; const pp = lerp(r[0], r[1], prog(t, shot.t0, shot.t1)), DD = (shot.t1 - shot.t0) / Math.max(0.01, r[1] - r[0]);
+    shot.src.name === 'eyesci' ? drawEyeSci(ctx, pp, t) : shot.src.name === 'regen' ? drawRegen(ctx, pp, t) : shot.src.name === 'frogliver' ? drawFrogLiver(ctx, pp, t) : shot.src.name === 'barreleye' ? drawBarreleye(ctx, pp, t) : shot.src.name === 'hemo' ? drawHemo(ctx, pp, t) : shot.src.name === 'glass' ? drawGlass(ctx, pp, t) : shot.src.name === 'descent' ? drawDescent(ctx, pp, t) : shot.src.name === 'roots' ? drawRoots(ctx, pp, t) : drawStrike(ctx, pp, t, DD); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cycle') { drawCycle(ctx, prog(t, shot.t0, shot.t1), t); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'cavitation') { drawCavitation(ctx, t - shot.t0, shot.t1 - shot.t0, shot.src.marks || {}); return null; }
   if (shot.src.type === 'anim' && shot.src.name === 'calcify') { drawCalcify(ctx, t - shot.t0, shot.t1 - shot.t0); return null; }
@@ -1365,6 +1365,99 @@ function drawDescent(ctx, p, t) {
     else { ctx.fillStyle = `rgba(200,225,235,${a})`; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); } }
   const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
 }
+
+// Pando: soil cross-section — one root system feeding every trunk; suckers sprout and grow; a pulse shows it is one organism
+let rootNet = null;
+function rootNetwork() {
+  if (rootNet) return rootNet;
+  const GY = 806, trunks = [91, 147, 212, 282, 329, 394, 467, 516, 592, 638, 708, 763, 809, 865, 945];
+  const paths = [];
+  const wig = (seed, x) => 18 * Math.sin(x * 0.011 + seed) + 9 * Math.sin(x * 0.031 + seed * 2);
+  // main laterals
+  const mains = [[960, 17, 1], [1090, 14, 2], [1040, 10, 3]];
+  for (const [y0, w, sd] of mains) { const pts = []; for (let x = -120; x <= W + 120; x += 12) pts.push([x, y0 + wig(sd, x) + (sd === 3 ? 60 * Math.sin(x * 0.004) : 0)]); paths.push({ pts, w, main: true }); }
+  // connectors from laterals up to each trunk base
+  for (const tx of trunks) { const m = paths[Math.round(hash(tx) * 2)]; const off = (hash(tx * 3) - 0.5) * 140, ix = Math.min(m.pts.length - 1, Math.max(0, Math.round((tx + off + 120) / 12)));
+    const [bx, yb] = m.pts[ix]; const pts = []; for (let k = 0; k <= 24; k++) { const u = k / 24, e = u * u * (3 - 2 * u); pts.push([lerp(bx, tx, e) + 10 * Math.sin(u * 7 + tx) * u * (1 - u) * 4, lerp(yb, GY + 2, Math.sqrt(u))]); }
+    paths.push({ pts, w: 9, conn: tx }); }
+  // secondary branches + fine rootlets
+  for (let i = 0; i < 64; i++) { const m = paths[i % 3]; const j = 4 + Math.floor(hash(i * 7) * (m.pts.length - 8)); let [x, y] = m.pts[j];
+    let a = Math.PI * (0.15 + 0.7 * hash(i * 3)) * (hash(i * 5) > 0.5 ? 1 : -1) * 0.5 + Math.PI / 2 * 0.6, len = 120 + 380 * hash(i * 11); const pts = [[x, y]];
+    for (let k = 0; k < 14; k++) { a += (hash(i * 13 + k) - 0.5) * 0.6; x += Math.cos(a) * len / 14 * (hash(i) > 0.5 ? 1 : -1); y += Math.abs(Math.sin(a)) * len / 14; pts.push([x, y]); }
+    paths.push({ pts, w: 1.5 + 5 * hash(i * 17) ** 1.5 }); }
+  // network distance from the centre trunk (for the pulse)
+  for (const p of paths) p.nd = p.pts.map(([x, y]) => Math.abs(x - 540) * 0.9 + Math.abs(y - 1000) * 0.6 + (p.conn ? 60 : 0));
+  // soil texture
+  const c = document.createElement('canvas'); c.width = W; c.height = H - GY; const g = c.getContext('2d');
+  const sg = g.createLinearGradient(0, 0, 0, c.height); sg.addColorStop(0, '#3b2a1c'); sg.addColorStop(0.08, '#4a3422'); sg.addColorStop(0.4, '#3a281a'); sg.addColorStop(1, '#1c130c'); g.fillStyle = sg; g.fillRect(0, 0, W, c.height);
+  for (let i = 0; i < 9000; i++) { const x = hash(i * 3.1) * W, y = hash(i * 5.7) * c.height, r = 0.6 + 2.2 * hash(i * 9.3) ** 3, l = 25 + 70 * hash(i * 2.2);
+    g.fillStyle = `rgba(${l + 30},${l + 15},${l},${0.25 + 0.35 * hash(i)})`; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+  g.filter = 'blur(30px)'; for (let i = 0; i < 60; i++) { const l = hash(i * 61) > 0.5; g.fillStyle = l ? 'rgba(110,80,50,0.22)' : 'rgba(10,6,3,0.3)'; g.beginPath(); g.ellipse(hash(i * 67) * W, hash(i * 71) * c.height, 80 + 160 * hash(i * 73), 30 + 50 * hash(i * 79), 0, 0, Math.PI * 2); g.fill(); } g.filter = 'none';
+  for (let i = 0; i < 38; i++) { const x = hash(i * 31) * W, y = 80 + hash(i * 37) * (c.height - 80), rx = 4 + 16 * hash(i * 41) ** 2, ry = rx * (0.5 + 0.4 * hash(i * 43));
+    const gg = g.createRadialGradient(x - rx * 0.3, y - ry * 0.3, 1, x, y, rx); gg.addColorStop(0, 'rgba(120,105,88,0.8)'); gg.addColorStop(1, 'rgba(45,36,28,0.8)'); g.fillStyle = gg; g.beginPath(); g.ellipse(x, y, rx, ry, hash(i) * 3, 0, Math.PI * 2); g.fill(); }
+  // topsoil / litter band
+  for (let i = 0; i < 1400; i++) { const x = hash(i * 7.7) * W, y = hash(i * 3.3) * 40; g.fillStyle = `rgba(${90 + 60 * hash(i)},${60 + 40 * hash(i * 2)},${20},${0.5})`; g.fillRect(x, y, 3 + 6 * hash(i * 5), 1.5); }
+  rootNet = { GY, trunks, paths, soil: c };
+  return rootNet;
+}
+function strokePath(ctx, pts, upto) {
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  const n = Math.max(1, Math.floor(upto * (pts.length - 1)));
+  for (let k = 1; k <= n; k++) { const [x0, y0] = pts[k - 1], [x1, y1] = pts[k]; ctx.quadraticCurveTo(x0, y0, (x0 + x1) / 2, (y0 + y1) / 2); }
+  ctx.stroke();
+}
+function drawRoots(ctx, p, t) {
+  const R = rootNetwork(), GY = R.GY;
+  const zoomA = p < 0.5 ? lerp(1.12, 1.0, E.inOutSine(p / 0.5)) : lerp(1.0, 1.05, E.inOutSine((p - 0.5) / 0.5));
+  ctx.fillStyle = '#0b0805'; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(W / 2, GY); ctx.scale(zoomA, zoomA); ctx.translate(-W / 2, -GY);
+  // above ground: real Pando photo (trunks), gentle sway via slow drift
+  if (ROOTBG) ctx.drawImage(ROOTBG, 0, 0, W, GY + 2); else { ctx.fillStyle = '#d9a520'; ctx.fillRect(0, 0, W, GY); }
+  ctx.drawImage(R.soil, 0, GY);
+  // ground edge shadow
+  const eg = ctx.createLinearGradient(0, GY - 6, 0, GY + 40); eg.addColorStop(0, 'rgba(0,0,0,0)'); eg.addColorStop(0.3, 'rgba(0,0,0,0.55)'); eg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = eg; ctx.fillRect(0, GY - 6, W, 46);
+  // roots (bark: light tan core, dark edge)
+  const grow = p < 0.5 ? E.outCubic(prog(p, 0.0, 0.22)) : 1;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const pass of [0, 1]) for (const P of R.paths) {
+    const up = P.main ? grow : P.conn ? prog(grow, 0.4, 1) : prog(grow, 0.3, 1); if (up <= 0) continue;
+    ctx.strokeStyle = pass ? '#b89a72' : '#2a1b10'; ctx.lineWidth = pass ? P.w * 0.62 : P.w + 3; strokePath(ctx, P.pts, up);
+  }
+  // highlight along root tops
+  ctx.strokeStyle = 'rgba(235,215,180,0.35)'; for (const P of R.paths) { if (!P.main) continue; ctx.lineWidth = 2; ctx.save(); ctx.translate(0, -P.w * 0.25); strokePath(ctx, P.pts, grow); ctx.restore(); }
+  // suckers: new shoots from the lateral root up through the soil, then saplings above ground
+  const sprouts = [[175, 0.22], [430, 0.28], [870, 0.34]];
+  for (const [sx, s0] of sprouts) {
+    const m = R.paths[0], yb = m.pts[Math.round((sx + 120) / 12)][1];
+    const q1 = E.inOutSine(prog(p, s0, s0 + 0.12)), q2 = E.outCubic(prog(p, s0 + 0.12, s0 + 0.32));
+    if (q1 <= 0) continue;
+    const yt = lerp(yb, GY, q1);
+    ctx.strokeStyle = '#2a1b10'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(sx, yb); ctx.quadraticCurveTo(sx + 10, (yb + yt) / 2, sx, yt); ctx.stroke();
+    ctx.strokeStyle = '#d8d2b0'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(sx, yb); ctx.quadraticCurveTo(sx + 10, (yb + yt) / 2, sx, yt); ctx.stroke();
+    ctx.fillStyle = '#9fc25a'; ctx.beginPath(); ctx.ellipse(sx, yt - 4, 6, 9, 0, 0, Math.PI * 2); ctx.fill();
+    if (q2 > 0) { const h = 30 + 250 * q2, w = 2.5 + 6 * q2;   // sapling: pale bark, small leaves
+      const bg = ctx.createLinearGradient(sx - w, 0, sx + w, 0); bg.addColorStop(0, '#bdb8a6'); bg.addColorStop(0.4, '#eeeade'); bg.addColorStop(1, '#a9a493');
+      ctx.fillStyle = bg; ctx.beginPath(); ctx.moveTo(sx - w, GY); ctx.lineTo(sx - w * 0.35, GY - h); ctx.lineTo(sx + w * 0.35, GY - h); ctx.lineTo(sx + w, GY); ctx.fill();
+      for (let k = 0; k < 6; k++) { const yy = GY - h * (0.3 + 0.12 * k) + 6; ctx.fillStyle = '#2a2520'; ctx.fillRect(sx - w * 0.6, yy, w * 1.1 * (1 - k * 0.1), 2); }
+      const nl = Math.round(60 * q2); for (let k = 0; k < nl; k++) { const a = hash(sx + k) * 6.28, r = (6 + 34 * hash(sx * 2 + k)) * q2, lx = sx + Math.cos(a) * r * 1.2, ly = GY - h + 18 + Math.sin(a) * r * 1.3 + 4 * Math.sin(t * 2 + k);
+        ctx.fillStyle = `hsl(${40 + 16 * hash(k + sx)},${70 + 20 * hash(k)}%,${32 + 25 * hash(k * 3)}%)`; ctx.beginPath(); ctx.ellipse(lx, ly, 4 * q2 + 1.5, 3 * q2 + 1, a, 0, Math.PI * 2); ctx.fill(); } }
+  }
+  // the pulse: one organism — warm light flows through the whole root system and up every trunk
+  if (p >= 0.5) { const q = (p - 0.5) / 0.5, front = lerp(0, 1300, E.inOutSine(prog(q, 0.05, 0.75)));
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (const pass of [0, 1]) for (const P of R.paths) { ctx.filter = pass ? 'none' : 'blur(9px)'; ctx.lineWidth = pass ? P.w * 0.45 + 0.8 : P.w * 1.4 + 5;
+      for (let k = 1; k < P.pts.length; k++) { const nd = P.nd[k]; if (nd > front) continue; const near = Math.exp(-(((front - nd) / 150) ** 2)), a = (pass ? 0.12 : 0.05) + (pass ? 0.4 : 0.22) * near;
+        ctx.strokeStyle = `rgba(255,${Math.round(190 + 50 * near)},${Math.round(90 + 80 * near)},${a})`; ctx.beginPath(); ctx.moveTo(...P.pts[k - 1]); ctx.lineTo(...P.pts[k]); ctx.stroke(); } }
+    ctx.filter = 'blur(10px)';
+    for (const tx of R.trunks) { const nd = Math.abs(tx - 540) * 0.9 + 0.6 * Math.abs(GY - 1000) + 120; const up = clamp((front - nd) / 500); if (up <= 0) continue;
+      const lg = ctx.createLinearGradient(0, GY, 0, GY - GY * up); lg.addColorStop(0, 'rgba(255,215,130,0.28)'); lg.addColorStop(1, 'rgba(255,215,130,0)'); ctx.fillStyle = lg; ctx.fillRect(tx - 14, GY - GY * up, 28, GY * up); }
+    ctx.restore();
+    const wash = prog(q, 0.75, 1) * 0.08; if (wash > 0) { ctx.fillStyle = `rgba(255,200,110,${wash})`; ctx.fillRect(0, 0, W, H); } }
+  ctx.restore();
+  // dust motes in light above ground
+  for (let i = 0; i < 40; i++) { const x = (hash(i * 3) * W + t * 12 * (0.5 + hash(i))) % W, y = hash(i * 7) * GY * 0.9 + 10 * Math.sin(t + i); ctx.fillStyle = `rgba(255,240,200,${0.25 * hash(i * 5)})`; ctx.beginPath(); ctx.arc(x, y, 1.5 + 2 * hash(i * 9), 0, Math.PI * 2); ctx.fill(); }
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.5)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
 function drawNemato(ctx, p, t) {
   deepSea(ctx, t);
   const cx = W / 2, top = H * 0.27, base = H * 0.79, wb = 300, wt = 170, sacY = top + 95, tentY = H * 0.865;
@@ -1614,7 +1707,7 @@ async function drawCompare(ctx, shot, t) {
 }
 
 // ---------------- end card ----------------
-let MARK = null, COVER = null;
+let MARK = null, COVER = null, ROOTBG = null;
 const GOLD = { hi: '#FFF1B8', mid: '#FFC21A', deep: '#C77700', glow: 'rgba(255,190,40,' };
 function eclipse(ctx, cx, cy, r, on, t) {
   // dark planet with a lit golden rim and a flare breaking over the top
@@ -1752,6 +1845,7 @@ window.__ready = (async () => {
   await Promise.all([document.fonts.load('900 100px "Montserrat"'), document.fonts.load('italic 900 100px "Montserrat"'), document.fonts.load('800 100px "Montserrat"')]);
   TL = await (await fetch('build/timeline.json')).json(); FPS = TL.fps;
   if (TL.width) { W = TL.width; H = TL.height; LAND = W > H; for (const c of [out, buf, prevBuf, tmp]) { c.width = W; c.height = H; } }
+  try { ROOTBG = await loadImg('input/media/hd/rootbg.jpg'); } catch (err) { ROOTBG = null; }
   try { COVER = await loadImg(LAND ? 'output/capa-1280x720.jpg' : 'output/capa-shorts-1080x1920.jpg'); } catch (err) { COVER = null; }
   window.FRAMES = Math.round(TL.duration * FPS);
   window.renderFrame = async (f, q = 0.93) => { await renderFrame(f); return out.toDataURL('image/jpeg', q); };

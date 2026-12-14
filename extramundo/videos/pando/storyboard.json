@@ -1,0 +1,375 @@
+{
+ "lead": 0.1,
+ "headline": {
+  "lines": [],
+  "until_word": 0
+ },
+ "stamp": null,
+ "epic_word": 48,
+ "music": [
+  {
+   "t": 0,
+   "level": 0.45
+  },
+  {
+   "word": 46,
+   "level": 0.55
+  },
+  {
+   "word": 71,
+   "level": 0.65
+  },
+  {
+   "word": 84,
+   "level": 0.6
+  },
+  {
+   "word": 134,
+   "level": 0.7
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.1,
+   "kind": "swell"
+  },
+  {
+   "word": 46,
+   "kind": "swell"
+  },
+  {
+   "word": 71,
+   "kind": "swell"
+  },
+  {
+   "word": 134,
+   "kind": "swell"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "src": "approach:0.0",
+   "trans": "dip",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 15,
+   "src": "img:hd/0031c9e0",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.3,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.45,
+     "z": 1.08
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 22,
+   "src": "img:hd/cef09ca2",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.62,
+     "z": 1.25
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.4,
+     "z": 1.25
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 34,
+   "src": "img:hd/de335b4c",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.15,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.85,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 43,
+   "src": "img:hd/e14109bd",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.45,
+     "cy": 0.55,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.4,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 46,
+   "src": "anim:roots",
+   "range": [
+    0,
+    0.5
+   ],
+   "trans": "dissolve"
+  },
+  {
+   "at": 71,
+   "src": "anim:roots",
+   "range": [
+    0.5,
+    1.0
+   ],
+   "trans": "dissolve"
+  },
+  {
+   "at": 84,
+   "src": "orbit:0.0",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 94,
+   "src": "img:hd/e14109bd",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.6,
+     "cy": 0.35,
+     "z": 1.3
+    },
+    "to": {
+     "cx": 0.55,
+     "cy": 0.4,
+     "z": 1.1
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 98,
+   "src": "img:hd/19f985cb",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 103,
+   "src": "img:hd/f970a504",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.12
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 107,
+   "src": "img:hd/5d0256b1",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.6,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.55,
+     "cy": 0.5,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 110,
+   "src": "img:hd/1d1ac73e",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.35,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.4,
+     "cy": 0.45,
+     "z": 1.12
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 117,
+   "src": "img:hd/49dc7cf5",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.6,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.4,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 122,
+   "src": "img:hd/88667d3c",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.4,
+     "cy": 0.55,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.45,
+     "cy": 0.55,
+     "z": 1.15
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 128,
+   "src": "img:hd/36246b02",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.6,
+     "z": 1.15
+    },
+    "to": {
+     "cx": 0.55,
+     "cy": 0.6,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   }
+  },
+  {
+   "at": 134,
+   "src": "sunset:0.0",
+   "trans": "dissolve",
+   "cam": {
+    "from": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "to": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "z": 1.0
+    },
+    "ease": "inOutSine"
+   },
+   "speed": 0.66
+  }
+ ],
+ "end": {
+  "hold": 2.0,
+  "trans": "black",
+  "fade": 0.0
+ },
+ "keywords": {
+  "cyan": [
+   "AZUL,",
+   "PLANETA",
+   "ESPAÇO,",
+   "UNIVERSO,"
+  ],
+  "pink": [
+   "INFERNAL.",
+   "MORTAL.",
+   "CORTAR",
+   "TEMPESTADE",
+   "EXTREMOS."
+  ],
+  "gold": [
+   "VIDRO.",
+   "VIDRO,",
+   "63",
+   "ANOS-LUZ",
+   "HD",
+   "189733",
+   "B.",
+   "MIL",
+   "8.700",
+   "KM",
+   "SILICATOS",
+   "CELSIUS"
+  ]
+ },
+ "clean": true
+}
