@@ -481,15 +481,15 @@
   }
  ],
  "end": {
-  "hold": 2.5,
-  "trans": "black",
-  "fade": 0.0
+  "hold": 3.4,
+  "trans": "flash",
+  "fade": 0.8
  },
  "keywords": {
   "cyan": [
    "AZUL,",
    "PLANETA",
-   "ESPAÇO,",
+   "ESPA\u00c7O,",
    "UNIVERSO,"
   ],
   "pink": [
